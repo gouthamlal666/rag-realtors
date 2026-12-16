@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" style="color-scheme: dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Realtors — Buy, Rent & Invest in Property</title>
+  <meta name="description" content="RAG Realtors, part of RAG Holdings. Buy, rent and invest in homes, off-plan developments and commercial property." />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+  <meta name="theme-color" content="#020817" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { DEFAULT: '#020817' },
+            gold: { DEFAULT: '#D4A84B', light: '#F1D58A', dark: '#E5BF66' },
+            ink: '#F5F5F7',
+            mute: 'rgba(255,255,255,0.68)',
+            line: 'rgba(255,255,255,0.14)',
+            mist: 'rgba(255,255,255,0.09)',
+          },
+          maxWidth: { site: '1320px' },
+          boxShadow: { card: '0 10px 36px -6px rgba(0,0,0,.45)' },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    [x-cloak] { display: none !important; }
+    body { letter-spacing: -0.011em; }
+    .h-section { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 500; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.15; }
+    .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; }
+    .gold-grad, .bg-gold { background-image: linear-gradient(110deg, #F1D58A, #D4A84B 45%, #B8862F 75%, #E5BF66); }
+    .gold-text { background: linear-gradient(100deg, #F8E7B5, #E5BF66 30%, #D4A84B 60%, #F1D58A 90%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldflow 6s linear infinite; }
+    .btn-gold { position: relative; overflow: hidden; isolation: isolate; color: #020817; font-weight: 700; border-radius: 14.4px;
+      background: linear-gradient(110deg, #F1D58A, #D4A84B 45%, #B8862F 75%, #E5BF66); background-size: 220% 100%; background-position: 0% 0;
+      box-shadow: 0 10px 30px -10px rgba(212,168,75,.6), inset 0 1px 0 rgba(255,255,255,.4);
+      transition: background-position .6s ease, box-shadow .3s ease, transform .2s ease; }
+    .btn-gold::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s ease; }
+    .btn-gold:hover { background-position: 100% 0; box-shadow: 0 10px 30px -6px rgba(212,168,75,.85), inset 0 1px 0 rgba(255,255,255,.6); transform: translateY(-1px); }
+    .btn-gold:hover::after { transform: translateX(120%); }
+    .btn-gold:active { transform: scale(.97); }
+    .more-link { display: inline-flex; align-items: center; gap: .5rem; font-size: 14px; font-weight: 500; white-space: nowrap; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .more-link:hover { color: #F1D58A; border-color: #D4A84B; }
+    .img-fallback { background: linear-gradient(135deg, #020817, #0B1F45 60%, #D4A84B); }
+    .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+    /* ---- Glass ---- */
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background:
+      radial-gradient(34vw 34vw at 10% 16%, rgba(212,168,75,.10), transparent 70%),
+      radial-gradient(40vw 40vw at 90% 34%, rgba(16,41,92,.55), transparent 70%),
+      radial-gradient(34vw 34vw at 78% 90%, rgba(212,168,75,.08), transparent 70%),
+      radial-gradient(40vw 40vw at 14% 80%, rgba(11,31,69,.6), transparent 70%),
+      #020817; }
+    .glass, .glass-strong, .glass-bar { border: 1px solid rgba(255,255,255,.1); box-shadow: 0 10px 36px -6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08); }
+    .glass { background: linear-gradient(160deg, rgba(16,41,92,.6), rgba(6,18,48,.72)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .glass-strong { background: linear-gradient(160deg, rgba(11,31,69,.96), rgba(2,8,23,.96)); -webkit-backdrop-filter: blur(34px) saturate(180%); backdrop-filter: blur(34px) saturate(180%); }
+    .glass-bar { border-width: 0 0 1px; background: rgba(6,18,48,.6); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .glass-input { background: rgba(2,8,23,.5); }
+    .glass-input:focus { background: rgba(2,8,23,.7); }
+    article.glass:hover { border-color: rgba(229,191,102,.6); }
+    footer.glass-bar { border-width: 0; box-shadow: none; }
+    header.glass-bar { box-shadow: 0 10px 36px -6px rgba(0,0,0,.45); }
+    h1, h2 { font-weight: 800 !important; letter-spacing: -0.02em !important; }
+    .label { font-weight: 700 !important; letter-spacing: 0.2em !important; }
+    .btn-ghost { border-radius: 14.4px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); font-weight: 700; color: #fff; transition: background .2s, border-color .2s; }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: rgba(241,213,138,.6); }
+    /* ---- Motion ---- */
+    @keyframes goldflow { to { background-position: 200% center; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+    @keyframes zoomin { from { opacity: 0; transform: scale(.94) translateY(20px); } }
+    @keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%, -4%, 0) scale(1.08); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    .reveal { opacity: 0; }
+    .reveal.in { opacity: 1; animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
+    .reveal.zoom.in { animation-name: zoomin; }
+    .hero-in { animation: rise 1s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
+    body::before { animation: drift 26s ease-in-out infinite; inset: -8% !important; }
+    .h-section { position: relative; padding-bottom: .7rem; }
+    .h-section::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 64px; border-radius: 3px; background: linear-gradient(90deg, #F8E7B5, #D4A84B, #B8862F); transform-origin: left; transition: transform .9s cubic-bezier(.2,.7,.2,1) .25s; }
+    .h-section.reveal:not(.in)::after { transform: scaleX(0); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: .75rem; right: .75rem; bottom: .45rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #F8E7B5, #D4A84B); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+    .group:hover > .nav-link::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+    .more-link svg { transition: transform .3s ease; }
+    .more-link:hover svg:last-child { transform: translateX(5px); }
+    article.glass { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
+    article.glass:hover { box-shadow: 0 22px 50px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(229,191,102,.5), 0 0 34px -6px rgba(212,168,75,.45), inset 0 1px 0 rgba(255,255,255,.1); }
+    .bob { animation: bob 2.2s ease-in-out infinite; }
+    :focus-visible { outline: 2px solid #E5BF66; outline-offset: 2px; }
+    ::selection { background: #D4A84B; color: #020817; }
+    html { scrollbar-color: #B8862F #020817; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video { display: none; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-navy font-sans text-ink antialiased" x-data="site()" :class="{ 'overflow-hidden': selected || menuOpen }" @keydown.escape.window="selected = null; menuOpen = false">
+
+  <!-- Reusable arrow icon -->
+  <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
+          :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'"
+          @scroll.window.passive="onScroll()">
+    <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
+      <a href="#top" class="flex shrink-0 items-center gap-3" aria-label="RAG Realtors home">
+        <img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" />
+      </a>
+
+      <!-- Desktop nav with dropdowns -->
+      <nav class="hidden items-center gap-1 lg:flex">
+        <template x-for="l in nav" :key="l.label">
+          <div class="group relative">
+            <a :href="l.href" @click="l.go && l.go()" class="flex items-center gap-1.5 nav-link px-3 py-3 text-[15px] font-medium text-white/80 transition hover:text-white">
+              <span x-text="l.label"></span>
+              <svg x-show="l.children" viewBox="0 0 24 24" class="h-3 w-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <template x-if="l.children">
+              <div class="invisible absolute left-0 top-full min-w-[210px] translate-y-1 rounded-lg glass-strong py-2 opacity-0 shadow-card transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <template x-for="c in l.children" :key="c.label">
+                  <a :href="c.href" @click="c.go && c.go()" class="block px-4 py-2.5 text-sm text-ink hover:bg-mist hover:text-gold-dark" x-text="c.label"></a>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button @click="show({ savedOnly: true })" class="relative grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Saved properties">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>
+          <span x-show="saved.length" x-cloak class="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-navy" x-text="saved.length"></span>
+        </button>
+        <a href="login.html" class="grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Sign in to your account">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        </a>
+        <a href="#contact" class="btn-gold hidden whitespace-nowrap px-5 py-2.5 text-xs sm:inline-block lg:hidden xl:inline-block">Free consultation</a>
+        <button class="grid h-10 w-10 place-items-center rounded-full text-white lg:hidden" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
+          <svg x-show="!menuOpen" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg x-show="menuOpen" x-cloak viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div x-show="menuOpen" x-cloak x-transition.opacity class="h-[calc(100vh-72px)] overflow-y-auto bg-navy/95 px-4 pb-8 lg:hidden">
+      <p class="label py-4 text-white/40">Menu</p>
+      <template x-for="l in nav" :key="l.label">
+        <div class="border-b border-white/10" x-data="{ open: false }">
+          <div class="flex items-center justify-between">
+            <a :href="l.href" @click="l.go && l.go(); menuOpen = false" class="flex-1 py-4 text-lg font-medium text-white" x-text="l.label"></a>
+            <button x-show="l.children" @click="open = !open" :aria-expanded="open" :aria-label="'Expand ' + l.label" class="grid h-10 w-10 place-items-center text-white/70">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 transition" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div x-show="open" x-cloak class="pb-3">
+            <template x-for="c in l.children || []" :key="c.label">
+              <a :href="c.href" @click="c.go && c.go(); menuOpen = false" class="block py-2 pl-4 text-white/70" x-text="c.label"></a>
+            </template>
+          </div>
+        </div>
+      </template>
+      <a href="#contact" @click="menuOpen = false" class="btn-gold mt-6 block px-5 py-3.5 text-center text-sm">Free consultation</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative isolate flex h-[600px] flex-col overflow-hidden bg-navy">
+    <div class="absolute inset-0 -z-20" :style="`transform: translate3d(0, ${Math.min(sy, 700) * 0.28}px, 0)`"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=75" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+      <!-- Hero background video: swap the src below for your own footage (a short, muted MP4 of about 10–20 seconds works best). -->
+      <video class="hero-video absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
+             poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=75"
+             :src="window.innerWidth < 768 ? hero.videoSmall : hero.video" @error="$el.remove()"></video></div>
+    <div class="absolute inset-0 -z-10 bg-navy/55"></div>
+
+    <div class="flex flex-1 flex-col items-center justify-center px-4 pt-16 text-center">
+      <h1 class="hero-in text-[26px] font-medium uppercase leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">Find it, own it, <span class="gold-text">grow it</span></h1>
+
+      <!-- Search bar -->
+      <form @submit.prevent="show({ mode: hero.mode, query: hero.query })" style="--d: 160ms" class="hero-in relative z-10 mt-8 flex w-full max-w-[640px] items-center rounded-xl glass p-1.5 shadow-2xl transition duration-300 focus-within:border-gold-light/70 focus-within:shadow-[0_0_44px_-8px_rgba(212,168,75,.7)]">
+        <div class="relative shrink-0" @click.outside="hero.open = false">
+          <button type="button" @click="hero.open = !hero.open" :aria-expanded="hero.open" class="flex items-center gap-2 rounded-md bg-mist px-4 py-3 text-sm font-semibold">
+            <span x-text="hero.mode"></span>
+            <svg viewBox="0 0 24 24" class="h-4 w-4 transition" :class="hero.open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div x-show="hero.open" x-cloak x-transition class="absolute left-0 top-full z-10 mt-2 w-40 overflow-hidden rounded-lg glass-strong py-1 text-left shadow-card">
+            <template x-for="m in ['Rent', 'Buy', 'Commercial']" :key="m">
+              <button type="button" @click="hero.mode = m; hero.open = false" class="block w-full px-4 py-2.5 text-left text-sm font-medium hover:bg-mist" :class="hero.mode === m && 'text-gold-dark'" x-text="m"></button>
+            </template>
+          </div>
+        </div>
+        <input x-model="hero.query" type="text" placeholder="Search properties" aria-label="Search properties" class="min-w-0 flex-1 bg-transparent px-4 text-[15px] outline-none placeholder:text-mute" />
+        <button class="grid h-11 w-11 shrink-0 place-items-center rounded-md text-ink transition hover:bg-mist" aria-label="Search">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Rotating quick link -->
+    <div class="hero-in pb-4 text-center" style="--d: 320ms">
+      <a href="#properties" @click="show(spotlight.filter)" class="inline-flex items-center gap-2 border-b border-white/50 pb-1 text-sm font-medium text-white transition hover:border-gold-light hover:text-gold-light">
+        <span x-text="spotlight.text" x-transition></span>
+        <svg class="h-4 w-4"><use href="#arrow"/></svg>
+      </a>
+      <a href="#developments" aria-label="Scroll to developments" class="bob mx-auto mt-5 grid h-8 w-8 place-items-center rounded-full text-white/70 hover:text-gold-light"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOPMENTS ============ -->
+  <section id="developments" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
+    <div class="flex items-end justify-between gap-6">
+      <h2 x-reveal class="h-section">Unlock high-value investment opportunities</h2>
+      <a href="#contact" @click="enquireText('Please send me your current off-plan developments.')" class="more-link">All developments <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="relative mt-8">
+      <div x-ref="devs" class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+        <template x-for="(d, i) in developments" :key="d.name">
+          <a href="#contact" @click="enquireText(`I'd like details on ${d.name} (${d.area}).`)" x-reveal="i * 90" class="img-fallback group relative h-[385px] w-[78%] shrink-0 snap-start overflow-hidden rounded-lg shadow-card sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
+            <img :src="img(d.image, 700)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
+            <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-medium text-ink" x-text="'Available from ' + d.year"></span>
+            <div class="absolute inset-x-0 bottom-0 bg-navy/45 px-5 py-4 text-white backdrop-blur-md">
+              <h3 class="font-semibold" x-text="d.name"></h3>
+              <p class="mt-0.5 text-sm text-white/80" x-text="d.area"></p>
+            </div>
+          </a>
+        </template>
+      </div>
+      <button @click="$refs.devs.scrollBy({ left: -$refs.devs.clientWidth / 2, behavior: 'smooth' })" aria-label="Previous developments" class="absolute -left-4 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg></button>
+      <button @click="$refs.devs.scrollBy({ left: $refs.devs.clientWidth / 2, behavior: 'smooth' })" aria-label="Next developments" class="absolute -right-4 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PROPERTIES ============ -->
+  <section id="properties" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
+    <div class="flex items-end justify-between gap-6">
+      <h2 x-reveal class="h-section" x-text="showAll ? listTitle : 'Featured properties'"></h2>
+      <button x-show="!showAll" @click="show({})" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></button>
+      <button x-show="showAll" x-cloak @click="showAll = false; resetFilters()" class="more-link"><svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg> Back to featured</button>
+    </div>
+
+    <!-- Filters (full listing view) -->
+    <div x-show="showAll" x-cloak class="mt-6 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
+      <div class="inline-flex shrink-0 self-start rounded-lg glass p-1 text-sm font-semibold">
+        <template x-for="m in ['All', 'Buy', 'Rent', 'Commercial']" :key="m">
+          <button @click="filters.mode = m" class="rounded-md px-4 py-2 transition" :class="filters.mode === m ? 'bg-gold text-navy' : 'text-mute hover:text-ink'" x-text="m"></button>
+        </template>
+      </div>
+      <div class="no-scrollbar flex gap-2 overflow-x-auto">
+        <template x-for="t in types" :key="t">
+          <button @click="filters.type = t" class="shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition"
+                  :class="filters.type === t ? 'border-gold bg-gold/10 text-ink' : 'border-line text-mute hover:border-gold'" x-text="t"></button>
+        </template>
+      </div>
+      <div class="flex flex-wrap gap-2 lg:ml-auto lg:flex-nowrap">
+        <input x-model.debounce.200ms="filters.query" type="search" placeholder="Area or keyword" aria-label="Search listings" class="w-full rounded-lg border border-line px-4 py-2 text-sm outline-none focus:border-gold lg:w-44" />
+        <select x-model="filters.sort" aria-label="Sort listings" class="flex-1 rounded-lg border border-line glass-input px-3 py-2 text-sm outline-none focus:border-gold">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="area">Largest</option>
+        </select>
+        <button @click="filters.savedOnly = !filters.savedOnly" :aria-pressed="filters.savedOnly" class="shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition" :class="filters.savedOnly ? 'border-gold bg-gold/10' : 'border-line text-mute'">Saved (<span x-text="saved.length"></span>)</button>
+      </div>
+    </div>
+    <p x-show="showAll" x-cloak class="mt-5 text-sm text-mute"><span class="font-semibold text-ink" x-text="filtered.length"></span> <span x-text="filtered.length === 1 ? 'property' : 'properties'"></span></p>
+
+    <!-- Cards: carousel when featured, grid when viewing all -->
+    <div class="relative mt-6">
+      <div x-ref="cards" :class="showAll ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4' : 'no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 lg:mx-0 lg:px-1'">
+        <template x-for="(p, i) in (showAll ? filtered : properties)" :key="p.id">
+          <article x-reveal="(i % 4) * 90" class="group flex cursor-pointer flex-col overflow-hidden rounded-xl glass shadow-card hover:-translate-y-1.5"
+                   :class="!showAll && 'w-[82%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.5rem)/4)]'" @click="selected = p">
+            <div class="img-fallback relative h-[200px] overflow-hidden">
+              <img :src="img(p.image, 700)" :alt="p.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" onerror="this.style.display='none'" />
+              <span x-show="p.offPlan" class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-semibold text-ink">Off-Plan</span>
+              <button @click.stop="toggleSave(p.id)" :aria-label="isSaved(p.id) ? 'Remove from saved' : 'Save property'" :aria-pressed="isSaved(p.id)" class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded bg-black/35 text-white backdrop-blur transition hover:bg-black/55">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" :fill="isSaved(p.id) ? '#F1D58A' : 'none'" :stroke="isSaved(p.id) ? '#F1D58A' : 'currentColor'" stroke-width="2"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>
+              </button>
+              <span class="absolute bottom-2 right-2 flex items-center gap-1.5 rounded bg-black/55 px-2 py-1 text-xs font-medium text-white">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>
+                <span x-text="p.photos"></span>
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col px-4 pt-4">
+              <h3 class="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-snug" x-text="p.title"></h3>
+              <p class="mt-2 truncate text-[13px] text-mute" x-text="p.location"></p>
+              <div class="mt-3 flex items-center gap-4 text-[13px] font-medium">
+                <span x-show="p.beds" class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="h-4 w-4 text-mute" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h12v3"/></svg><span x-text="p.beds"></span></span>
+                <span x-show="p.baths" class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="h-4 w-4 text-mute" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM6 12V6a2 2 0 0 1 4 0"/></svg><span x-text="p.baths"></span></span>
+                <span class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="h-4 w-4 text-mute" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h16v16H4zM4 9h5M9 4v5"/></svg><span x-text="p.area.toLocaleString(locale) + ' sq ft'"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-mist px-4 py-3">
+              <p class="text-[15px] font-bold"><span x-text="p.price.toLocaleString(locale)"></span> <span x-text="currency"></span><span x-show="p.mode === 'Rent'" class="text-xs font-medium text-mute"> / yr</span></p>
+              <div class="flex gap-2">
+                <a @click.stop :href="telHref" aria-label="Call about this property" class="grid h-9 w-11 place-items-center rounded-md bg-mist transition hover:bg-gold/25">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
+                </a>
+                <a @click.stop :href="waHref(p)" target="_blank" rel="noopener" aria-label="WhatsApp about this property" class="grid h-9 w-11 place-items-center rounded-md bg-mist transition hover:bg-gold/25">
+                  <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+      <button x-show="!showAll" @click="$refs.cards.scrollBy({ left: -$refs.cards.clientWidth / 2, behavior: 'smooth' })" aria-label="Previous properties" class="absolute -left-4 top-[100px] hidden h-10 w-10 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg></button>
+      <button x-show="!showAll" @click="$refs.cards.scrollBy({ left: $refs.cards.clientWidth / 2, behavior: 'smooth' })" aria-label="Next properties" class="absolute -right-4 top-[100px] hidden h-10 w-10 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4"><use href="#arrow"/></svg></button>
+    </div>
+
+    <div x-show="showAll && filtered.length === 0" x-cloak class="rounded-lg glass p-12 text-center">
+      <p class="text-xl font-semibold">No properties match those filters</p>
+      <p class="mt-2 text-mute">Widen your search, or tell us what you need and we'll source it.</p>
+      <button @click="resetFilters()" class="btn-gold mt-6 px-6 py-3 text-sm">Clear filters</button>
+    </div>
+  </section>
+
+  <!-- ============ CAREERS BANNER ============ -->
+  <section id="careers" class="mx-auto max-w-site scroll-mt-24 px-4 pt-14 lg:px-6 lg:pt-20">
+    <a href="#contact" @click="form.interest = 'Careers'; enquireText('I would like to join the RAG Realtors team.')" x-reveal.zoom class="group relative isolate grid overflow-hidden rounded-xl glass md:grid-cols-[1.25fr_1fr]">
+      <div class="img-fallback relative h-56 md:h-[400px]">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1300&q=70" alt="The RAG Realtors team at work" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent md:bg-gradient-to-r md:from-transparent md:via-navy/20 md:to-navy"></div>
+      </div>
+      <div class="relative flex flex-col justify-center px-6 py-10 md:px-10">
+        <h2 class="text-2xl font-medium uppercase leading-tight tracking-tight sm:text-[32px]"><span class="gold-text">Build your career</span><br /><span class="text-white">with RAG Realtors</span></h2>
+        <span class="my-5 h-px w-full max-w-xs bg-gold/60"></span>
+        <p class="label text-gold-light">Shape the future of real estate with us.</p>
+        <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-gold-light">Join the team <svg class="h-4 w-4 transition group-hover:translate-x-1"><use href="#arrow"/></svg></span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="mx-auto max-w-site px-4 pt-14 text-center lg:px-6 lg:pt-20">
+    <p class="text-sm font-medium">Trusted by leading partners & developers</p>
+    <!-- Placeholder slots: replace each with a partner logo <img> -->
+    <div x-reveal class="no-scrollbar mt-8 flex items-center justify-between gap-6 overflow-x-auto">
+      <template x-for="i in 8" :key="i">
+        <span class="label grid h-12 w-32 shrink-0 place-items-center rounded border border-dashed border-line text-line">Partner logo</span>
+      </template>
+    </div>
+  </section>
+
+  <!-- ============ TRENDING AREAS ============ -->
+  <section id="areas" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
+    <div class="flex items-end justify-between gap-6">
+      <h2 x-reveal class="h-section">Explore Dubai's trending areas</h2>
+      <a href="#searches" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <template x-for="(a, i) in trending" :key="a.name">
+        <a href="#properties" @click="show({ query: a.name })" x-reveal="i * 110" class="img-fallback group relative h-[300px] overflow-hidden rounded-lg md:h-[427px]">
+          <img :src="img(a.image, 1100)" :alt="a.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
+          <div class="absolute bottom-2 left-2 flex w-[calc(100%-1rem)] max-w-[420px] items-center justify-between gap-4 rounded-md bg-navy/45 px-4 py-3 text-white backdrop-blur-md">
+            <div>
+              <h3 class="font-semibold" x-text="a.name"></h3>
+              <p class="mt-0.5 text-xs text-white/80" x-text="areaCount(a.name) + (areaCount(a.name) === 1 ? ' property' : ' properties')"></p>
+            </div>
+            <span class="flex items-center gap-2 text-sm font-semibold">Explore Area <svg class="h-4 w-4 transition group-hover:translate-x-1"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+      </template>
+    </div>
+  </section>
+
+  <!-- ============ GROUP BANNER ============ -->
+  <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
+    <div x-reveal.zoom class="group relative isolate overflow-hidden rounded-xl glass px-6 py-16 text-center">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-[1500ms] ease-out group-hover:scale-105" onerror="this.remove()" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/45 to-navy/75"></div>
+      <img src="assets/logo.webp" alt="RAG Holdings" class="mx-auto h-16 w-auto" />
+      <h2 class="mt-5 text-2xl font-medium uppercase leading-tight tracking-tight text-white sm:text-[30px]">Setting up a business?<br />One group, every step</h2>
+      <a href="https://www.ragroup.ae/" target="_blank" rel="noopener" class="mt-7 btn-ghost inline-block px-7 py-3.5 text-sm">Explore RAG Holdings</a>
+    </div>
+  </section>
+
+  <!-- ============ MORTGAGE CALCULATOR ============ -->
+  <section id="calculator" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
+    <h2 x-reveal class="h-section">Mortgage calculator</h2>
+    <div x-reveal class="mt-8 grid gap-6 rounded-xl glass p-5 sm:p-8 lg:grid-cols-2 lg:gap-12">
+      <div class="space-y-7">
+        <div>
+          <div class="flex items-baseline justify-between"><label for="amt" class="text-sm font-semibold">Loan amount</label><span class="font-semibold" x-text="money(emi.amount)"></span></div>
+          <input id="amt" type="range" min="300000" max="20000000" step="50000" x-model.number="emi.amount" class="mt-3 w-full accent-[#D4A84B]" />
+        </div>
+        <div>
+          <div class="flex items-baseline justify-between"><label for="rate" class="text-sm font-semibold">Interest rate</label><span class="font-semibold" x-text="emi.rate.toFixed(2) + '%'"></span></div>
+          <input id="rate" type="range" min="2" max="9" step="0.05" x-model.number="emi.rate" class="mt-3 w-full accent-[#D4A84B]" />
+        </div>
+        <div>
+          <div class="flex items-baseline justify-between"><label for="yrs" class="text-sm font-semibold">Term</label><span class="font-semibold" x-text="emi.years + ' years'"></span></div>
+          <input id="yrs" type="range" min="1" max="25" step="1" x-model.number="emi.years" class="mt-3 w-full accent-[#D4A84B]" />
+        </div>
+        <p class="text-xs text-mute">Figures are indicative; your lender's final offer may differ.</p>
+      </div>
+      <div class="rounded-lg glass p-6 text-white">
+        <p class="label text-white/60">Estimated monthly payment</p>
+        <p class="mt-2 text-4xl font-semibold tracking-tight gold-text" x-text="money(emiMonthly)"></p>
+        <div class="mt-6 flex h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div class="bg-gold transition-all" :style="`width:${principalShare}%`"></div>
+          <div class="bg-white/40 transition-all" :style="`width:${100 - principalShare}%`"></div>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-4 text-sm">
+          <div><p class="flex items-center gap-2 text-white/60"><span class="h-2 w-2 rounded-full bg-gold"></span>Principal</p><p class="mt-0.5 font-semibold" x-text="money(emi.amount)"></p></div>
+          <div><p class="flex items-center gap-2 text-white/60"><span class="h-2 w-2 rounded-full bg-white/40"></span>Total interest</p><p class="mt-0.5 font-semibold" x-text="money(emiInterest)"></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
+    <h2 x-reveal class="h-section">Tell us what you're looking for</h2>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+      <div x-reveal>
+        <p class="max-w-md text-mute">Share a few details and an advisor will call you back with options that fit.</p>
+        <dl class="mt-8 divide-y divide-line border-y border-line text-[15px]">
+          <div class="flex gap-4 py-4"><dt class="label w-20 shrink-0 pt-1 text-mute">Call</dt><dd><a :href="telHref" class="font-semibold hover:text-gold-dark" x-text="contact.phone"></a></dd></div>
+          <div class="flex gap-4 py-4"><dt class="label w-20 shrink-0 pt-1 text-mute">Email</dt><dd><a :href="'mailto:' + contact.email" class="font-semibold hover:text-gold-dark" x-text="contact.email"></a></dd></div>
+          <div class="flex gap-4 py-4"><dt class="label w-20 shrink-0 pt-1 text-mute">Office</dt><dd class="font-semibold" x-text="contact.address"></dd></div>
+        </dl>
+      </div>
+
+      <div x-reveal="120" class="rounded-xl glass p-5 sm:p-8">
+        <form x-show="!form.sent" @submit.prevent="submitForm()" novalidate class="space-y-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="f-name" class="text-sm font-semibold">Full name</label>
+              <input id="f-name" x-model.trim="form.name" type="text" autocomplete="name" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.name ? 'border-red-400' : 'border-line'" />
+              <p x-show="form.errors.name" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.name"></p>
+            </div>
+            <div>
+              <label for="f-phone" class="text-sm font-semibold">Phone</label>
+              <input id="f-phone" x-model.trim="form.phone" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.phone ? 'border-red-400' : 'border-line'" />
+              <p x-show="form.errors.phone" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.phone"></p>
+            </div>
+          </div>
+          <div>
+            <label for="f-email" class="text-sm font-semibold">Email <span class="font-normal text-mute">(optional)</span></label>
+            <input id="f-email" x-model.trim="form.email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.email ? 'border-red-400' : 'border-line'" />
+            <p x-show="form.errors.email" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.email"></p>
+          </div>
+          <div>
+            <span class="text-sm font-semibold">I want to</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <template x-for="o in ['Buy', 'Rent', 'Sell', 'Invest', 'Careers']" :key="o">
+                <button type="button" @click="form.interest = o" class="rounded-lg border px-4 py-2 text-sm font-medium transition"
+                        :class="form.interest === o ? 'border-gold bg-gold text-navy' : 'border-line glass-input text-mute'" x-text="o"></button>
+              </template>
+            </div>
+          </div>
+          <div>
+            <label for="f-msg" class="text-sm font-semibold">Message</label>
+            <textarea id="f-msg" x-model.trim="form.message" rows="4" placeholder="Budget, preferred area, timeline…" class="mt-1.5 w-full rounded-lg border border-line glass-input px-4 py-3 text-[15px] outline-none focus:border-gold"></textarea>
+          </div>
+          <!-- Honeypot: hidden from people, bots fill it in -->
+          <input x-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+          <p x-show="form.error" x-cloak role="alert" class="rounded-lg border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200">
+            <span x-text="form.error"></span>
+            Please try again, or call us on <a :href="telHref" class="font-semibold underline" x-text="contact.phone"></a>.
+          </p>
+          <button :disabled="form.sending" class="btn-gold w-full py-4 text-sm disabled:cursor-wait disabled:opacity-60" x-text="form.sending ? 'Sending…' : 'Request a call back'"></button>
+        </form>
+
+        <div x-show="form.sent" x-cloak class="py-12 text-center">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold/20 text-gold-dark">
+            <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h3 class="mt-5 text-2xl font-semibold">Thank you, <span x-text="form.name.split(' ')[0]"></span>.</h3>
+          <p class="mt-2 text-mute">We've noted your request and will call you shortly.</p>
+          <button @click="resetForm()" class="mt-6 text-sm font-semibold text-gold-dark underline underline-offset-4">Send another enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POPULAR SEARCHES ============ -->
+  <section id="searches" class="mx-auto max-w-site scroll-mt-20 px-4 py-14 lg:px-6 lg:py-20">
+    <h2 class="border-b border-line pb-5 text-lg font-medium uppercase tracking-tight sm:text-xl">Popular real estate links and searches</h2>
+    <div class="mt-7 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <template x-for="(g, i) in searchGroups" :key="g.title">
+        <div x-reveal="i * 90">
+          <h3 class="text-[15px] font-semibold" x-text="g.title"></h3>
+          <ul class="mt-4 space-y-3">
+            <template x-for="s in g.items" :key="s.label">
+              <li><a href="#properties" @click="show(s.filter)" class="text-[13px] text-mute transition hover:text-gold-dark" x-text="s.label"></a></li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="glass-bar text-white">
+    <div class="mx-auto max-w-site px-4 py-12 lg:px-6">
+      <!-- Newsletter -->
+      <div x-reveal class="flex flex-col gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 class="text-xl font-medium uppercase tracking-tight sm:text-2xl">Stay ahead of Dubai's real estate market</h2>
+          <p class="mt-2 text-sm text-white/60">Market insights, new listings and investment opportunities delivered to you.</p>
+        </div>
+        <form @submit.prevent="subscribe()" novalidate class="w-full max-w-md">
+          <div x-show="!news.sent" class="flex gap-2">
+            <input x-model.trim="news.email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" class="min-w-0 flex-1 rounded-md border border-white/20 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-gold" />
+            <button :disabled="news.sending" class="btn-gold shrink-0 px-6 text-sm disabled:opacity-60" x-text="news.sending ? '…' : 'Subscribe'"></button>
+          </div>
+          <p x-show="news.error" x-cloak role="alert" class="mt-2 text-xs text-red-300" x-text="news.error"></p>
+          <p x-show="news.sent" x-cloak class="text-sm font-semibold text-gold-light">Thanks — you're subscribed.</p>
+        </form>
+      </div>
+
+      <div class="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div>
+          <img src="assets/logo.webp" alt="RAG Holdings" class="h-20 w-auto" />
+          <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">RAG Realtors — buy, rent and invest in property with the backing of RAG Holdings.</p>
+        </div>
+        <div>
+          <h3 class="label text-gold-light">Properties</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/70">
+            <li><a href="#properties" @click="show({ mode: 'Rent' })" class="hover:text-white">Rent</a></li>
+            <li><a href="#properties" @click="show({ mode: 'Buy' })" class="hover:text-white">Buy</a></li>
+            <li><a href="#properties" @click="show({ mode: 'Commercial' })" class="hover:text-white">Commercial</a></li>
+            <li><a href="#developments" class="hover:text-white">Developments</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label text-gold-light">Company</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/70">
+            <li><a href="#areas" class="hover:text-white">Areas</a></li>
+            <li><a href="#calculator" class="hover:text-white">Mortgage calculator</a></li>
+            <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+            <li><a href="#careers" class="hover:text-white">Careers</a></li>
+            <li><a href="https://www.ragroup.ae/" target="_blank" rel="noopener" class="hover:text-white">RAG Holdings</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label text-gold-light">Contact</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/70">
+            <li><a :href="telHref" class="hover:text-white" x-text="contact.phone"></a></li>
+            <li><a :href="'mailto:' + contact.email" class="hover:text-white" x-text="contact.email"></a></li>
+            <li x-text="contact.address"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 text-xs text-white/45 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span x-text="new Date().getFullYear()"></span> RAG Realtors. All rights reserved.</p>
+      <nav class="flex gap-6 pr-16" aria-label="Legal">
+        <a href="terms.html" class="transition hover:text-white">Terms &amp; Conditions</a>
+        <a href="privacy.html" class="transition hover:text-white">Privacy Policy</a>
+      </nav>
+    </div>
+    </div>
+  </footer>
+
+  <!-- ============ TOAST + BACK TO TOP ============ -->
+  <div x-show="toast" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:leave="transition duration-300" x-transition:leave-end="opacity-0 translate-y-4"
+       role="status" class="glass-strong fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-3 rounded-full px-5 py-3 text-sm font-medium text-white">
+    <span class="gold-grad grid h-5 w-5 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <span x-text="toast"></span>
+  </div>
+  <button x-show="sy > 700" x-cloak x-transition.opacity.duration.300ms @click="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top"
+          class="glass fixed bottom-6 right-5 z-30 grid h-12 w-12 place-items-center rounded-full text-white transition hover:-translate-y-1 hover:text-gold-light">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- ============ PROPERTY MODAL ============ -->
+  <div x-show="selected" x-cloak class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true">
+    <div x-show="selected" x-transition.opacity class="absolute inset-0 bg-navy/50 backdrop-blur-md" @click="selected = null"></div>
+    <div x-show="selected" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-6 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+         class="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-xl glass-strong sm:rounded-xl">
+      <template x-if="selected">
+        <div>
+          <div class="img-fallback relative aspect-[16/9]">
+            <img :src="img(selected.image, 1400)" :alt="selected.title" class="h-full w-full object-cover" onerror="this.style.display='none'" />
+            <button @click="selected = null" aria-label="Close" class="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full glass text-white">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="p-6 sm:p-8">
+            <p class="label text-gold-dark" x-text="selected.type + ' · ' + (selected.mode === 'Buy' ? 'For sale' : 'For rent')"></p>
+            <h3 class="mt-2 text-2xl font-semibold tracking-tight" x-text="selected.title"></h3>
+            <p class="mt-1 text-mute" x-text="selected.location"></p>
+            <p class="mt-4 text-3xl font-semibold"><span x-text="selected.price.toLocaleString(locale)"></span> <span class="text-sm text-mute" x-text="currency + (selected.mode === 'Rent' ? ' / year' : '')"></span></p>
+            <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-lg glass p-3"><p class="text-xl font-semibold" x-text="selected.beds || '—'"></p><p class="label mt-1 text-mute">Bedrooms</p></div>
+              <div class="rounded-lg glass p-3"><p class="text-xl font-semibold" x-text="selected.baths || '—'"></p><p class="label mt-1 text-mute">Bathrooms</p></div>
+              <div class="rounded-lg glass p-3"><p class="text-xl font-semibold" x-text="selected.area.toLocaleString(locale)"></p><p class="label mt-1 text-mute">Sq ft</p></div>
+            </div>
+            <p class="mt-6 text-[15px] leading-relaxed text-mute" x-text="selected.description"></p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              <template x-for="f in selected.features" :key="f"><li class="rounded-md border border-line px-3 py-1 text-sm font-medium" x-text="f"></li></template>
+            </ul>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button @click="enquire(selected)" class="btn-gold flex-1 py-4 text-sm">Enquire about this property</button>
+              <a :href="waHref(selected)" target="_blank" rel="noopener" class="btn-ghost px-7 py-4 text-center text-sm">WhatsApp</a>
+              <button @click="toggleSave(selected.id)" class="btn-ghost px-7 py-4 text-sm" x-text="isSaved(selected.id) ? 'Saved' : 'Save'"></button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <script>
+    // Scroll-reveal: x-reveal fades an element up when it enters the viewport.
+    // x-reveal="120" delays it by 120ms; x-reveal.zoom scales it in instead.
+    document.addEventListener('alpine:init', () => {
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+      const io = still ? null : new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      Alpine.directive('reveal', (el, { expression, modifiers }, { evaluate }) => {
+        if (still) return;
+        el.classList.add('reveal');
+        if (modifiers.includes('zoom')) el.classList.add('zoom');
+        if (expression) el.style.setProperty('--d', (Number(evaluate(expression)) || 0) + 'ms');
+        io.observe(el);
+      });
+    });
+
+    function site() {
+      return {
+        // ---- Settings: edit these to match the business ----
+        locale: 'en-AE',
+        currency: 'AED',
+        contact: {
+          phone: '+971 586046586',          // taken from ragroup.ae — replace if Realtors has its own line
+          email: 'info@ragroup.ae',         // taken from ragroup.ae
+          address: 'Your office address here',
+        },
+        // Your backend URLs. Each receives a POST with a JSON body and should reply 2xx on success.
+        //   formEndpoint:       { name, phone, email, interest, message, page, submittedAt }
+        //   newsletterEndpoint: { email, page, submittedAt }
+        formEndpoint: '/api/enquiry',
+        newsletterEndpoint: '/api/subscribe',
+
+        scrolled: false,
+        sy: 0,
+        toast: '',
+        menuOpen: false,
+        selected: null,
+        showAll: false,
+        spot: 0,
+        saved: JSON.parse(localStorage.getItem('rr-saved') || '[]'),
+        nav: [],
+
+        types: ['All types', 'Apartment', 'Villa', 'Townhouse', 'Penthouse', 'Office', 'Retail'],
+        hero: {
+          // Background video for the hero (stock footage from Pexels: Dubai skyline at sunrise; replace with your own).
+          video: 'https://videos.pexels.com/video-files/35972202/15252518_1920_1080_50fps.mp4',
+          videoSmall: 'https://videos.pexels.com/video-files/35972202/15252517_1280_720_50fps.mp4', mode: 'Rent', query: '', open: false },
+        filters: { mode: 'All', type: 'All types', query: '', sort: 'featured', savedOnly: false },
+
+        spotlights: [
+          { text: 'Marina-view apartments in Dubai Marina', filter: { query: 'Dubai Marina' } },
+          { text: 'Family homes in Dubai Hills Estate', filter: { query: 'Dubai Hills Estate' } },
+          { text: 'Offices for rent in Business Bay', filter: { mode: 'Commercial', query: 'Business Bay' } },
+          { text: 'Off-plan with payment plans', filter: { mode: 'Buy', query: 'payment plan' } },
+        ],
+
+        // ---- Sample developments: replace with real projects ----
+        developments: [
+          { name: 'Marina Crest Residences', area: 'Dubai Marina', year: 2027, image: 'photo-1545324418-cc1a3fa10c00' },
+          { name: 'The Palm Terraces', area: 'Palm Jumeirah', year: 2028, image: 'photo-1512917774080-9991f1c4c750' },
+          { name: 'Hillside Garden Villas', area: 'Dubai Hills Estate', year: 2026, image: 'photo-1613490493576-7fde63acd811' },
+          { name: 'Bay Square Lofts', area: 'Business Bay', year: 2027, image: 'photo-1486406146926-c627a92ad1ab' },
+          { name: 'Skyline One', area: 'Downtown Dubai', year: 2029, image: 'photo-1582407947304-fd86f028f716' },
+          { name: 'Circle Park Homes', area: 'Jumeirah Village Circle', year: 2026, image: 'photo-1600596542815-ffad4c1539a9' },
+        ],
+
+        trending: [
+          { name: 'Dubai Marina', image: 'photo-1512453979798-5ea266f8880c' },
+          { name: 'Downtown Dubai', image: 'photo-1582407947304-fd86f028f716' },
+          { name: 'Palm Jumeirah', image: 'photo-1613490493576-7fde63acd811' },
+          { name: 'Business Bay', image: 'photo-1486406146926-c627a92ad1ab' },
+        ],
+
+        // ---- Sample listings: replace with real properties ----
+        properties: [
+          { id: 1, title: 'Fully Furnished 2BR | Full Marina View | High Floor', type: 'Apartment', mode: 'Buy', price: 2850000, location: 'Dubai Marina', beds: 2, baths: 3, area: 1320, photos: 18, image: 'photo-1522708323590-d24dbb6b0267', features: ['Marina view', 'Furnished', 'Pool & gym', 'Covered parking'], description: 'A bright two-bedroom on a high floor with uninterrupted marina views, a fitted kitchen and a large balcony.' },
+          { id: 2, title: 'Signature 5BR Villa | Private Beach | Private Pool', type: 'Villa', mode: 'Buy', price: 18500000, location: 'Palm Jumeirah', beds: 5, baths: 6, area: 7200, photos: 36, image: 'photo-1613490493576-7fde63acd811', features: ['Private beach', 'Private pool', 'Maid\'s room', 'Smart home'], description: 'A beachfront villa with double-height living areas, a landscaped garden and a private pool facing the water.' },
+          { id: 3, title: '1BR with Burj View | 5-Year Payment Plan', type: 'Apartment', mode: 'Buy', offPlan: true, price: 1650000, location: 'Downtown Dubai', beds: 1, baths: 2, area: 780, photos: 14, image: 'photo-1502672260266-1c1ef2d93688', features: ['Payment plan', 'Skyline view', 'Concierge'], description: 'An off-plan one-bedroom in the heart of Downtown with a flexible post-handover payment plan.' },
+          { id: 4, title: 'Modern 3BR Townhouse | Park Facing | Vacant', type: 'Townhouse', mode: 'Buy', price: 3400000, location: 'Dubai Hills Estate', beds: 3, baths: 4, area: 2250, photos: 22, image: 'photo-1564013799919-ab600027ffc6', features: ['Park facing', 'Private garden', 'Community pool'], description: 'A family townhouse facing the park, vacant on transfer, minutes from schools and the mall.' },
+          { id: 5, title: 'Upgraded Studio | Near Metro | Chiller Free', type: 'Apartment', mode: 'Rent', price: 62000, location: 'Jumeirah Village Circle', beds: 1, baths: 1, area: 460, photos: 10, image: 'photo-1560448204-e02f11c3d0e2', features: ['Chiller free', 'Balcony', 'Gym'], description: 'An upgraded studio with a balcony and built-in wardrobes, ready to move in.' },
+          { id: 6, title: 'Canal View 2BR | Furnished | Flexible Cheques', type: 'Apartment', mode: 'Rent', price: 165000, location: 'Business Bay', beds: 2, baths: 2, area: 1180, photos: 16, image: 'photo-1493809842364-78817add7ffb', features: ['Canal view', 'Furnished', 'Multiple cheques'], description: 'A furnished two-bedroom with canal views and flexible payment terms, close to Downtown.' },
+          { id: 7, title: 'Full-Floor Penthouse | Private Terrace | Sea View', type: 'Penthouse', mode: 'Buy', price: 12900000, location: 'Dubai Marina', beds: 4, baths: 5, area: 5100, photos: 28, image: 'photo-1600585154340-be6161a56a0c', features: ['Private terrace', 'Sea view', 'Private lift'], description: 'A full-floor penthouse with a wraparound terrace, private lift lobby and open sea views.' },
+          { id: 8, title: 'Fitted Grade-A Office | Partitioned | Burj View', type: 'Office', mode: 'Rent', commercial: true, price: 420000, location: 'Business Bay', beds: 0, baths: 2, area: 2600, photos: 12, image: 'photo-1497366216548-37526070297c', features: ['Fitted & partitioned', '6 parking bays', 'Meeting rooms'], description: 'A fitted, partitioned office in a Grade-A tower with meeting rooms and a pantry, ready for occupation.' },
+          { id: 9, title: 'Prime Retail Unit | High Footfall | Shell & Core', type: 'Retail', mode: 'Buy', commercial: true, price: 5200000, location: 'Downtown Dubai', beds: 0, baths: 1, area: 1900, photos: 9, image: 'photo-1441986300917-64674bd600d8', features: ['Street frontage', 'High footfall', 'Shell & core'], description: 'A street-facing retail unit on a busy boulevard, suitable for F&B or a flagship store.' },
+        ],
+
+        searchGroups: [
+          { title: 'Apartments for Rent by Area', items: [
+            { label: 'Apartments for rent in Dubai Marina', filter: { mode: 'Rent', type: 'Apartment', query: 'Dubai Marina' } },
+            { label: 'Apartments for rent in Business Bay', filter: { mode: 'Rent', type: 'Apartment', query: 'Business Bay' } },
+            { label: 'Apartments for rent in Jumeirah Village Circle', filter: { mode: 'Rent', type: 'Apartment', query: 'Jumeirah Village Circle' } },
+            { label: 'Apartments for rent in Downtown Dubai', filter: { mode: 'Rent', type: 'Apartment', query: 'Downtown Dubai' } },
+          ] },
+          { title: 'Apartments for Sale', items: [
+            { label: 'Apartments for sale in Dubai', filter: { mode: 'Buy', type: 'Apartment' } },
+            { label: 'Apartments for sale in Dubai Marina', filter: { mode: 'Buy', type: 'Apartment', query: 'Dubai Marina' } },
+            { label: 'Apartments for sale in Downtown Dubai', filter: { mode: 'Buy', type: 'Apartment', query: 'Downtown Dubai' } },
+            { label: 'Penthouses for sale in Dubai', filter: { mode: 'Buy', type: 'Penthouse' } },
+          ] },
+          { title: 'Villas & Townhouses', items: [
+            { label: 'Villas for sale in Dubai', filter: { mode: 'Buy', type: 'Villa' } },
+            { label: 'Villas for sale in Palm Jumeirah', filter: { mode: 'Buy', type: 'Villa', query: 'Palm Jumeirah' } },
+            { label: 'Townhouses for sale in Dubai Hills Estate', filter: { mode: 'Buy', type: 'Townhouse', query: 'Dubai Hills Estate' } },
+          ] },
+          { title: 'Commercial & General Properties', items: [
+            { label: 'Properties for rent in Dubai', filter: { mode: 'Rent' } },
+            { label: 'Properties for sale in Dubai', filter: { mode: 'Buy' } },
+            { label: 'Offices for rent in Dubai', filter: { mode: 'Commercial', type: 'Office' } },
+            { label: 'Retail shops for sale in Dubai', filter: { mode: 'Commercial', type: 'Retail' } },
+          ] },
+        ],
+
+        emi: { amount: 2000000, rate: 4.5, years: 25 },
+        form: { name: '', phone: '', email: '', interest: 'Buy', message: '', website: '', errors: {}, error: '', sending: false, sent: false },
+        news: { email: '', error: '', sending: false, sent: false },
+
+        // ---- Listings logic ----
+        matchMode(p, mode) {
+          if (mode === 'All') return true;
+          if (mode === 'Commercial') return !!p.commercial;
+          return p.mode === mode && !p.commercial;
+        },
+        get filtered() {
+          const f = this.filters, q = f.query.trim().toLowerCase();
+          const list = this.properties.filter(p =>
+            this.matchMode(p, f.mode) &&
+            (f.type === 'All types' || p.type === f.type) &&
+            (!f.savedOnly || this.saved.includes(p.id)) &&
+            (!q || [p.title, p.location, p.type, p.description, ...p.features].join(' ').toLowerCase().includes(q))
+          );
+          if (f.sort === 'low') list.sort((a, b) => a.price - b.price);
+          if (f.sort === 'high') list.sort((a, b) => b.price - a.price);
+          if (f.sort === 'area') list.sort((a, b) => b.area - a.area);
+          return list;
+        },
+        get listTitle() {
+          const f = this.filters;
+          if (f.savedOnly) return 'Saved properties';
+          return { All: 'All properties', Buy: 'Properties for sale', Rent: 'Properties for rent', Commercial: 'Commercial properties' }[f.mode];
+        },
+        get spotlight() { return this.spotlights[this.spot]; },
+        areaCount(area) { return this.properties.filter(p => p.location === area).length; },
+        // Open the full listing view with the given filters and scroll to it
+        show(f) {
+          this.resetFilters();
+          Object.assign(this.filters, f);
+          this.showAll = true;
+          this.menuOpen = false;
+          this.$nextTick(() => document.getElementById('properties').scrollIntoView({ behavior: 'smooth' }));
+        },
+        resetFilters() { this.filters = { mode: 'All', type: 'All types', query: '', sort: 'featured', savedOnly: false }; },
+        isSaved(id) { return this.saved.includes(id); },
+        toggleSave(id) {
+          const was = this.isSaved(id);
+          this.saved = was ? this.saved.filter(x => x !== id) : [...this.saved, id];
+          localStorage.setItem('rr-saved', JSON.stringify(this.saved));
+          this.notify(was ? 'Removed from your shortlist' : 'Saved to your shortlist');
+        },
+        notify(msg) {
+          this.toast = msg;
+          clearTimeout(this._toastTimer);
+          this._toastTimer = setTimeout(() => { this.toast = ''; }, 2400);
+        },
+        onScroll() {
+          this.sy = window.scrollY;
+          this.scrolled = this.sy > 24;
+        },
+        enquireText(msg) { this.form.message = msg; this.form.sent = false; },
+        enquire(p) {
+          this.form.interest = p.mode;
+          this.enquireText(`I'm interested in "${p.title}" (${p.location}).`);
+          this.selected = null;
+          this.$nextTick(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }));
+        },
+
+        // ---- Formatting & links ----
+        img(id, w) { return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`; },
+        money(n) { return this.currency + ' ' + Math.round(n).toLocaleString(this.locale); },
+        get telHref() { return 'tel:' + this.contact.phone.replace(/\s/g, ''); },
+        waHref(p) { return 'https://wa.me/' + this.contact.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(`Hi, I'm interested in "${p.title}" (${p.location}).`); },
+
+        // ---- Mortgage ----
+        get emiMonthly() {
+          const r = this.emi.rate / 1200, n = this.emi.years * 12, k = Math.pow(1 + r, n);
+          return this.emi.amount * r * k / (k - 1);
+        },
+        get emiInterest() { return this.emiMonthly * this.emi.years * 12 - this.emi.amount; },
+        get principalShare() { return this.emi.amount / (this.emi.amount + this.emiInterest) * 100; },
+
+        // ---- Sending to the backend ----
+        async post(url, data) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 15000);
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ ...data, page: location.href, submittedAt: new Date().toISOString() }),
+              signal: ctrl.signal,
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+          } finally { clearTimeout(timer); }
+        },
+        async submitForm() {
+          if (this.form.sending) return;
+          const e = {};
+          if (this.form.name.length < 2) e.name = 'Please enter your name.';
+          if (this.form.phone.replace(/\D/g, '').length < 7) e.phone = 'Please enter a valid phone number.';
+          if (this.form.email && !/^\S+@\S+\.\S+$/.test(this.form.email)) e.email = 'Please enter a valid email.';
+          this.form.errors = e;
+          if (Object.keys(e).length) return;
+          if (this.form.website) { this.form.sent = true; return; } // bot filled the honeypot: drop silently
+
+          const { name, phone, email, interest, message } = this.form;
+          this.form.error = '';
+          this.form.sending = true;
+          try {
+            await this.post(this.formEndpoint, { name, phone, email, interest, message });
+            this.form.sent = true;
+          } catch (err) {
+            console.error('Enquiry failed:', err);
+            this.form.error = "Sorry, we couldn't send your enquiry.";
+          } finally { this.form.sending = false; }
+        },
+        resetForm() { this.form = { name: '', phone: '', email: '', interest: 'Buy', message: '', website: '', errors: {}, error: '', sending: false, sent: false }; },
+        async subscribe() {
+          if (this.news.sending) return;
+          if (!/^\S+@\S+\.\S+$/.test(this.news.email)) { this.news.error = 'Please enter a valid email.'; return; }
+          this.news.error = '';
+          this.news.sending = true;
+          try {
+            await this.post(this.newsletterEndpoint, { email: this.news.email });
+            this.news.sent = true;
+          } catch (err) {
+            console.error('Subscribe failed:', err);
+            this.news.error = "Sorry, we couldn't subscribe you. Please try again.";
+          } finally { this.news.sending = false; }
+        },
+
+        init() {
+          this.onScroll();
+          setInterval(() => { this.spot = (this.spot + 1) % this.spotlights.length; }, 5000);
+          const kinds = (mode, list) => list.map(([label, type]) => ({ label, href: '#properties', go: () => this.show({ mode, type }) }));
+          const homes = [['Apartments', 'Apartment'], ['Villas', 'Villa'], ['Townhouses', 'Townhouse'], ['Penthouses', 'Penthouse']];
+          this.nav = [
+            { label: 'Rent', href: '#properties', go: () => this.show({ mode: 'Rent' }), children: kinds('Rent', homes) },
+            { label: 'Buy', href: '#properties', go: () => this.show({ mode: 'Buy' }), children: [...kinds('Buy', homes), { label: 'Off-plan', href: '#properties', go: () => this.show({ mode: 'Buy', query: 'off-plan' }) }] },
+            { label: 'Commercial', href: '#properties', go: () => this.show({ mode: 'Commercial' }), children: kinds('Commercial', [['Offices', 'Office'], ['Retail', 'Retail']]) },
+            { label: 'Developments', href: '#developments' },
+            { label: 'Areas', href: '#areas' },
+            { label: 'Resources', href: '#calculator', children: [
+              { label: 'Mortgage calculator', href: '#calculator' },
+              { label: 'Popular searches', href: '#searches' },
+              { label: 'Careers', href: '#careers' },
+            ] },
+            { label: 'Blog', href: 'blog.html' },
+            { label: 'Contact', href: '#contact' },
+          ];
+        },
+      };
+    }
+  </script>
+</body>
+</html>

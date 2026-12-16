@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Realtors — User Account</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+  <meta name="theme-color" content="#020817" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { DEFAULT: '#020817' },
+            gold: { DEFAULT: '#D4A84B', light: '#F1D58A' },
+            ink: '#F5F5F7', mute: 'rgba(255,255,255,0.7)', line: 'rgba(255,255,255,0.2)', mist: 'rgba(255,255,255,0.1)',
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    [x-cloak] { display: none !important; }
+    body { letter-spacing: -0.011em; }
+    .glass { border: 1px solid rgba(255,255,255,.12); background: linear-gradient(160deg, rgba(16,41,92,.62), rgba(6,18,48,.78)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 20px 60px -10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.06); }
+    .field { width: 100%; border-radius: 13.6px; background: rgba(2,8,23,.5); border: 1px solid rgba(255,255,255,.14); color: #fff; padding: 13px 14px; font-size: 15px; outline: none; transition: border-color .15s, background .15s; }
+    .field::placeholder { color: rgba(255,255,255,.6); }
+    .field:focus { border-color: #F1D58A; background: rgba(2,8,23,.7); }
+    .field.bad { border-color: #f87171; }
+    .btn { width: 100%; border-radius: 14.4px; padding: 14px; font-size: 15px; font-weight: 700; transition: filter .2s, background .2s; }
+    .btn { position: relative; overflow: hidden; isolation: isolate; transition: background-position .6s ease, box-shadow .3s ease, transform .2s ease, background-color .3s ease; }
+    .btn:not(:disabled) { background: linear-gradient(110deg, #F1D58A, #D4A84B 45%, #B8862F 75%, #E5BF66); background-size: 220% 100%; color: #020817; box-shadow: 0 8px 26px -6px rgba(212,168,75,.7), inset 0 1px 0 rgba(255,255,255,.6); }
+    .btn:not(:disabled)::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s ease; }
+    .btn:not(:disabled):hover { background-position: 100% 0; transform: translateY(-1px); }
+    .btn:not(:disabled):hover::after { transform: translateX(120%); }
+    .btn:not(:disabled):active { transform: scale(.98); }
+    h1, h2 { font-weight: 800 !important; letter-spacing: -0.02em !important; }
+    .gold-text { background: linear-gradient(100deg, #F8E7B5, #E5BF66 30%, #D4A84B 60%, #F1D58A 90%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldflow 6s linear infinite; }
+    @keyframes goldflow { to { background-position: 200% center; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+    @keyframes kenburns { from { transform: scale(1.03); } to { transform: scale(1.14); } }
+    @keyframes swap { from { opacity: 0; transform: translateX(18px); } }
+    .in-up { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
+    .in-pop { animation: pop 1s cubic-bezier(.2,.7,.2,1) backwards .15s; }
+    .kenburns { animation: kenburns 24s ease-in-out infinite alternate; }
+    form { animation: swap .45s cubic-bezier(.2,.7,.2,1); }
+    :focus-visible { outline: 2px solid #E5BF66; outline-offset: 2px; }
+    .field:focus { box-shadow: 0 0 0 4px rgba(212,168,75,.18); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+    .btn:disabled { background: rgba(255,255,255,.16); color: rgba(255,255,255,.55); cursor: not-allowed; }
+    .ulink { font-weight: 500; color: #fff; border-bottom: 1px solid rgba(255,255,255,.35); transition: color .15s, border-color .15s; }
+    .ulink:hover { color: #F1D58A; border-color: #F1D58A; }
+  </style>
+</head>
+
+<body class="bg-navy font-sans text-ink antialiased" x-data="account()">
+  <!-- Full-page backdrop the glass sits on -->
+  <div class="fixed inset-0 -z-10">
+    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=70" alt="" class="kenburns h-full w-full object-cover" onerror="this.remove()" />
+    <div class="absolute inset-0" style="background: radial-gradient(40vw 40vw at 15% 20%, rgba(212,168,75,.12), transparent 70%), linear-gradient(to right, rgba(2,8,23,.92), rgba(2,8,23,.7) 55%, rgba(2,8,23,.8));"></div>
+  </div>
+  <div class="grid min-h-screen lg:grid-cols-2">
+
+    <!-- ============ LEFT: brand panel ============ -->
+    <aside class="hidden lg:flex lg:items-center">
+
+      <div class="mx-auto w-full max-w-[560px] px-12 xl:px-16">
+        <h1 class="in-up max-w-md text-[28px] font-medium leading-snug tracking-tight text-white">Your gateway to Dubai's <span class="gold-text">finest properties</span></h1>
+        <ul class="mt-8 space-y-5">
+          <template x-for="(b, i) in benefits" :key="b">
+            <li class="in-up flex items-center gap-4 text-[15px] font-medium text-white" :style="`--d: ${200 + i * 130}ms`">
+              <span class="glass grid h-7 w-7 shrink-0 place-items-center rounded-full !shadow-none text-gold-light">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </span>
+              <span x-text="b"></span>
+            </li>
+          </template>
+        </ul>
+        <div class="in-up mt-10 flex items-center gap-4 border-t border-white/15 pt-8" style="--d: 620ms">
+          <img src="assets/logo.webp" alt="RAG Holdings" class="h-14 w-auto" />
+          <p class="border-l border-white/25 pl-4 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-gold-light">RAG Realtors<br /><span class="text-white/60">Part of RAG Holdings</span></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ RIGHT: forms ============ -->
+    <main class="flex min-h-screen flex-col px-5 py-6 sm:px-8">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="inline-flex items-center gap-3 text-sm">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 text-mute" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+          <span class="ulink">Back to homepage</span>
+        </a>
+        <!-- Logo shown on small screens, where the brand panel is hidden -->
+        <span class="glass rounded-lg px-3 py-2 !shadow-none lg:hidden"><img src="assets/logo.webp" alt="RAG Holdings" class="h-8 w-auto" /></span>
+      </div>
+
+      <div class="flex flex-1 items-center justify-center py-10">
+        <div class="glass in-pop w-full max-w-[460px] rounded-2xl p-7 sm:p-10">
+
+          <!-- ---- Sign in ---- -->
+          <form x-show="view === 'login'" @submit.prevent="signIn()" novalidate>
+            <h2 class="text-[26px] font-medium tracking-tight">Sign in to your account</h2>
+            <div class="mt-7 space-y-3">
+              <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" />
+              <p x-show="errors.email" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.email"></p>
+              <div class="relative">
+                <input x-model="password" :type="showPw ? 'text' : 'password'" placeholder="Password" aria-label="Password" autocomplete="current-password" class="field pr-12" :class="errors.password && 'bad'" />
+                <button type="button" @click="showPw = !showPw" :aria-pressed="showPw" aria-label="Toggle password visibility" class="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center text-white">
+                  <svg x-show="!showPw" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                  <svg x-show="showPw" x-cloak viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></svg>
+                </button>
+              </div>
+              <p x-show="errors.password" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.password"></p>
+            </div>
+            <p x-show="error" x-cloak role="alert" class="mt-4 rounded-md border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200" x-text="error"></p>
+            <button class="btn mt-5" :disabled="sending || !email || !password" x-text="sending ? 'Signing in…' : 'Sign in'"></button>
+            <p class="mt-5 text-center text-sm"><a href="#forgot" class="ulink">Forgot your password?</a></p>
+            <p class="mt-7 text-center text-sm text-mute">Don't have an account? <a href="#signup" class="ulink ml-1">Sign up</a></p>
+          </form>
+
+          <!-- ---- Sign up ---- -->
+          <form x-show="view === 'signup'" x-cloak @submit.prevent="signUp()" novalidate>
+            <h2 class="text-[26px] font-medium tracking-tight">Create your account</h2>
+            <div class="mt-7 space-y-3">
+              <input x-model.trim="name" type="text" placeholder="Full name" aria-label="Full name" autocomplete="name" class="field" :class="errors.name && 'bad'" />
+              <p x-show="errors.name" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.name"></p>
+              <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" />
+              <p x-show="errors.email" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.email"></p>
+              <div class="relative">
+                <input x-model="password" :type="showPw ? 'text' : 'password'" placeholder="Password (at least 8 characters)" aria-label="Password" autocomplete="new-password" class="field pr-12" :class="errors.password && 'bad'" />
+                <button type="button" @click="showPw = !showPw" :aria-pressed="showPw" aria-label="Toggle password visibility" class="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center text-white">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path x-show="showPw" d="M4 4l16 16"/></svg>
+                </button>
+              </div>
+              <p x-show="errors.password" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.password"></p>
+            </div>
+            <p x-show="error" x-cloak role="alert" class="mt-4 rounded-md border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200" x-text="error"></p>
+            <button class="btn mt-5" :disabled="sending || !name || !email || !password" x-text="sending ? 'Creating account…' : 'Sign up'"></button>
+            <p class="mt-7 text-center text-sm text-mute">Already have an account? <a href="#login" class="ulink ml-1">Sign in</a></p>
+          </form>
+
+          <!-- ---- Forgot password ---- -->
+          <form x-show="view === 'forgot'" x-cloak @submit.prevent="forgot()" novalidate>
+            <h2 class="text-[26px] font-medium tracking-tight">Reset your password</h2>
+            <div x-show="!resetSent">
+              <p class="mt-3 text-sm text-mute">Enter your email and we'll send you a link to set a new password.</p>
+              <div class="mt-6 space-y-3">
+                <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" />
+                <p x-show="errors.email" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.email"></p>
+              </div>
+              <p x-show="error" x-cloak role="alert" class="mt-4 rounded-md border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200" x-text="error"></p>
+              <button class="btn mt-5" :disabled="sending || !email" x-text="sending ? 'Sending…' : 'Send reset link'"></button>
+            </div>
+            <p x-show="resetSent" x-cloak class="mt-5 rounded-md bg-mist px-4 py-4 text-sm">If an account exists for <b x-text="email"></b>, a reset link is on its way.</p>
+            <p class="mt-7 text-center text-sm"><a href="#login" class="ulink">Back to sign in</a></p>
+          </form>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function account() {
+      return {
+        // ---- Your backend URLs. Each receives a POST with a JSON body and should reply 2xx on success. ----
+        //   login:  { email, password }        (reply 401 for wrong credentials)
+        //   signup: { name, email, password }  (reply 409 if the email is already registered)
+        //   forgot: { email }
+        endpoints: { login: '/api/auth/login', signup: '/api/auth/signup', forgot: '/api/auth/forgot-password' },
+        afterLogin: 'index.html',
+
+        benefits: ['Verified listings', 'Priority access to new developments', 'Saved searches and a personalised shortlist'],
+
+        view: 'login',
+        name: '', email: '', password: '',
+        showPw: false, sending: false, resetSent: false,
+        errors: {}, error: '',
+
+        init() {
+          const sync = () => {
+            const v = location.hash.slice(1);
+            this.view = ['login', 'signup', 'forgot'].includes(v) ? v : 'login';
+            this.errors = {}; this.error = ''; this.password = ''; this.showPw = false; this.resetSent = false;
+          };
+          sync();
+          window.addEventListener('hashchange', sync);
+        },
+
+        validate(fields) {
+          const e = {};
+          if (fields.includes('name') && this.name.length < 2) e.name = 'Please enter your name.';
+          if (fields.includes('email') && !/^\S+@\S+\.\S+$/.test(this.email)) e.email = 'Please enter a valid email address.';
+          if (fields.includes('newPassword') && this.password.length < 8) e.password = 'Use at least 8 characters.';
+          this.errors = e;
+          this.error = '';
+          return !Object.keys(e).length;
+        },
+        // Returns the HTTP status, or 0 if the request could not be completed
+        async post(url, data) {
+          this.sending = true;
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 15000);
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(data),
+              signal: ctrl.signal,
+            });
+            return res.status;
+          } catch (err) {
+            console.error('Request failed:', err);
+            return 0;
+          } finally { clearTimeout(timer); this.sending = false; }
+        },
+        ok(status) { return status >= 200 && status < 300; },
+        generic: "Sorry, something went wrong on our side. Please try again shortly.",
+
+        async signIn() {
+          if (this.sending || !this.validate(['email'])) return;
+          const s = await this.post(this.endpoints.login, { email: this.email, password: this.password });
+          if (this.ok(s)) { location.href = this.afterLogin; return; }
+          this.error = s === 401 || s === 403 ? 'Incorrect email or password.' : this.generic;
+        },
+        async signUp() {
+          if (this.sending || !this.validate(['name', 'email', 'newPassword'])) return;
+          const s = await this.post(this.endpoints.signup, { name: this.name, email: this.email, password: this.password });
+          if (this.ok(s)) { location.href = this.afterLogin; return; }
+          this.error = s === 409 ? 'An account with this email already exists. Try signing in.' : this.generic;
+        },
+        async forgot() {
+          if (this.sending || !this.validate(['email'])) return;
+          const s = await this.post(this.endpoints.forgot, { email: this.email });
+          if (this.ok(s)) { this.resetSent = true; return; }
+          this.error = this.generic;
+        },
+      };
+    }
+  </script>
+</body>
+</html>

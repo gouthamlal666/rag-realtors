@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" style="color-scheme: dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — RAG Realtors</title>
+  <meta name="description" content="Property guides and market insights for buyers, renters and investors from RAG Realtors." />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+  <meta name="theme-color" content="#020817" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/blog.js"></script>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-navy font-sans text-ink antialiased" x-data="blogList()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
+  <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+    <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
+      <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
+      <nav class="hidden items-center gap-1 lg:flex">
+        <template x-for="l in links" :key="l.label">
+          <a :href="l.href" :aria-current="l.active ? 'page' : null" class="nav-link px-3 py-3 text-[15px] font-medium transition hover:text-white" :class="l.active ? 'active text-gold-light' : 'text-white/80'" x-text="l.label"></a>
+        </template>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="login.html" class="grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Sign in to your account">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        </a>
+        <a href="index.html#contact" class="btn-gold hidden px-5 py-2.5 text-xs sm:inline-block">Free consultation</a>
+        <button class="grid h-10 w-10 place-items-center rounded-full text-white lg:hidden" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
+          <svg x-show="!menuOpen" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg x-show="menuOpen" x-cloak viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div x-show="menuOpen" x-cloak x-transition.opacity class="h-[calc(100vh-72px)] overflow-y-auto bg-navy/95 px-4 pb-8 lg:hidden">
+      <template x-for="l in links" :key="l.label">
+        <a :href="l.href" class="block border-b border-white/10 py-4 text-lg font-medium" :class="l.active ? 'text-gold-light' : 'text-white'" x-text="l.label"></a>
+      </template>
+      <a href="index.html#contact" class="btn-gold mt-6 block px-5 py-3.5 text-center text-sm">Free consultation</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
+      <p class="hero-in label text-gold-light">RAG Realtors Blog</p>
+      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Insights for buyers, renters and <span class="gold-text">investors</span></h1>
+      <p class="hero-in mt-5 max-w-xl text-mute" style="--d: 240ms">Practical guides from our advisors to help you make confident property decisions.</p>
+      <div class="hero-in mt-8 flex flex-wrap gap-2" style="--d: 360ms" role="group" aria-label="Filter by category">
+        <template x-for="c in categories" :key="c">
+          <button @click="category = c" :aria-pressed="category === c" class="rounded-full border px-5 py-2 text-sm font-semibold transition duration-300"
+                  :class="category === c ? 'gold-grad border-transparent text-navy' : 'border-line text-white/75 hover:border-gold-light hover:text-white'" x-text="c"></button>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ POSTS ============ -->
+    <section class="mx-auto max-w-site px-4 pt-10 lg:px-6 lg:pt-14">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <template x-for="(p, i) in visible" :key="p.slug">
+          <a :href="url(p.slug)" x-reveal="i * 110" class="post-card group glass flex flex-col overflow-hidden rounded-2xl" :class="i === 0 && 'lg:col-span-2 lg:grid lg:grid-cols-[1.2fr_1fr]'">
+            <div class="img-fallback relative overflow-hidden" :class="i === 0 ? 'h-64 lg:h-full lg:min-h-[420px]' : 'h-64'">
+              <img :src="img(p.image, i === 0 ? 1400 : 900)" :alt="p.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" onerror="this.style.display='none'" />
+              <span x-show="i === 0 && category === 'All'" class="label gold-grad absolute left-4 top-4 rounded-full px-3 py-1.5 text-navy">Latest</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6 sm:p-8" :class="i === 0 && 'lg:justify-center lg:p-12'">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-mute">
+                <span class="label rounded-full bg-gold/15 px-3 py-1 text-gold-light" x-text="p.category"></span>
+              <span x-text="date(p.date)"></span>
+              <span aria-hidden="true">·</span>
+              <span x-text="p.readMinutes + ' min read'"></span>
+              </div>
+              <h2 class="mt-4 font-semibold leading-snug tracking-tight text-white transition group-hover:text-gold-light" :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'" x-text="p.title"></h2>
+              <p class="mt-3 text-[15px] leading-relaxed text-mute" x-text="p.excerpt"></p>
+              <span class="more-link mt-6 text-white">Read article <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+            </div>
+          </a>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
+      <div x-reveal class="glass flex flex-col items-start gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
+        <div>
+          <h2 class="text-2xl font-medium uppercase tracking-tight text-white sm:text-3xl">Have a question about a property?</h2>
+          <p class="mt-2 text-mute">Talk it through with one of our advisors.</p>
+        </div>
+        <a href="index.html#contact" class="btn-gold shrink-0 px-7 py-3.5 text-sm">Free consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="glass-bar mt-16 text-white lg:mt-24">
+    <div class="mx-auto flex max-w-site flex-col gap-8 px-4 py-12 sm:flex-row sm:items-center sm:justify-between lg:px-6">
+      <div class="flex items-center gap-5">
+        <img src="assets/logo.webp" alt="RAG Holdings" class="h-16 w-auto" />
+        <p class="max-w-xs text-sm leading-relaxed text-white/60">RAG Realtors — buy, rent and invest in property with the backing of RAG Holdings.</p>
+      </div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="index.html#properties" class="hover:text-white">Properties</a>
+        <a href="index.html#developments" class="hover:text-white">Developments</a>
+        <a href="blog.html" class="hover:text-white">Blog</a>
+        <a href="index.html#contact" class="hover:text-white">Contact</a>
+      </nav>
+    </div>
+    <div class="mx-auto max-w-site border-t border-white/10 px-4 py-6 text-xs text-white/45 lg:px-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span x-text="new Date().getFullYear()"></span> RAG Realtors. All rights reserved.</p>
+      <nav class="flex gap-6 pr-16" aria-label="Legal">
+        <a href="terms.html" class="transition hover:text-white">Terms &amp; Conditions</a>
+        <a href="privacy.html" class="transition hover:text-white">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button x-show="sy > 700" x-cloak x-transition.opacity.duration.300ms @click="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top"
+          class="glass fixed bottom-6 right-5 z-30 grid h-12 w-12 place-items-center rounded-full text-white transition hover:-translate-y-1 hover:text-gold-light">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</body>
+</html>
