@@ -19,7 +19,7 @@
 /* 4. Parallax: banner and panel photos drift as the page scrolls (browsers that support scroll timelines) */
 @supports (animation-timeline: view()) {
   @keyframes drift-y { from { translate: 0 -7%; } to { translate: 0 7%; } }
-  .banner .img-fallback > img, .cta-img, .parallax {
+  .banner .img-fallback > img, .cta-img {
     scale: 1.16;
     animation: drift-y linear both;
     animation-timeline: view();
@@ -32,5 +32,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal.in { opacity: 1; animation: none !important; filter: none; }
-  .banner .img-fallback > img, .cta-img, .parallax, .banner > div:last-child { animation: none !important; scale: 1; }
+  .banner .img-fallback > img, .cta-img, .banner > div:last-child { animation: none !important; scale: 1; }
 }

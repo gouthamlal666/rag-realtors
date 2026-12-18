@@ -281,6 +281,5 @@ const BLOG_POSTS = [
   },
 ];
 
-const blogImg = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 const blogDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const blogUrl = slug => 'blog-post.html?post=' + encodeURIComponent(slug);

@@ -89,17 +89,14 @@
     /* ---- Motion ---- */
     @keyframes goldflow { to { background-position: 200% center; } }
     @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
-    @keyframes zoomin { from { opacity: 0; transform: scale(.94) translateY(20px); } }
     @keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%, -4%, 0) scale(1.08); } }
     @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
     .reveal { opacity: 0; }
-    .reveal.in { opacity: 1; animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
-    .reveal.zoom.in { animation-name: zoomin; }
+    .reveal.in { opacity: 1; }
     .hero-in { animation: rise 1s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
     body::before { animation: drift 26s ease-in-out infinite; inset: -8% !important; }
     .h-section { position: relative; padding-bottom: .7rem; }
     .h-section::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 64px; border-radius: 3px; background: linear-gradient(90deg, #F8E7B5, #D4A84B, #B8862F); transform-origin: left; transition: transform .9s cubic-bezier(.2,.7,.2,1) .25s; }
-    .h-section.reveal:not(.in)::after { transform: scaleX(0); }
     .nav-link { position: relative; }
     .nav-link::after { content: ''; position: absolute; left: .75rem; right: .75rem; bottom: .45rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #F8E7B5, #D4A84B); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
     .group:hover > .nav-link::after, .nav-link:focus-visible::after { transform: scaleX(1); }
@@ -727,7 +724,6 @@
 
         // ---- Formatting & links ----
         img: RAG.img,
-        money: RAG.money,
         get telHref() { return 'tel:' + this.contact.phone.replace(/\s/g, ''); },
         waHref(p) { return RAG.waHref(`Hi, I'm interested in "${p.title}" (${p.location}).`); },
 
