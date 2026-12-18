@@ -167,6 +167,7 @@ function chrome(active = '') {
     sy: 0,
     menuOpen: false,
     toast: '',
+    search: { mode: 'Buy', query: '' },   // quick search bar under the header
     nav: RAG.nav(),
     contact: RAG.contact,
     telHref: RAG.telHref,
@@ -175,6 +176,7 @@ function chrome(active = '') {
     saved: RAG.loadSaved(),
     img: RAG.img, money: RAG.money, listUrl: RAG.listUrl, propertyUrl: RAG.propertyUrl, developmentUrl: RAG.developmentUrl,
     onScroll() { this.sy = window.scrollY; this.scrolled = this.sy > 24; },
+    runSearch() { location.href = RAG.listUrl({ mode: this.search.mode, query: this.search.query.trim() }); },
     isSaved(id) { return this.saved.includes(id); },
     toggleSave(id) {
       const was = this.isSaved(id);
@@ -188,6 +190,7 @@ function chrome(active = '') {
       this._toastTimer = setTimeout(() => { this.toast = ''; }, 2400);
     },
     waHref(p) { return RAG.waHref(`Hi, I'm interested in "${p.title}" (${p.location}).`); },
+    whatsapp: RAG.waHref('Hi, I would like to speak to a RAG Realtors advisor.'),
     async copyLink() {
       try { await navigator.clipboard.writeText(location.href); this.notify('Link copied'); }
       catch (e) { window.prompt('Copy this link:', location.href); }
@@ -270,29 +273,35 @@ function listingsPage() {
   const q = new URLSearchParams(location.search);
   const pick = (value, allowed, fallback) => allowed.includes(value) ? value : fallback;
   const modes = ['All', 'Buy', 'Rent', 'Commercial'], bedOptions = ['Any', '1', '2', '3', '4+'];
-  const blank = () => ({ mode: 'All', type: 'All types', query: '', beds: 'Any', sort: 'featured', savedOnly: false });
+  const areaNames = RAG.areas.map(a => a.name);
+  const blank = () => ({ mode: 'All', type: 'All types', area: '', query: '', beds: 'Any', sort: 'featured', savedOnly: false });
   return {
     ...chrome(),
-    modes, bedOptions,
+    modes, bedOptions, areaNames,
     types: RAG.types,
     filters: {
       mode: pick(q.get('mode'), modes, 'All'),
       type: pick(q.get('type'), RAG.types, 'All types'),
+      area: pick(q.get('area'), areaNames, ''),
       query: q.get('q') || '',
       beds: pick(q.get('beds'), bedOptions, 'Any'),
       sort: pick(q.get('sort'), ['featured', 'low', 'high', 'area'], 'featured'),
       savedOnly: q.get('saved') === '1',
     },
     get active() { return ['Buy', 'Rent', 'Commercial'].includes(this.filters.mode) ? this.filters.mode : ''; },
-    get filtered() {
+    // Does a listing pass the current filters? `anyType` skips the type filter (used for the counts on the type chips).
+    matches(p, anyType) {
       const f = this.filters, text = f.query.trim().toLowerCase();
-      const list = RAG.properties.filter(p =>
-        (f.mode === 'All' || (f.mode === 'Commercial' ? !!p.commercial : p.mode === f.mode && !p.commercial)) &&
-        (f.type === 'All types' || p.type === f.type) &&
+      return (f.mode === 'All' || (f.mode === 'Commercial' ? !!p.commercial : p.mode === f.mode && !p.commercial)) &&
+        (anyType || f.type === 'All types' || p.type === f.type) &&
+        (!f.area || p.location === f.area) &&
         (f.beds === 'Any' || (f.beds === '4+' ? p.beds >= 4 : p.beds === Number(f.beds))) &&
         (!f.savedOnly || this.saved.includes(p.id)) &&
-        (!text || [p.title, p.location, p.type, p.description, p.ref, ...p.features].join(' ').toLowerCase().includes(text))
-      );
+        (!text || [p.title, p.location, p.type, p.description, p.ref, ...p.features].join(' ').toLowerCase().includes(text));
+    },
+    typeCount(t) { return RAG.properties.filter(p => this.matches(p, true) && (t === 'All types' || p.type === t)).length; },
+    get filtered() {
+      const f = this.filters, list = RAG.properties.filter(p => this.matches(p));
       if (f.sort === 'low') list.sort((a, b) => a.price - b.price);
       if (f.sort === 'high') list.sort((a, b) => b.price - a.price);
       if (f.sort === 'area') list.sort((a, b) => b.area - a.area);
@@ -301,7 +310,7 @@ function listingsPage() {
     get title() {
       const f = this.filters;
       if (f.savedOnly) return 'Saved properties';
-      return { All: 'All properties', Buy: 'Properties for sale', Rent: 'Properties for rent', Commercial: 'Commercial properties' }[f.mode];
+      return { All: 'Properties', Buy: 'Properties for sale', Rent: 'Properties for rent', Commercial: 'Commercial properties' }[f.mode] + ' in ' + (f.area || 'Dubai');
     },
     reset() { this.filters = blank(); },
     init() {
@@ -328,6 +337,11 @@ function propertyPage() {
     ...enquiry(property ? { interest: property.mode, reference: property.ref, message: `I'm interested in "${property.title}" (${property.ref}). Please contact me with more details.` } : {}),
     property, similar,
     shot: 0,
+    viewer: false,     // full-screen photo viewer
+    showForm: false,   // enquiry form in the side panel
+    project: property ? RAG.developments.find(d => d.area === property.location) || null : null,
+    get purpose() { return property.mode === 'Buy' ? 'sale' : 'rent'; },
+    get listMode() { return property.commercial ? 'Commercial' : property.mode; },
     step(n) { const len = property.gallery.length; this.shot = (this.shot + n + len) % len; },
     // Indicative repayment: 80% loan over 25 years at 4.5%
     get monthly() {
@@ -343,7 +357,13 @@ function propertyPage() {
 
 // developments.html
 function developmentsPage() {
-  return { ...chrome('Developments'), developments: RAG.developments, init() { this.onScroll(); } };
+  return {
+    ...chrome('Developments'),
+    status: 'All',
+    statuses: ['All', ...new Set(RAG.developments.map(d => d.status))],
+    get developments() { return RAG.developments.filter(d => this.status === 'All' || d.status === this.status); },
+    init() { this.onScroll(); },
+  };
 }
 
 // development.html?d=…
@@ -381,7 +401,6 @@ function contactPage() {
   return {
     ...chrome('Contact'),
     ...enquiry({ interest: interests.includes(wanted) ? wanted : 'Buy' }),
-    whatsapp: RAG.waHref('Hi, I would like to speak to a RAG Realtors advisor.'),
     init() { this.onScroll(); },
   };
 }
@@ -397,6 +416,9 @@ function careersPage() {
       { title: 'Off-Plan Sales Specialist', team: 'Developments', summary: 'Present new launches to investors, explain payment plans and manage reservations with developers.' },
       { title: 'Listings & Marketing Coordinator', team: 'Marketing', summary: 'Prepare listings, coordinate photography and keep our property portfolio accurate and up to date.' },
     ],
+    team: 'All departments',
+    get teams() { return ['All departments', ...new Set(this.roles.map(r => r.team))]; },
+    get openRoles() { return this.roles.filter(r => this.team === 'All departments' || r.team === this.team); },
     apply(role) {
       this.form.sent = false;
       this.form.reference = role.title;

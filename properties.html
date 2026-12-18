@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,40 +82,50 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
-      <p class="hero-in label text-gold-light">Properties in Dubai</p>
-      <h1 class="hero-in mt-4 text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms" x-text="title">All properties</h1>
-      <p class="hero-in mt-5 max-w-2xl text-mute" style="--d: 240ms">Filter by what you need, save the ones you like and enquire in a tap. Can't see the right fit? Tell us and we'll source it.</p>
-
-      <!-- Filters -->
-      <div class="hero-in mt-8 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center" style="--d: 360ms">
-        <div class="inline-flex shrink-0 self-start rounded-lg glass p-1 text-sm font-semibold" role="group" aria-label="Buy, rent or commercial">
+    <!-- Sticky search and filter bar -->
+    <div class="glass-bar sticky top-[72px] z-30 mt-[72px]">
+      <div class="no-scrollbar mx-auto flex max-w-site items-center gap-2 overflow-x-auto px-4 py-2.5 lg:px-6">
+        <div class="flex w-56 shrink-0 items-center rounded-lg border border-line glass-input lg:w-auto lg:min-w-0 lg:flex-1">
+          <input x-model.debounce.200ms="filters.query" type="search" placeholder="Search properties" aria-label="Search properties" class="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-mute" />
+          <span class="grid h-10 w-10 shrink-0 place-items-center text-white/60"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+        </div>
+        <div class="inline-flex shrink-0 rounded-lg border border-line p-1 text-sm font-semibold" role="group" aria-label="Buy, rent or commercial">
           <template x-for="m in modes" :key="m">
-            <button @click="filters.mode = m" :aria-pressed="filters.mode === m" class="rounded-md px-4 py-2 transition" :class="filters.mode === m ? 'gold-grad text-navy' : 'text-mute hover:text-ink'" x-text="m"></button>
+            <button @click="filters.mode = m" :aria-pressed="filters.mode === m" class="rounded-md px-3.5 py-1.5 transition" :class="filters.mode === m ? 'gold-grad text-navy' : 'text-mute hover:text-ink'" x-text="m"></button>
           </template>
         </div>
-        <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Property type">
-          <template x-for="t in types" :key="t">
-            <button @click="filters.type = t" :aria-pressed="filters.type === t" class="shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition"
-                    :class="filters.type === t ? 'border-gold bg-gold/10 text-ink' : 'border-line text-mute hover:border-gold'" x-text="t"></button>
-          </template>
+        <select x-model="filters.area" aria-label="Location" class="shrink-0 rounded-lg border border-line glass-input px-3 py-2.5 text-sm outline-none focus:border-gold">
+          <option value="">Any location</option>
+          <template x-for="a in areaNames" :key="a"><option :value="a" :selected="filters.area === a" x-text="a"></option></template>
+        </select>
+        <select x-model="filters.beds" aria-label="Bedrooms" class="shrink-0 rounded-lg border border-line glass-input px-3 py-2.5 text-sm outline-none focus:border-gold">
+          <template x-for="b in bedOptions" :key="b"><option :value="b" :selected="filters.beds === b" x-text="b === 'Any' ? 'Beds' : b + (b === '1' ? ' bed' : ' beds')"></option></template>
+        </select>
+        <button @click="filters.savedOnly = !filters.savedOnly" :aria-pressed="filters.savedOnly" class="flex shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-semibold transition" :class="filters.savedOnly ? 'border-gold bg-gold/10 text-ink' : 'border-line text-mute hover:border-gold'"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg> Saved (<span x-text="saved.length"></span>)</button>
+      </div>
+    </div>
+
+    <section class="mx-auto max-w-site px-4 pt-5 lg:px-6">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="properties.html">Properties</a><span x-text="title"></span></nav>
+      <h1 class="h-page mt-6" x-text="title">Properties in Dubai</h1>
+      <div class="mt-3 flex items-center justify-between gap-4">
+        <p class="text-sm text-mute" aria-live="polite"><span x-text="filtered.length"></span> <span x-text="filtered.length === 1 ? 'listing' : 'listings'"></span></p>
+        <div class="flex items-center gap-3">
+          <button @click="reset()" class="text-sm font-semibold text-gold-light underline-offset-4 hover:underline">Clear filters</button>
+          <select x-model="filters.sort" aria-label="Sort listings" class="rounded-lg border border-line glass-input px-3 py-2 text-sm font-medium outline-none focus:border-gold">
+            <option value="featured">Recommended</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="area">Largest first</option>
+          </select>
         </div>
       </div>
-      <div class="hero-in mt-3 flex flex-wrap gap-2" style="--d: 420ms">
-        <input x-model.debounce.200ms="filters.query" type="search" placeholder="Area, feature or reference" aria-label="Search listings" class="w-full rounded-lg border border-line glass-input px-4 py-2.5 text-sm outline-none focus:border-gold sm:w-64" />
-        <select x-model="filters.beds" aria-label="Bedrooms" class="flex-1 rounded-lg border border-line glass-input px-3 py-2.5 text-sm outline-none focus:border-gold sm:flex-none">
-          <template x-for="b in bedOptions" :key="b"><option :value="b" :selected="filters.beds === b" x-text="b === 'Any' ? 'Any bedrooms' : b + (b === '1' ? ' bedroom' : ' bedrooms')"></option></template>
-        </select>
-        <select x-model="filters.sort" aria-label="Sort listings" class="flex-1 rounded-lg border border-line glass-input px-3 py-2.5 text-sm outline-none focus:border-gold sm:flex-none">
-          <option value="featured">Sort: featured</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="area">Largest first</option>
-        </select>
-        <button @click="filters.savedOnly = !filters.savedOnly" :aria-pressed="filters.savedOnly" class="shrink-0 rounded-lg border px-4 py-2.5 text-sm font-semibold transition" :class="filters.savedOnly ? 'border-gold bg-gold/10' : 'border-line text-mute hover:border-gold'">Saved (<span x-text="saved.length"></span>)</button>
-        <button @click="reset()" class="shrink-0 px-3 py-2.5 text-sm font-semibold text-gold-light underline-offset-4 hover:underline">Clear all</button>
+      <div class="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Property type">
+        <template x-for="t in types" :key="t">
+          <button x-show="t === 'All types' || typeCount(t) || filters.type === t" @click="filters.type = t" :aria-pressed="filters.type === t" class="shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition"
+                  :class="filters.type === t ? 'border-gold bg-gold/10 text-ink' : 'border-line bg-mist text-white/80 hover:border-gold'"><span x-text="t"></span> <span class="text-mute" x-text="'(' + typeCount(t) + ')'"></span></button>
+        </template>
       </div>
-      <p class="mt-6 text-sm text-mute" aria-live="polite"><span class="font-semibold text-ink" x-text="filtered.length"></span> <span x-text="filtered.length === 1 ? 'property' : 'properties'"></span> found</p>
     </section>
 
     <section class="mx-auto max-w-site px-4 pt-6 lg:px-6">

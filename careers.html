@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,61 +82,68 @@
   </header>
 
   <main>
-    <section class="relative isolate overflow-hidden">
-      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=70" alt="" class="kenburns h-full w-full object-cover" onerror="this.style.display='none'" /></div>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-navy/75 via-navy/70 to-navy"></div>
-      <div class="mx-auto max-w-site px-4 pb-14 pt-36 lg:px-6 lg:pb-20 lg:pt-48">
-        <p class="hero-in label text-gold-light">Careers</p>
-        <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Build your career with <span class="gold-text">RAG Realtors</span></h1>
-        <p class="hero-in mt-5 max-w-2xl text-lg text-white/80" style="--d: 240ms">We are looking for people who care about doing right by clients. If that sounds like you, we would like to hear from you.</p>
-        <a href="#roles" class="hero-in btn-gold mt-8 inline-block px-7 py-3.5 text-sm" style="--d: 360ms">See open roles</a>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-site px-4 pt-6 lg:px-6">
-      <h2 x-reveal class="h-section">Why join us</h2>
-      <div class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div x-reveal="0" class="glass rounded-xl p-6">
-          <span class="gold-grad block h-1 w-10 rounded-full"></span>
-          <h3 class="mt-5 text-lg font-semibold text-white">Room to grow</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-mute">Structured onboarding, regular training and a clear path from consultant to team lead.</p>
+    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
+      <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Careers</span></nav>
+      <div class="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="hero-in label text-gold-light" style="--d: 60ms">Careers</p>
+          <h1 class="hero-in h-page mt-4" style="--d: 120ms">Build your career with <span class="gold-text">RAG Realtors</span></h1>
+          <p class="hero-in mt-5 max-w-xl text-[17px] leading-relaxed text-white/80" style="--d: 200ms">We are looking for people who care about doing right by clients. If that sounds like you, we would like to hear from you.</p>
         </div>
-        <div x-reveal="90" class="glass rounded-xl p-6">
-          <span class="gold-grad block h-1 w-10 rounded-full"></span>
-          <h3 class="mt-5 text-lg font-semibold text-white">Backed by a group</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-mute">As part of RAG Holdings you work with the support, systems and network of an established group.</p>
-        </div>
-        <div x-reveal="180" class="glass rounded-xl p-6">
-          <span class="gold-grad block h-1 w-10 rounded-full"></span>
-          <h3 class="mt-5 text-lg font-semibold text-white">Rewarded for results</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-mute">A transparent commission structure, so you always know what your work is worth.</p>
+        <div class="hero-in img-fallback h-64 overflow-hidden rounded-2xl sm:h-80 lg:h-[400px]" style="--d: 160ms">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=70" alt="The RAG Realtors team at work" class="h-full w-full object-cover" onerror="this.style.display='none'" />
         </div>
       </div>
     </section>
 
-    <section id="roles" class="mx-auto max-w-site scroll-mt-24 px-4 pt-14 lg:px-6 lg:pt-20">
-      <h2 x-reveal class="h-section">Open roles</h2>
-      <ul class="mt-8 space-y-4">
-        <template x-for="(r, i) in roles" :key="r.title">
-          <li x-reveal="i * 80" class="glass flex flex-col gap-5 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p class="label text-gold-light" x-text="r.team + ' · Full-time · Dubai'"></p>
-              <h3 class="mt-2 text-xl font-semibold tracking-tight text-white" x-text="r.title"></h3>
-              <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-mute" x-text="r.summary"></p>
-            </div>
-            <button @click="apply(r)" class="btn-ghost shrink-0 px-6 py-3 text-sm">Apply</button>
+    <section id="roles" class="mx-auto max-w-site scroll-mt-24 px-4 pt-12 lg:px-6 lg:pt-16">
+      <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter by department">
+        <template x-for="t in teams" :key="t">
+          <button @click="team = t" :aria-pressed="team === t" class="shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition"
+                  :class="team === t ? 'gold-grad border-transparent text-navy' : 'border-line bg-mist text-white/80 hover:border-gold'" x-text="t"></button>
+        </template>
+      </div>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <template x-for="r in openRoles" :key="r.title">
+          <li class="glass flex flex-col rounded-xl p-6">
+            <p class="flex items-center justify-between gap-3"><span class="label text-gold-light" x-text="r.team"></span><span class="rounded bg-mist px-2.5 py-1 text-xs font-medium">Full-time</span></p>
+            <h2 class="mt-3 text-xl tracking-tight text-white" style="font-weight: 600 !important" x-text="r.title"></h2>
+            <p class="mt-1.5 text-sm text-mute">Dubai, UAE</p>
+            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-white/80" x-text="r.summary"></p>
+            <button @click="apply(r)" class="btn-gold mt-6 self-start px-5 py-2.5 text-sm">Apply now</button>
           </li>
         </template>
       </ul>
     </section>
 
-    <section id="apply" class="mx-auto grid max-w-site scroll-mt-24 gap-8 px-4 pt-14 lg:grid-cols-[1fr_1.4fr] lg:px-6 lg:pt-20">
+    <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
+      <h2 x-reveal class="h-section">Why join us</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div x-reveal="0" class="glass rounded-xl p-6">
+          <span class="gold-text text-3xl font-extrabold">01</span>
+          <h3 class="mt-3 text-lg font-semibold text-white">Room to grow</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-mute">Structured onboarding, regular training and a clear path from consultant to team lead.</p>
+        </div>
+        <div x-reveal="90" class="glass rounded-xl p-6">
+          <span class="gold-text text-3xl font-extrabold">02</span>
+          <h3 class="mt-3 text-lg font-semibold text-white">Backed by a group</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-mute">As part of RAG Holdings you work with the support, systems and network of an established group.</p>
+        </div>
+        <div x-reveal="180" class="glass rounded-xl p-6">
+          <span class="gold-text text-3xl font-extrabold">03</span>
+          <h3 class="mt-3 text-lg font-semibold text-white">Rewarded for results</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-mute">A transparent commission structure, so you always know what your work is worth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply" class="mx-auto grid max-w-site scroll-mt-24 gap-10 px-4 pt-14 lg:grid-cols-[1fr_1.4fr] lg:px-6 lg:pt-20">
       <div x-reveal>
         <h2 class="h-section">Apply now</h2>
         <p class="mt-6 max-w-md text-mute">Tell us a little about yourself and the role you are interested in. Don't see the right opening? Send a general application and we will keep you in mind.</p>
         <p class="mt-4 max-w-md text-mute">You can also email your CV to <a :href="'mailto:' + contact.email + '?subject=Careers'" class="font-semibold text-gold-light underline-offset-4 hover:underline" x-text="contact.email"></a>.</p>
       </div>
-      <div x-reveal="120" class="glass rounded-2xl p-5 sm:p-8">
+      <div x-reveal="120" class="glass rounded-xl p-5 sm:p-8">
         <p x-show="form.reference && !form.sent" x-cloak class="mb-5 flex items-center justify-between gap-3 rounded-lg bg-gold/10 px-4 py-3 text-sm"><span>Applying for: <span class="font-semibold text-gold-light" x-text="form.reference"></span></span><button @click="form.reference = ''; form.message = ''" class="text-xs text-mute underline underline-offset-2 hover:text-white">Clear</button></p>
         <form x-show="!form.sent" @submit.prevent="submitForm()" novalidate class="space-y-5">
           <div class="grid gap-5 sm:grid-cols-2">

@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">

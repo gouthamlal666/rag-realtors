@@ -89,6 +89,7 @@ const RAG = {
     const p = new URLSearchParams();
     if (f.mode && f.mode !== 'All') p.set('mode', f.mode);
     if (f.type && f.type !== 'All types') p.set('type', f.type);
+    if (f.area) p.set('area', f.area);
     if (f.query) p.set('q', f.query);
     if (f.beds && f.beds !== 'Any') p.set('beds', f.beds);
     if (f.sort && f.sort !== 'featured') p.set('sort', f.sort);

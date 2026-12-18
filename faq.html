@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,135 +82,150 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
-      <p class="hero-in label text-gold-light">FAQs</p>
-      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Questions, <span class="gold-text">answered</span></h1>
-      <p class="hero-in mt-5 max-w-2xl text-mute" style="--d: 240ms">The things buyers, tenants and owners ask us most often. This is general guidance; rules and fees change, so confirm the details with your advisor.</p>
-    </section>
-
-    <div class="mx-auto max-w-4xl px-4 lg:px-6">
-      <section x-reveal class="pt-12">
-        <h2 class="h-section">Buying</h2>
-        <div class="mt-6 space-y-3">
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-0" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>Can foreigners buy property in Dubai?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-0-0" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Yes. Buyers of any nationality can own property in Dubai's designated freehold areas. Your advisor will confirm whether a particular property is freehold before you make an offer.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-1" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>What costs should I budget for beyond the price?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-0-1" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Plan for government transfer and registration fees, agency commission, mortgage arrangement and valuation fees if you are financing, and the annual service charges for the building or community. We give you a full breakdown in writing before you commit.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-2" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>Can I get a mortgage if I do not live in the UAE?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-0-2" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Many UAE banks lend to non-residents, subject to their own criteria on income, deposit and the property itself. We can introduce you to a mortgage advisor early so you know your budget before you start viewing.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-3" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>Should I buy off-plan or a ready property?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-0-3" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Off-plan suits buyers who can wait and want to spread payments; ready property suits buyers who want to move in or earn rent straight away. Our guide <a href="blog-post.html?post=off-plan-vs-ready-property">Off-plan or ready property: how to choose</a> explains the trade-offs.</div>
-          </div>
-        </div>
-      </section>
-      <section x-reveal class="pt-12">
-        <h2 class="h-section">Renting</h2>
-        <div class="mt-6 space-y-3">
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-1-0" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>How is rent paid in Dubai?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-1-0" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Rent is quoted for the year and is commonly paid by post-dated cheques. The number of cheques is negotiable with the landlord and should be written into the tenancy contract.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-1-1" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>What do I need to rent a home?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-1-1" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Typically a copy of your passport, residence visa and Emirates ID, a security deposit and the agreed rent cheques. Requirements can vary between landlords, and we will tell you exactly what is needed for the home you choose.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-1-2" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>Is my tenancy contract registered?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-1-2" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Yes. Tenancy contracts in Dubai should be registered through Ejari. Registration protects both tenant and landlord and is normally needed to connect utilities.</div>
-          </div>
-        </div>
-      </section>
-      <section x-reveal class="pt-12">
-        <h2 class="h-section">Selling and letting</h2>
-        <div class="mt-6 space-y-3">
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-2-0" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>How do I list my property with you?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-2-0" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Send us the property details through the <a href="contact.html?interest=Sell">contact form</a> or call us. We will arrange a visit, advise on price and agree a marketing plan with you before anything is advertised.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-2-1" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>How do you decide what my property is worth?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-2-1" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">We look at recent sales and rentals of comparable properties nearby, current competition, and the condition, view and layout of your own property, then explain how we reached the figure.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-2-2" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>What are your fees?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-2-2" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Our fees depend on the service and are agreed with you in writing before we start. Ask your advisor for the current terms.</div>
-          </div>
-        </div>
-      </section>
-      <section x-reveal class="pt-12">
-        <h2 class="h-section">Working with us</h2>
-        <div class="mt-6 space-y-3">
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-3-0" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>Is the first consultation free?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-3-0" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Yes. The first conversation costs nothing and commits you to nothing.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-3-1" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>Which areas do you cover?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-3-1" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">We work across Dubai, including Dubai Marina, Downtown Dubai, Palm Jumeirah, Business Bay, Dubai Hills Estate and Jumeirah Village Circle. See our <a href="areas.html">area guides</a> for more on each.</div>
-          </div>
-          <div class="glass rounded-xl" x-data="{ open: false }">
-            <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-3-2" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-semibold text-white sm:px-6">
-              <span>How do I save properties I like?</span>
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button></h3>
-            <div id="faq-3-2" x-show="open" x-cloak x-transition.opacity class="faq-answer px-5 pb-5 text-[15px] leading-relaxed text-white/80 sm:px-6">Tap the bookmark on any listing to add it to your shortlist, then open it from the bookmark icon at the top of the page. Your shortlist is stored in the browser you are using, so it will not appear on your other devices.</div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
-      <div x-reveal class="glass flex flex-col items-start gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
-        <div>
-          <h2 class="text-2xl font-medium uppercase tracking-tight text-white sm:text-3xl">Didn't find your answer?</h2>
-          <p class="mt-2 text-mute">Ask us directly and an advisor will get back to you.</p>
-        </div>
-        <a href="contact.html" class="btn-gold shrink-0 px-7 py-3.5 text-sm">Ask a question</a>
+    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
+      <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>FAQs</span></nav>
+      <div class="">
+        <h1 class="hero-in h-page mt-8" style="--d: 80ms">Frequently asked questions</h1>
+        <p class="hero-in mt-4 max-w-2xl text-mute" style="--d: 160ms">The things buyers, tenants and owners ask us most often. This is general guidance; rules and fees change, so confirm the details with your advisor.</p>
       </div>
     </section>
+
+    <div class="mx-auto grid max-w-site gap-10 px-4 pt-8 lg:grid-cols-[1fr_380px] lg:px-6">
+      <div class="min-w-0">
+        <section id="faq-group-0" x-reveal class="scroll-mt-28">
+          <h2 class="h-section">Buying</h2>
+          <div class="mt-5 border-t border-line">
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-0" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>Can foreigners buy property in Dubai?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-0-0" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Yes. Buyers of any nationality can own property in Dubai's designated freehold areas. Your advisor will confirm whether a particular property is freehold before you make an offer.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-1" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>What costs should I budget for beyond the price?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-0-1" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Plan for government transfer and registration fees, agency commission, mortgage arrangement and valuation fees if you are financing, and the annual service charges for the building or community. We give you a full breakdown in writing before you commit.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-2" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>Can I get a mortgage if I do not live in the UAE?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-0-2" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Many UAE banks lend to non-residents, subject to their own criteria on income, deposit and the property itself. We can introduce you to a mortgage advisor early so you know your budget before you start viewing.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-0-3" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>Should I buy off-plan or a ready property?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-0-3" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Off-plan suits buyers who can wait and want to spread payments; ready property suits buyers who want to move in or earn rent straight away. Our guide <a href="blog-post.html?post=off-plan-vs-ready-property">Off-plan or ready property: how to choose</a> explains the trade-offs.</div>
+            </div>
+          </div>
+        </section>
+        <section id="faq-group-1" x-reveal class="scroll-mt-28 pt-10">
+          <h2 class="h-section">Renting</h2>
+          <div class="mt-5 border-t border-line">
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-1-0" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>How is rent paid in Dubai?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-1-0" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Rent is quoted for the year and is commonly paid by post-dated cheques. The number of cheques is negotiable with the landlord and should be written into the tenancy contract.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-1-1" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>What do I need to rent a home?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-1-1" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Typically a copy of your passport, residence visa and Emirates ID, a security deposit and the agreed rent cheques. Requirements can vary between landlords, and we will tell you exactly what is needed for the home you choose.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-1-2" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>Is my tenancy contract registered?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-1-2" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Yes. Tenancy contracts in Dubai should be registered through Ejari. Registration protects both tenant and landlord and is normally needed to connect utilities.</div>
+            </div>
+          </div>
+        </section>
+        <section id="faq-group-2" x-reveal class="scroll-mt-28 pt-10">
+          <h2 class="h-section">Selling and letting</h2>
+          <div class="mt-5 border-t border-line">
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-2-0" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>How do I list my property with you?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-2-0" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Send us the property details through the <a href="contact.html?interest=Sell">contact form</a> or call us. We will arrange a visit, advise on price and agree a marketing plan with you before anything is advertised.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-2-1" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>How do you decide what my property is worth?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-2-1" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">We look at recent sales and rentals of comparable properties nearby, current competition, and the condition, view and layout of your own property, then explain how we reached the figure.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-2-2" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>What are your fees?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-2-2" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Our fees depend on the service and are agreed with you in writing before we start. Ask your advisor for the current terms.</div>
+            </div>
+          </div>
+        </section>
+        <section id="faq-group-3" x-reveal class="scroll-mt-28 pt-10">
+          <h2 class="h-section">Working with us</h2>
+          <div class="mt-5 border-t border-line">
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-3-0" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>Is the first consultation free?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-3-0" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Yes. The first conversation costs nothing and commits you to nothing.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-3-1" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>Which areas do you cover?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-3-1" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">We work across Dubai, including Dubai Marina, Downtown Dubai, Palm Jumeirah, Business Bay, Dubai Hills Estate and Jumeirah Village Circle. See our <a href="areas.html">area guides</a> for more on each.</div>
+            </div>
+            <div class="border-b border-line" x-data="{ open: false }">
+              <h3><button @click="open = !open" :aria-expanded="open" aria-controls="faq-3-2" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[16px] font-semibold text-white transition hover:text-gold-light">
+                <span>How do I save properties I like?</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-gold-light transition duration-300" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button></h3>
+              <div id="faq-3-2" x-show="open" x-cloak x-transition.opacity class="faq-answer pb-5 text-[15px] leading-relaxed text-white/80">Tap the bookmark on any listing to add it to your shortlist, then open it from the bookmark icon at the top of the page. Your shortlist is stored in the browser you are using, so it will not appear on your other devices.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-[15px] font-semibold text-white">On this page</h2>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-mute">
+            <li><a href="#faq-group-0" class="hover:text-gold-light">Buying</a></li> <li><a href="#faq-group-1" class="hover:text-gold-light">Renting</a></li> <li><a href="#faq-group-2" class="hover:text-gold-light">Selling and letting</a></li> <li><a href="#faq-group-3" class="hover:text-gold-light">Working with us</a></li>
+          </ul>
+        </div>
+        <div class="glass rounded-xl p-5">
+          <div class="flex items-center gap-3 border-b border-line pb-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-navy ring-1 ring-gold/50"><img src="assets/favicon-32.png" alt="" class="h-7 w-7" /></span>
+                <span><span class="block font-semibold text-white">RAG Realtors</span><span class="block text-sm text-mute">Property advisory team</span></span>
+              </div>
+          <p class="mt-4 text-sm text-mute">Didn't find your answer? Ask us directly.</p>
+          <div class="mt-4"><div class="grid grid-cols-[1fr_1fr_auto] gap-2">
+                <a :href="telHref" class="btn-ghost flex items-center justify-center gap-2 py-3 text-sm"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg> Call</a>
+                <a :href="whatsapp" target="_blank" rel="noopener" class="btn-ghost flex items-center justify-center gap-2 py-3 text-sm"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg> WhatsApp</a>
+                <a :href="'mailto:' + contact.email" aria-label="Email us" class="btn-ghost grid w-12 place-items-center"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              </div></div>
+          <a href="contact.html" class="btn-gold mt-3 block w-full py-3.5 text-center text-sm">Ask a question</a>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <!-- ============ FOOTER ============ -->

@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,49 +82,59 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
-      <p class="hero-in label text-gold-light">Our services</p>
-      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Every property move, <span class="gold-text">handled</span></h1>
-      <p class="hero-in mt-5 max-w-2xl text-mute" style="--d: 240ms">Whether you are buying, renting, selling or investing, one advisor looks after you from the first conversation to the final signature.</p>
+    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
+      <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Services</span></nav>
+      <div class="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="hero-in label text-gold-light" style="--d: 60ms">Our services</p>
+          <h1 class="hero-in h-page mt-4" style="--d: 120ms">Every property move, <span class="gold-text">handled</span></h1>
+          <p class="hero-in mt-5 max-w-xl text-[17px] leading-relaxed text-white/80" style="--d: 200ms">Whether you are buying, renting, selling or investing, one advisor looks after you from the first conversation to the final signature.</p>
+          <div class="hero-in mt-7 flex flex-wrap gap-3" style="--d: 280ms"><a href="contact.html" class="btn-gold px-6 py-3 text-sm">Get in touch</a><a href="index.html#calculator" class="btn-ghost px-6 py-3 text-sm">Mortgage calculator</a></div>
+        </div>
+        <div class="hero-in img-fallback h-64 overflow-hidden rounded-2xl sm:h-80 lg:h-[400px]" style="--d: 160ms">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1400&q=70" alt="Handing over the keys to a new home" class="h-full w-full object-cover" onerror="this.style.display='none'" />
+        </div>
+      </div>
     </section>
 
-    <section class="mx-auto max-w-site px-4 pt-10 lg:px-6 lg:pt-14">
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <a href="properties.html?mode=Buy" x-reveal="0" class="post-card glass group flex flex-col rounded-2xl p-7">
-          <span class="gold-text text-3xl font-extrabold">01</span>
-          <h2 class="mt-4 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Buying a home</h2>
+    <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
+      <h2 x-reveal class="h-section">What we do</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="properties.html?mode=Buy" x-reveal="0" class="post-card glass group flex flex-col rounded-xl p-6">
+          <p class="flex items-center justify-between"><span class="label text-gold-light">Service 01</span></p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Buying a home</h3>
           <p class="mt-3 flex-1 text-[15px] leading-relaxed text-mute">We shortlist homes that match your brief, arrange viewings, negotiate the price and guide you through the transfer.</p>
-          <span class="more-link mt-6 text-white">Browse homes for sale <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+          <span class="btn-ghost mt-6 self-start px-5 py-2.5 text-sm">Browse homes for sale</span>
         </a>
-        <a href="properties.html?mode=Rent" x-reveal="90" class="post-card glass group flex flex-col rounded-2xl p-7">
-          <span class="gold-text text-3xl font-extrabold">02</span>
-          <h2 class="mt-4 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Renting</h2>
+        <a href="properties.html?mode=Rent" x-reveal="90" class="post-card glass group flex flex-col rounded-xl p-6">
+          <p class="flex items-center justify-between"><span class="label text-gold-light">Service 02</span></p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Renting</h3>
           <p class="mt-3 flex-1 text-[15px] leading-relaxed text-mute">From studios to family villas: we find the right home, check the contract terms and handle the tenancy paperwork.</p>
-          <span class="more-link mt-6 text-white">Browse homes for rent <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+          <span class="btn-ghost mt-6 self-start px-5 py-2.5 text-sm">Browse homes for rent</span>
         </a>
-        <a href="contact.html?interest=Sell" x-reveal="180" class="post-card glass group flex flex-col rounded-2xl p-7">
-          <span class="gold-text text-3xl font-extrabold">03</span>
-          <h2 class="mt-4 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Selling your property</h2>
+        <a href="contact.html?interest=Sell" x-reveal="180" class="post-card glass group flex flex-col rounded-xl p-6">
+          <p class="flex items-center justify-between"><span class="label text-gold-light">Service 03</span></p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Selling your property</h3>
           <p class="mt-3 flex-1 text-[15px] leading-relaxed text-mute">A realistic valuation, professional marketing and qualified buyers, with regular updates until the sale completes.</p>
-          <span class="more-link mt-6 text-white">Request a valuation <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+          <span class="btn-ghost mt-6 self-start px-5 py-2.5 text-sm">Request a valuation</span>
         </a>
-        <a href="contact.html?interest=Sell" x-reveal="0" class="post-card glass group flex flex-col rounded-2xl p-7">
-          <span class="gold-text text-3xl font-extrabold">04</span>
-          <h2 class="mt-4 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Letting for landlords</h2>
+        <a href="contact.html?interest=Sell" x-reveal="0" class="post-card glass group flex flex-col rounded-xl p-6">
+          <p class="flex items-center justify-between"><span class="label text-gold-light">Service 04</span></p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Letting for landlords</h3>
           <p class="mt-3 flex-1 text-[15px] leading-relaxed text-mute">We market your property, screen tenants, prepare the tenancy contract and manage renewals on your behalf.</p>
-          <span class="more-link mt-6 text-white">List your property <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+          <span class="btn-ghost mt-6 self-start px-5 py-2.5 text-sm">List your property</span>
         </a>
-        <a href="developments.html" x-reveal="90" class="post-card glass group flex flex-col rounded-2xl p-7">
-          <span class="gold-text text-3xl font-extrabold">05</span>
-          <h2 class="mt-4 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Off-plan investment</h2>
+        <a href="developments.html" x-reveal="90" class="post-card glass group flex flex-col rounded-xl p-6">
+          <p class="flex items-center justify-between"><span class="label text-gold-light">Service 05</span></p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Off-plan investment</h3>
           <p class="mt-3 flex-1 text-[15px] leading-relaxed text-mute">Early access to new launches, with payment plans and developers compared side by side against your goals.</p>
-          <span class="more-link mt-6 text-white">See developments <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+          <span class="btn-ghost mt-6 self-start px-5 py-2.5 text-sm">See developments</span>
         </a>
-        <a href="properties.html?mode=Commercial" x-reveal="180" class="post-card glass group flex flex-col rounded-2xl p-7">
-          <span class="gold-text text-3xl font-extrabold">06</span>
-          <h2 class="mt-4 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Commercial property</h2>
+        <a href="properties.html?mode=Commercial" x-reveal="180" class="post-card glass group flex flex-col rounded-xl p-6">
+          <p class="flex items-center justify-between"><span class="label text-gold-light">Service 06</span></p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-gold-light">Commercial property</h3>
           <p class="mt-3 flex-1 text-[15px] leading-relaxed text-mute">Offices and retail units to lease or buy, matched to your headcount, budget and licence requirements.</p>
-          <span class="more-link mt-6 text-white">Browse commercial <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
+          <span class="btn-ghost mt-6 self-start px-5 py-2.5 text-sm">Browse commercial</span>
         </a>
       </div>
     </section>
@@ -153,20 +163,6 @@
           <p class="mt-2 text-[15px] leading-relaxed text-mute">We prepare the paperwork, attend the transfer or signing with you and hand over the keys.</p>
         </li>
       </ol>
-    </section>
-
-    <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
-      <div x-reveal class="glass grid items-center gap-8 overflow-hidden rounded-2xl md:grid-cols-[1fr_1.1fr]">
-        <div class="img-fallback h-56 md:h-full md:min-h-[300px]"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1300&q=70" alt="Handing over the keys to a new home" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
-        <div class="px-6 pb-8 md:px-10 md:py-10">
-          <h2 class="text-2xl font-medium uppercase tracking-tight text-white sm:text-3xl">Planning your budget?</h2>
-          <p class="mt-3 text-mute">Use our mortgage calculator to estimate monthly repayments before you start viewing.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href="index.html#calculator" class="btn-gold px-6 py-3 text-sm">Mortgage calculator</a>
-            <a href="faq.html" class="btn-ghost px-6 py-3 text-sm">Read the FAQs</a>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">

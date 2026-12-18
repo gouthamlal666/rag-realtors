@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,8 +82,22 @@
   </header>
 
   <main>
+    <div class="glass-bar sticky top-[72px] z-30 mt-[72px]">
+      <div class="mx-auto flex max-w-site items-center gap-2 px-4 py-2.5 lg:px-6">
+        <form @submit.prevent="runSearch()" role="search" class="flex min-w-0 flex-1 items-center rounded-lg border border-line glass-input">
+          <select x-model="search.mode" aria-label="Buy, rent or commercial" class="rounded-l-lg bg-transparent py-2.5 pl-3 pr-1 text-sm font-semibold outline-none">
+            <option>Buy</option><option>Rent</option><option>Commercial</option>
+          </select>
+          <span class="h-5 w-px bg-line" aria-hidden="true"></span>
+          <input x-model="search.query" type="search" placeholder="Search properties" aria-label="Search properties" class="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-mute" />
+          <button aria-label="Search" class="grid h-10 w-11 shrink-0 place-items-center text-white/80 transition hover:text-gold-light"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        </form>
+        <button @click="copyLink()" class="btn-ghost flex shrink-0 items-center gap-2 px-3 py-2.5 text-sm sm:px-4"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span class="hidden sm:inline">Share</span></button>
+      </div>
+    </div>
+
     <template x-if="!dev">
-      <section class="mx-auto max-w-2xl px-4 pb-10 pt-44 text-center">
+      <section class="mx-auto max-w-2xl px-4 pb-10 pt-24 text-center">
         <h1 class="text-3xl font-medium tracking-tight text-white">We couldn't find that development</h1>
         <p class="mt-3 text-mute">It may have been sold, let or removed.</p>
         <a href="developments.html" class="btn-gold mt-8 inline-block px-7 py-3.5 text-sm">See all developments</a>
@@ -91,60 +105,63 @@
     </template>
 
     <template x-if="dev">
-      <div>
-        <section class="relative isolate overflow-hidden">
-          <div class="img-fallback absolute inset-0 -z-20"><img :src="img(dev.image, 2000)" alt="" class="kenburns h-full w-full object-cover" onerror="this.style.display='none'" /></div>
-          <div class="absolute inset-0 -z-10 bg-gradient-to-b from-navy/70 via-navy/60 to-navy"></div>
-          <div class="mx-auto max-w-site px-4 pb-14 pt-36 lg:px-6 lg:pb-20 lg:pt-48">
-            <nav class="hero-in flex items-center gap-2 text-[13px] text-white/70" aria-label="Breadcrumb">
-              <a href="index.html" class="hover:text-white">Home</a><svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-              <a href="developments.html" class="hover:text-white">Developments</a>
-            </nav>
-            <p class="hero-in mt-6 flex flex-wrap items-center gap-3" style="--d: 80ms">
-              <span class="label gold-grad rounded-full px-3 py-1.5 text-navy" x-text="dev.status"></span>
-              <span class="label text-gold-light" x-text="dev.area"></span>
+      <div class="mx-auto max-w-site px-4 pt-5 lg:px-6">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="developments.html">Developments</a><span x-text="dev.name"></span></nav>
+
+        <!-- Name and starting price on the left, photo on the right -->
+        <section class="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
+          <div>
+            <h1 class="hero-in h-page" x-text="dev.name"></h1>
+            <p class="hero-in mt-4 flex flex-wrap items-center gap-3 text-sm" style="--d: 80ms">
+              <span class="rounded glass-strong px-2.5 py-1 text-xs font-semibold">Off-Plan</span>
+              <span class="text-white/80" x-text="'Handover from ' + dev.year"></span>
+              <span class="rounded bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold-light" x-text="dev.status"></span>
             </p>
-            <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 160ms" x-text="dev.name"></h1>
-            <p class="hero-in mt-5 max-w-2xl text-lg leading-relaxed text-white/80" style="--d: 240ms" x-text="dev.summary"></p>
+            <div class="hero-in glass mt-8 rounded-xl p-6" style="--d: 160ms">
+              <p class="text-sm text-mute">Starting at</p>
+              <p class="mt-1 text-4xl font-extrabold tracking-tight"><span class="gold-text" x-text="dev.from.toLocaleString(locale)"></span> <span class="text-base font-semibold text-white/80" x-text="currency"></span></p>
+            </div>
+          </div>
+          <div class="hero-in img-fallback h-72 overflow-hidden rounded-xl sm:h-96 lg:h-[440px]" style="--d: 120ms">
+            <img :src="img(dev.image, 1600)" :alt="dev.name" class="h-full w-full object-cover" onerror="this.style.display='none'" />
           </div>
         </section>
 
-        <div class="mx-auto max-w-site px-4 lg:px-6">
-          <dl class="hero-in grid grid-cols-2 gap-3 lg:grid-cols-4" style="--d: 320ms">
-            <div class="glass rounded-lg p-5"><dt class="label text-mute">Starting from</dt><dd class="mt-1.5 text-lg font-bold" x-text="money(dev.from)"></dd></div>
-            <div class="glass rounded-lg p-5"><dt class="label text-mute">Handover</dt><dd class="mt-1.5 text-lg font-bold" x-text="dev.year"></dd></div>
-            <div class="glass rounded-lg p-5"><dt class="label text-mute">Location</dt><dd class="mt-1.5 text-lg font-bold" x-text="dev.area"></dd></div>
-            <div class="glass rounded-lg p-5"><dt class="label text-mute">Homes</dt><dd class="mt-1.5 text-[15px] font-semibold leading-snug" x-text="dev.homes"></dd></div>
-          </dl>
+        <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_380px]">
+          <div class="min-w-0">
+            <h2 class="h-section">Development information</h2>
+            <dl class="info mt-5">
+              <div><dt>Availability</dt><dd x-text="dev.year"></dd></div>
+              <div><dt>Location</dt><dd x-text="dev.area"></dd></div>
+              <div><dt>Status</dt><dd x-text="dev.status"></dd></div>
+              <div><dt>Homes</dt><dd x-text="dev.homes"></dd></div>
+            </dl>
+            <p class="mt-8 text-[16px] leading-[1.8] text-white/80" x-text="dev.summary"></p>
 
-          <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_400px]">
-            <div>
-              <h2 class="h-section">Amenities</h2>
-              <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-                <template x-for="a in dev.amenities" :key="a">
-                  <li class="flex items-center gap-3 text-[15px]"><span class="gold-grad grid h-5 w-5 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span x-text="a"></span></li>
-                </template>
-              </ul>
+            <h2 class="h-section mt-10">Amenities &amp; services</h2>
+            <ul class="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
+              <template x-for="a in dev.amenities" :key="a"><li class="chip"><span class="gold-grad grid h-5 w-5 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span x-text="a"></span></li></template>
+            </ul>
 
-              <h2 class="h-section mt-12">Payment plan</h2>
-              <div class="glass mt-6 rounded-xl p-6">
-                <div class="flex h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-                  <template x-for="(s, i) in dev.plan" :key="s.when"><div class="gold-grad h-full" :style="`width: ${s.share}%; opacity: ${1 - i * 0.3}`"></div></template>
-                </div>
-                <ol class="mt-6 grid gap-5 sm:grid-cols-3">
-                  <template x-for="s in dev.plan" :key="s.when">
-                    <li><p class="gold-text text-3xl font-extrabold" x-text="s.share + '%'"></p><p class="mt-1 text-[15px] font-medium" x-text="s.when"></p></li>
-                  </template>
-                </ol>
-                <p class="mt-5 text-xs text-mute">Indicative plan. Prices, availability and payment terms are set by the developer and can change; your advisor will confirm the current offer.</p>
+            <h2 class="h-section mt-10">Payment plan</h2>
+            <div class="glass mt-5 rounded-xl p-6">
+              <div class="flex h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+                <template x-for="(s, i) in dev.plan" :key="s.when"><div class="gold-grad h-full" :style="`width: ${s.share}%; opacity: ${1 - i * 0.3}`"></div></template>
               </div>
+              <ol class="mt-6 grid gap-5 sm:grid-cols-3">
+                <template x-for="s in dev.plan" :key="s.when">
+                  <li><p class="gold-text text-3xl font-extrabold" x-text="s.share + '%'"></p><p class="mt-1 text-[15px] font-medium" x-text="s.when"></p></li>
+                </template>
+              </ol>
+              <p class="mt-5 text-xs text-mute">Indicative plan. Prices, availability and payment terms are set by the developer and can change; your advisor will confirm the current offer.</p>
+            </div>
 
-              <div x-show="nearby.length" class="mt-12">
-                <div class="flex items-end justify-between gap-6">
-                  <h2 class="h-section">Ready homes in <span x-text="dev.area"></span></h2>
-                  <a :href="listUrl({ query: dev.area })" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
-                </div>
-                <div class="mt-6">
+            <div x-show="nearby.length" class="mt-10">
+              <div class="flex items-end justify-between gap-6">
+                <h2 class="h-section">Ready homes in <span x-text="dev.area"></span></h2>
+                <a :href="listUrl({ area: dev.area })" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+              </div>
+              <div class="mt-6">
       <div class="grid gap-4 sm:grid-cols-2">
         <template x-for="(p, i) in nearby" :key="p.id">
           <article x-reveal="(i % 4) * 90" class="group relative flex flex-col overflow-hidden rounded-xl glass hover:-translate-y-1.5">
@@ -185,15 +202,24 @@
           </article>
         </template>
       </div>
-                </div>
               </div>
             </div>
+          </div>
 
-            <aside class="lg:sticky lg:top-24 lg:self-start">
-              <div class="glass rounded-2xl p-5 sm:p-7">
-                <h2 class="text-xl font-semibold tracking-tight text-white">Register your interest</h2>
-                <p class="mt-1.5 text-sm text-mute">Get the brochure, floor plans, current prices and payment plan.</p>
-                <div class="mt-6">
+          <aside class="lg:sticky lg:top-[148px] lg:self-start">
+            <h2 class="h-section">Enquire</h2>
+            <div class="glass mt-5 rounded-xl p-5">
+              <div class="flex items-center gap-3 border-b border-line pb-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-navy ring-1 ring-gold/50"><img src="assets/favicon-32.png" alt="" class="h-7 w-7" /></span>
+                <span><span class="block font-semibold text-white">RAG Realtors</span><span class="block text-sm text-mute">Property advisory team</span></span>
+              </div>
+              <div class="mt-4"><div class="grid grid-cols-[1fr_1fr_auto] gap-2">
+                <a :href="telHref" class="btn-ghost flex items-center justify-center gap-2 py-3 text-sm"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg> Call</a>
+                <a :href="waHref({ title: dev.name, location: dev.area })" target="_blank" rel="noopener" class="btn-ghost flex items-center justify-center gap-2 py-3 text-sm"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg> WhatsApp</a>
+                <a :href="'mailto:' + contact.email" aria-label="Email us" class="btn-ghost grid w-12 place-items-center"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              </div></div>
+              <p class="mt-5 text-sm text-mute">Get the brochure, floor plans, current prices and payment plan.</p>
+              <div class="mt-4">
         <form x-show="!form.sent" @submit.prevent="submitForm()" novalidate class="space-y-5">
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -222,7 +248,7 @@
             <span x-text="form.error"></span>
             Please try again, or call us on <a :href="telHref" class="font-semibold underline" x-text="contact.phone"></a>.
           </p>
-          <button :disabled="form.sending" class="btn-gold w-full py-4 text-sm disabled:cursor-wait disabled:opacity-60" x-text="form.sending ? 'Sending…' : 'Send me the details'"></button>
+          <button :disabled="form.sending" class="btn-gold w-full py-4 text-sm disabled:cursor-wait disabled:opacity-60" x-text="form.sending ? 'Sending…' : 'Submit your enquiry'"></button>
           <p class="text-center text-xs text-mute">By sending this form you agree to our <a href="privacy.html" class="underline underline-offset-2 hover:text-white">Privacy Policy</a>.</p>
         </form>
         <div x-show="form.sent" x-cloak class="py-10 text-center">
@@ -233,30 +259,29 @@
           <p class="mt-2 text-mute">We've noted your interest and will send the details shortly.</p>
           <button @click="resetForm()" class="mt-6 text-sm font-semibold text-gold-dark underline underline-offset-4">Send another request</button>
         </div>
-                </div>
               </div>
-            </aside>
-          </div>
-
-          <section class="pt-14 lg:pt-20">
-            <div class="flex items-end justify-between gap-6">
-              <h2 x-reveal class="h-section">More developments</h2>
-              <a href="developments.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
             </div>
-            <div class="mt-8 grid gap-4 sm:grid-cols-3">
-              <template x-for="(d, i) in others" :key="d.slug">
-                <a :href="developmentUrl(d.slug)" x-reveal="i * 90" class="img-fallback group relative h-72 overflow-hidden rounded-xl">
-                  <img :src="img(d.image, 700)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-                  <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-medium text-ink" x-text="'Handover ' + d.year"></span>
-                  <div class="absolute inset-x-0 bottom-0 bg-navy/45 px-5 py-4 text-white backdrop-blur-md">
-                    <h3 class="font-semibold" x-text="d.name"></h3>
-                    <p class="mt-0.5 text-sm text-white/80" x-text="d.area"></p>
-                  </div>
-                </a>
-              </template>
-            </div>
-          </section>
+          </aside>
         </div>
+
+        <section class="pt-14 lg:pt-20">
+          <div class="flex items-end justify-between gap-6">
+            <h2 x-reveal class="h-section">More developments</h2>
+            <a href="developments.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <template x-for="(d, i) in others" :key="d.slug">
+              <a :href="developmentUrl(d.slug)" x-reveal="i * 90" class="img-fallback group relative h-[320px] overflow-hidden rounded-lg shadow-card">
+                <img :src="img(d.image, 700)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
+                <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-medium text-ink" x-text="'Available from ' + d.year"></span>
+                <div class="absolute inset-x-0 bottom-0 bg-navy/55 px-5 py-4 text-white backdrop-blur-md">
+                  <h3 class="font-semibold" x-text="d.name"></h3>
+                  <p class="mt-0.5 text-sm text-white/80" x-text="d.area"></p>
+                </div>
+              </a>
+            </template>
+          </div>
+        </section>
       </div>
     </template>
   </main>

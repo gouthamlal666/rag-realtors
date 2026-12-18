@@ -87,3 +87,16 @@ html { scrollbar-color: #B8862F #020817; }
 /* Links inside FAQ answers */
 .faq-answer a { color: #F1D58A; font-weight: 600; text-underline-offset: 4px; }
 .faq-answer a:hover { text-decoration: underline; }
+
+/* Inner-page building blocks: page title, breadcrumb, information table, amenity chips */
+.h-page { font-size: clamp(1.45rem, 2.6vw, 2rem); text-transform: uppercase; line-height: 1.15; color: #fff; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 13px; color: rgba(255,255,255,.6); }
+.crumbs a:hover { color: #fff; }
+.crumbs > * + *::before { content: '/'; margin-right: .5rem; color: rgba(255,255,255,.3); }
+.crumbs > :last-child { color: rgba(255,255,255,.9); }
+.info { display: grid; column-gap: 3rem; }
+@media (min-width: 640px) { .info { grid-template-columns: 1fr 1fr; } }
+.info > div { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 15px; }
+.info dt { color: rgba(255,255,255,.6); }
+.info dd { font-weight: 600; text-align: right; }
+.chip { display: flex; align-items: center; gap: .65rem; border-radius: .5rem; background: rgba(255,255,255,.09); padding: .75rem 1rem; font-size: 14px; font-weight: 500; }

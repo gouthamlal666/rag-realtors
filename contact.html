@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,37 +82,18 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
-      <p class="hero-in label text-gold-light">Contact us</p>
-      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Let's talk <span class="gold-text">property</span></h1>
-      <p class="hero-in mt-5 max-w-2xl text-mute" style="--d: 240ms">Share a few details and an advisor will call you back with options that fit. Prefer to talk now? Call or message us directly.</p>
+    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
+      <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Contact</span></nav>
+      <div class="">
+        <h1 class="hero-in h-page mt-8" style="--d: 80ms">Contact us</h1>
+        <p class="hero-in mt-4 max-w-2xl text-mute" style="--d: 160ms">Share a few details and an advisor will call you back with options that fit. Prefer to talk now? Call or message us directly.</p>
+      </div>
     </section>
 
-    <section class="mx-auto grid max-w-site gap-8 px-4 pt-10 lg:grid-cols-[1fr_1.4fr] lg:px-6 lg:pt-14">
-      <div x-reveal class="space-y-4">
-        <a :href="telHref" class="post-card glass group flex items-center gap-4 rounded-xl p-5">
-          <span class="gold-grad grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg></span>
-          <span><span class="label block text-mute">Call</span><span class="mt-1 block font-semibold group-hover:text-gold-light" x-text="contact.phone"></span></span>
-        </a>
-        <a :href="whatsapp" target="_blank" rel="noopener" class="post-card glass group flex items-center gap-4 rounded-xl p-5">
-          <span class="gold-grad grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg></span>
-          <span><span class="label block text-mute">WhatsApp</span><span class="mt-1 block font-semibold group-hover:text-gold-light">Message an advisor</span></span>
-        </a>
-        <a :href="'mailto:' + contact.email" class="post-card glass group flex items-center gap-4 rounded-xl p-5">
-          <span class="gold-grad grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <span><span class="label block text-mute">Email</span><span class="mt-1 block font-semibold group-hover:text-gold-light" x-text="contact.email"></span></span>
-        </a>
-        <div class="glass rounded-xl p-5">
-          <dl class="space-y-4 text-[15px]">
-            <div><dt class="label text-mute">Office</dt><dd class="mt-1 font-semibold" x-text="contact.address"></dd></div>
-            <div><dt class="label text-mute">Opening hours</dt><dd class="mt-1 font-semibold" x-text="contact.hours"></dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div x-reveal="120" class="glass rounded-2xl p-5 sm:p-8">
-        <h2 class="text-xl font-semibold tracking-tight text-white">Send an enquiry</h2>
-        <p class="mb-6 mt-1.5 text-sm text-mute">We usually reply within one working day.</p>
+    <section class="mx-auto grid max-w-site gap-10 px-4 pt-8 lg:grid-cols-[1fr_380px] lg:px-6">
+      <div x-reveal class="glass rounded-xl p-5 sm:p-8">
+        <h2 class="h-section">Send an enquiry</h2>
+        <p class="mb-6 mt-4 text-sm text-mute">We usually reply within one working day.</p>
         <form x-show="!form.sent" @submit.prevent="submitForm()" novalidate class="space-y-5">
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -162,12 +143,35 @@
           <button @click="resetForm()" class="mt-6 text-sm font-semibold text-gold-dark underline underline-offset-4">Send another enquiry</button>
         </div>
       </div>
-    </section>
 
-    <section class="mx-auto grid max-w-site gap-4 px-4 pt-14 sm:grid-cols-3 lg:px-6 lg:pt-20">
-      <a href="faq.html" x-reveal class="post-card glass group rounded-xl p-6"><h3 class="text-lg font-semibold text-white group-hover:text-gold-light">Have a quick question?</h3><p class="mt-2 text-sm text-mute">Our FAQs cover costs, contracts and how we work.</p><span class="more-link mt-5 text-white">Read the FAQs <svg class="h-4 w-4"><use href="#arrow"/></svg></span></a>
-      <a href="careers.html" x-reveal="90" class="post-card glass group rounded-xl p-6"><h3 class="text-lg font-semibold text-white group-hover:text-gold-light">Looking for a role?</h3><p class="mt-2 text-sm text-mute">See current openings and apply online.</p><span class="more-link mt-5 text-white">Careers <svg class="h-4 w-4"><use href="#arrow"/></svg></span></a>
-      <a href="services.html" x-reveal="180" class="post-card glass group rounded-xl p-6"><h3 class="text-lg font-semibold text-white group-hover:text-gold-light">Want to sell or let?</h3><p class="mt-2 text-sm text-mute">See how we market and manage properties for owners.</p><span class="more-link mt-5 text-white">Our services <svg class="h-4 w-4"><use href="#arrow"/></svg></span></a>
+      <aside x-reveal="120" class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div class="glass rounded-xl p-5">
+          <div class="flex items-center gap-3 border-b border-line pb-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-navy ring-1 ring-gold/50"><img src="assets/favicon-32.png" alt="" class="h-7 w-7" /></span>
+                <span><span class="block font-semibold text-white">RAG Realtors</span><span class="block text-sm text-mute">Property advisory team</span></span>
+              </div>
+          <div class="mt-4"><div class="grid grid-cols-[1fr_1fr_auto] gap-2">
+                <a :href="telHref" class="btn-ghost flex items-center justify-center gap-2 py-3 text-sm"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg> Call</a>
+                <a :href="whatsapp" target="_blank" rel="noopener" class="btn-ghost flex items-center justify-center gap-2 py-3 text-sm"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg> WhatsApp</a>
+                <a :href="'mailto:' + contact.email" aria-label="Email us" class="btn-ghost grid w-12 place-items-center"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              </div></div>
+          <dl class="info mt-2" style="grid-template-columns: 1fr">
+            <div><dt>Phone</dt><dd><a :href="telHref" class="hover:text-gold-light" x-text="contact.phone"></a></dd></div>
+            <div><dt>Email</dt><dd><a :href="'mailto:' + contact.email" class="hover:text-gold-light" x-text="contact.email"></a></dd></div>
+            <div><dt>Office</dt><dd x-text="contact.address"></dd></div>
+            <div><dt>Opening hours</dt><dd x-text="contact.hours"></dd></div>
+          </dl>
+        </div>
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-[15px] font-semibold text-white">Useful links</h2>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-mute">
+            <li><a href="faq.html" class="hover:text-gold-light">Frequently asked questions</a></li>
+            <li><a href="services.html" class="hover:text-gold-light">Selling or letting your property</a></li>
+            <li><a href="careers.html" class="hover:text-gold-light">Careers at RAG Realtors</a></li>
+            <li><a href="index.html#calculator" class="hover:text-gold-light">Mortgage calculator</a></li>
+          </ul>
+        </div>
+      </aside>
     </section>
   </main>
 

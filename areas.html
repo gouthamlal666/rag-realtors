@@ -25,7 +25,7 @@
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+  <header class="glass-bar fixed inset-x-0 top-0 z-40" @scroll.window.passive="onScroll()">
     <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
       <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
       <nav class="hidden items-center gap-1 lg:flex">
@@ -82,33 +82,36 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
-      <p class="hero-in label text-gold-light">Area guides</p>
-      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Find the right <span class="gold-text">neighbourhood</span></h1>
-      <p class="hero-in mt-5 max-w-2xl text-mute" style="--d: 240ms">Where you live shapes your day more than the home itself. Here is what each of Dubai's most requested communities is like, and what is available there now.</p>
+    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
+      <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Areas</span></nav>
+      <div class="">
+        <h1 class="hero-in h-page mt-8" style="--d: 80ms">Explore Dubai's trending areas</h1>
+        <p class="hero-in mt-4 max-w-2xl text-mute" style="--d: 160ms">What each of Dubai's most requested communities is like, and what is available there now.</p>
+      </div>
     </section>
 
-    <section class="mx-auto max-w-site px-4 pt-10 lg:px-6 lg:pt-14">
-      <div class="grid gap-6 lg:grid-cols-2">
+    <section class="mx-auto max-w-site px-4 pt-8 lg:px-6">
+      <div class="grid gap-4 md:grid-cols-2">
         <template x-for="(a, i) in areas" :key="a.name">
-          <article x-reveal="(i % 2) * 110" class="glass flex flex-col overflow-hidden rounded-2xl">
-            <div class="img-fallback relative h-64 overflow-hidden sm:h-72">
-              <img :src="img(a.image, 1100)" :alt="a.name" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none'" />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"></div>
-              <h2 class="absolute bottom-4 left-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl" x-text="a.name"></h2>
-            </div>
-            <div class="flex flex-1 flex-col p-6 sm:p-8">
-              <ul class="flex flex-wrap gap-2">
-                <template x-for="t in a.tags" :key="t"><li class="label rounded-full bg-gold/15 px-3 py-1.5 text-gold-light" x-text="t"></li></template>
+          <article x-reveal="(i % 2) * 110" class="glass flex flex-col overflow-hidden rounded-lg">
+            <a :href="listUrl({ area: a.name })" class="img-fallback group relative block h-[300px] overflow-hidden md:h-[380px]">
+              <img :src="img(a.image, 1100)" :alt="a.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
+              <div class="absolute bottom-2 left-2 flex w-[calc(100%-1rem)] max-w-[420px] items-center justify-between gap-4 rounded-md bg-navy/55 px-4 py-3 text-white backdrop-blur-md">
+                <div>
+                  <h2 class="text-base" style="font-weight: 600 !important" x-text="a.name"></h2>
+                  <p class="mt-0.5 text-xs text-white/80" x-text="count(a.name) + (count(a.name) === 1 ? ' property' : ' properties')"></p>
+                </div>
+                <span class="flex items-center gap-2 whitespace-nowrap text-sm font-semibold">Explore Area <svg class="h-4 w-4 transition group-hover:translate-x-1"><use href="#arrow"/></svg></span>
+              </div>
+            </a>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <p class="text-[15px] leading-relaxed text-white/80" x-text="a.summary"></p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <template x-for="t in a.tags" :key="t"><li class="rounded bg-mist px-3 py-1.5 text-xs font-medium" x-text="t"></li></template>
               </ul>
-              <p class="mt-5 text-[15px] leading-relaxed text-white/80" x-text="a.summary"></p>
               <template x-for="d in projects(a.name)" :key="d.slug">
                 <p class="mt-4 text-sm text-mute">New development: <a :href="developmentUrl(d.slug)" class="font-semibold text-gold-light underline-offset-4 hover:underline" x-text="d.name"></a></p>
               </template>
-              <div class="mt-auto flex items-center justify-between gap-4 pt-6">
-                <p class="text-sm text-mute"><span class="font-semibold text-ink" x-text="count(a.name)"></span> <span x-text="count(a.name) === 1 ? 'property available' : 'properties available'"></span></p>
-                <a :href="listUrl({ query: a.name })" class="btn-ghost px-5 py-2.5 text-sm">View properties</a>
-              </div>
             </div>
           </article>
         </template>
