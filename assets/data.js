@@ -90,7 +90,7 @@ const RAG = {
   ],
 
   // ---- Helpers ----
-  img: (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`,
+  img: (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${Math.min(w, 1600)}&q=${w > 1000 ? 60 : 70}`,
   money: n => RAG.currency + ' ' + Math.round(n).toLocaleString(RAG.locale),
   propertyUrl: id => 'property.html?id=' + id,
   developmentUrl: slug => 'development.html?d=' + encodeURIComponent(slug),

@@ -19,26 +19,12 @@
   <link rel="manifest" href="assets/site.webmanifest" />
   <meta name="theme-color" content="#020817" />
 
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
-          colors: {
-            navy: { DEFAULT: '#020817' },
-            gold: { DEFAULT: '#D4A84B', light: '#F1D58A' },
-            ink: '#F5F5F7', mute: 'rgba(255,255,255,0.7)', line: 'rgba(255,255,255,0.2)', mist: 'rgba(255,255,255,0.1)',
-          },
-        },
-      },
-    }
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
   <style>
     [x-cloak] { display: none !important; }
     body { letter-spacing: -0.011em; }
@@ -74,6 +60,7 @@
     .ulink { font-weight: 500; color: #fff; border-bottom: 1px solid rgba(255,255,255,.35); transition: color .15s, border-color .15s; }
     .ulink:hover { color: #F1D58A; border-color: #F1D58A; }
   </style>
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="account()">

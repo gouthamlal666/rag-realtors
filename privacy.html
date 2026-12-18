@@ -17,16 +17,17 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="assets/site.webmanifest" />
   <meta name="theme-color" content="#020817" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/data.js"></script>
   <script src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/theme.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="assets/motion.css" />
   <script src="assets/motion.js"></script>
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="page()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
@@ -93,7 +94,7 @@
   <main id="main">
     <!-- ============ BANNER ============ -->
     <section class="banner relative isolate overflow-hidden mt-[72px]">
-      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="img-fallback absolute inset-0 -z-20"><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=60" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
       <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
         <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Privacy Policy</span></nav>

@@ -1,23 +1,5 @@
-// Shared by every page except the homepage: theme, blog posts and page logic.
+// Shared by every page except the homepage: page logic. The theme lives in tailwind.config.js.
 // Site data (listings, developments, areas, contact details) lives in data.js.
-
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: { sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
-      colors: {
-        navy: { DEFAULT: '#020817' },
-        gold: { DEFAULT: '#D4A84B', light: '#F1D58A', dark: '#E5BF66' },
-        ink: '#F5F5F7',
-        mute: 'rgba(255,255,255,0.68)',
-        line: 'rgba(255,255,255,0.14)',
-        mist: 'rgba(255,255,255,0.09)',
-      },
-      maxWidth: { site: '1320px' },
-      boxShadow: { card: '0 10px 36px -6px rgba(0,0,0,.45)' },
-    },
-  },
-};
 
 
 // Scroll-reveal directive (same behaviour as on the homepage)
@@ -27,7 +9,7 @@ document.addEventListener('alpine:init', () => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
   Alpine.directive('reveal', (el, { expression }, { evaluate }) => {
-    if (still) return;
+    if (still || el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave it alone
     el.classList.add('reveal');
     if (expression) el.style.setProperty('--d', (Number(evaluate(expression)) || 0) + 'ms');
     io.observe(el);

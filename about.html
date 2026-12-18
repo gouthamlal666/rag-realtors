@@ -17,16 +17,17 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="assets/site.webmanifest" />
   <meta name="theme-color" content="#020817" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/data.js"></script>
   <script src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/theme.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="assets/motion.css" />
   <script src="assets/motion.js"></script>
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="page('About')" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
@@ -93,7 +94,7 @@
   <main id="main">
     <!-- ============ BANNER ============ -->
     <section class="banner relative isolate overflow-hidden mt-[72px]">
-      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="img-fallback absolute inset-0 -z-20"><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&q=60" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
       <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
         <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>About us</span></nav>
@@ -140,7 +141,7 @@
 
     <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
       <div x-reveal class="group relative isolate overflow-hidden rounded-xl glass px-6 py-16 text-center">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-[1500ms] ease-out group-hover:scale-105" onerror="this.remove()" />
+        <img decoding="async" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-[1500ms] ease-out group-hover:scale-105" onerror="this.remove()" />
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/55 to-navy/80"></div>
         <img src="assets/logo.webp" alt="RAG Holdings" class="mx-auto h-16 w-auto" />
         <h2 class="mt-5 text-2xl font-medium uppercase leading-tight tracking-tight text-white sm:text-[30px]">Part of RAG Holdings</h2>
@@ -159,7 +160,7 @@
     </section>
     <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
       <div x-reveal class="cta">
-        <img src="https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
+        <img decoding="async" src="https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
         <div class="cta-body">
           <p class="label text-gold-light">Work with us</p>
           <h2>Ready to find your next property?</h2>

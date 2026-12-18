@@ -17,16 +17,17 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="assets/site.webmanifest" />
   <meta name="theme-color" content="#020817" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/data.js"></script>
   <script src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/theme.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="assets/motion.css" />
   <script src="assets/motion.js"></script>
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="developmentsPage()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
@@ -93,7 +94,7 @@
   <main id="main">
     <!-- ============ BANNER ============ -->
     <section class="banner relative isolate overflow-hidden mt-[72px]">
-      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="img-fallback absolute inset-0 -z-20"><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=60" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
       <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
         <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Developments</span></nav>
@@ -113,7 +114,7 @@
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <template x-for="(d, i) in developments" :key="d.slug">
           <a :href="developmentUrl(d.slug)" x-reveal="(i % 3) * 90" class="img-fallback group relative h-[385px] overflow-hidden rounded-lg shadow-card">
-            <img :src="img(d.image, 900)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
+            <img decoding="async" :src="img(d.image, 900)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
             <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-xs font-medium text-ink" x-text="'Available from ' + d.year"></span>
             <span x-show="d.status === 'Launching soon'" class="gold-grad absolute right-2 top-2 rounded px-2 py-1 text-xs font-bold text-navy">Launching soon</span>
             <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-navy/55 px-5 py-4 text-white backdrop-blur-md">
@@ -157,7 +158,7 @@
 
     <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
       <div x-reveal class="cta">
-        <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
+        <img decoding="async" src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
         <div class="cta-body">
           <p class="label text-gold-light">Off-plan</p>
           <h2>Want first access to new launches?</h2>

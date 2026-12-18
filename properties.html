@@ -17,16 +17,17 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="assets/site.webmanifest" />
   <meta name="theme-color" content="#020817" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/data.js"></script>
   <script src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/theme.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="assets/motion.css" />
   <script src="assets/motion.js"></script>
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="listingsPage()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
@@ -116,7 +117,7 @@
 
     <!-- ============ BANNER ============ -->
     <section class="banner relative isolate overflow-hidden">
-      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="img-fallback absolute inset-0 -z-20"><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=60" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
       <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
         <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="properties.html">Properties</a><span x-text="title"></span></nav>
@@ -152,7 +153,7 @@
         <template x-for="(p, i) in filtered" :key="p.id">
           <article x-reveal="(i % 4) * 90" class="group relative flex flex-col overflow-hidden rounded-xl glass hover:-translate-y-1.5">
             <div class="img-fallback relative h-[200px] overflow-hidden">
-              <img :src="img(p.image, 700)" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" onerror="this.style.display='none'" />
+              <img decoding="async" :src="img(p.image, 700)" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" onerror="this.style.display='none'" />
               <span class="absolute left-2 top-2 flex gap-1.5">
                 <span class="rounded glass-strong px-2 py-1 text-xs font-semibold text-ink" x-text="p.mode === 'Buy' ? 'For sale' : 'For rent'"></span>
                 <span x-show="p.offPlan" class="gold-grad rounded px-2 py-1 text-xs font-bold text-navy">Off-Plan</span>
@@ -200,7 +201,7 @@
 
     <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
       <div x-reveal class="cta">
-        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
+        <img decoding="async" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
         <div class="cta-body">
           <p class="label text-gold-light">Property search</p>
           <h2>Looking for something specific?</h2>

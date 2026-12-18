@@ -8,8 +8,13 @@ document.addEventListener('alpine:initialized', () => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 
+  // Anything already on screen stays as it is: hiding it to animate it back in reads as a flicker
+  const onScreen = el => { const r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
+
   const add = (el, delay = 0, soft = true) => {
-    if (el.classList.contains('reveal') || el.closest('.reveal') || el.querySelector('.reveal')) return;
+    if (el.dataset.seen || el.classList.contains('reveal') || el.closest('.reveal') || el.querySelector('.reveal')) return;
+    el.dataset.seen = '1';
+    if (onScreen(el)) return;
     el.classList.add('reveal');
     if (soft) el.classList.add('soft');
     if (delay) el.style.setProperty('--d', delay + 'ms');
