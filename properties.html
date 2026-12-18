@@ -105,10 +105,20 @@
       </div>
     </div>
 
-    <section class="mx-auto max-w-site px-4 pt-5 lg:px-6">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="properties.html">Properties</a><span x-text="title"></span></nav>
-      <h1 class="h-page mt-6" x-text="title">Properties in Dubai</h1>
-      <div class="mt-3 flex items-center justify-between gap-4">
+    <!-- ============ BANNER ============ -->
+    <section class="banner relative isolate overflow-hidden">
+      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
+      <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
+        <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="properties.html">Properties</a><span x-text="title"></span></nav>
+        <p class="hero-in label mt-6 text-gold-light" style="--d: 60ms">Properties</p>
+        <h1 class="hero-in mt-3 uppercase" style="--d: 120ms" x-text="title">Properties in Dubai</h1>
+        <p class="hero-in mt-4 max-w-2xl text-[17px] leading-relaxed text-white/80" style="--d: 200ms">Filter by what you need, save the ones you like and enquire in a tap. Can't see the right fit? Tell us and we'll source it.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-site px-4 pt-6 lg:px-6">
+      <div class="flex items-center justify-between gap-4">
         <p class="text-sm text-mute" aria-live="polite"><span x-text="filtered.length"></span> <span x-text="filtered.length === 1 ? 'listing' : 'listings'"></span></p>
         <div class="flex items-center gap-3">
           <button @click="reset()" class="text-sm font-semibold text-gold-light underline-offset-4 hover:underline">Clear filters</button>

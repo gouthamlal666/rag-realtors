@@ -90,18 +90,26 @@
       </section>
     </template>
 
-    <div x-show="post" class="mx-auto grid max-w-site gap-10 px-4 pt-[100px] lg:grid-cols-[1fr_380px] lg:px-6 lg:pt-[108px]">
+    <template x-if="post">
+    <!-- ============ BANNER ============ -->
+    <section class="banner relative isolate overflow-hidden mt-[72px]">
+      <div class="img-fallback absolute inset-0 -z-20"><img :src="img(post.image, 2000)" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
+      <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
+        <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="blog.html">Blog</a><a :href="'blog.html?category=' + encodeURIComponent(post.category)" x-text="post.category"></a></nav>
+        <p class="hero-in label mt-6 text-gold-light" style="--d: 60ms"><span x-text="post.category"></span></p>
+        <h1 class="hero-in mt-3 detail" style="--d: 120ms" x-text="post.title"></h1>
+        <p class="hero-in mt-4 max-w-2xl text-[17px] leading-relaxed text-white/80" style="--d: 200ms"><span x-text="date(post.date) + ' · ' + post.readMinutes + ' min read · By ' + post.author"></span></p>
+      </div>
+    </section>
+    </template>
+
+    <div x-show="post" class="mx-auto grid max-w-site gap-10 px-4 pt-10 lg:grid-cols-[1fr_380px] lg:px-6">
       <template x-if="post">
         <article class="min-w-0">
-          <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="blog.html">Blog</a><a :href="'blog.html?category=' + encodeURIComponent(post.category)" x-text="post.category"></a></nav>
-          <h1 class="hero-in mt-6 text-[26px] font-semibold leading-[1.2] tracking-tight text-white sm:text-4xl" style="--d: 80ms" x-text="post.title"></h1>
-          <div class="hero-in img-fallback mt-6 h-60 overflow-hidden rounded-xl sm:h-[420px]" style="--d: 160ms">
+          <div class="hero-in img-fallback h-60 overflow-hidden rounded-xl sm:h-[420px]" style="--d: 160ms">
             <img :src="img(post.image, 1600)" :alt="post.title" class="h-full w-full object-cover" onerror="this.style.display='none'" />
           </div>
-          <dl class="mt-5 space-y-1 text-sm text-mute">
-            <div class="flex gap-1.5"><dt>Published on</dt><dd class="text-white/90" x-text="date(post.date)"></dd></div>
-            <div class="flex gap-1.5"><dt>By</dt><dd class="text-white/90" x-text="post.author + ' · ' + post.readMinutes + ' min read'"></dd></div>
-          </dl>
 
           <p class="mt-8 text-lg font-medium leading-relaxed text-white" x-text="post.excerpt"></p>
 

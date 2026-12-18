@@ -82,15 +82,19 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
-      <nav class="crumbs hero-in justify-center" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Developments</span></nav>
-      <div class="text-center">
-        <h1 class="hero-in h-page mt-8" style="--d: 80ms">Developments</h1>
-        <p class="hero-in mx-auto mt-4 max-w-2xl text-mute" style="--d: 160ms">New and upcoming projects our advisors are currently presenting. Buy direct from the developer and spread the cost across construction.</p>
+    <!-- ============ BANNER ============ -->
+    <section class="banner relative isolate overflow-hidden mt-[72px]">
+      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
+      <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
+        <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Developments</span></nav>
+        <p class="hero-in label mt-6 text-gold-light" style="--d: 60ms">Off-plan</p>
+        <h1 class="hero-in mt-3 uppercase" style="--d: 120ms">Developments</h1>
+        <p class="hero-in mt-4 max-w-2xl text-[17px] leading-relaxed text-white/80" style="--d: 200ms">New and upcoming projects our advisors are currently presenting. Buy direct from the developer and spread the cost across construction.</p>
       </div>
     </section>
 
-    <section class="mx-auto max-w-site px-4 pt-6 lg:px-6">
+    <section class="mx-auto max-w-site px-4 pt-10 lg:px-6">
       <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by status">
         <template x-for="s in statuses" :key="s">
           <button @click="status = s" :aria-pressed="status === s" class="rounded-lg border px-5 py-2 text-[13px] font-semibold uppercase tracking-wide transition"

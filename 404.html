@@ -83,9 +83,19 @@
   </header>
 
   <main>
-    <section class="mx-auto max-w-2xl px-4 pb-6 pt-40 text-center lg:pt-48">
+    <!-- ============ BANNER ============ -->
+    <section class="banner relative isolate overflow-hidden mt-[72px]">
+      <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40"></div>
+      <div class="mx-auto flex min-h-[260px] max-w-site flex-col justify-center px-4 py-12 lg:min-h-[360px] lg:px-6 lg:py-16">
+        <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Page not found</span></nav>
+        <p class="hero-in label mt-6 text-gold-light" style="--d: 60ms">Error 404</p>
+        <h1 class="hero-in mt-3 uppercase" style="--d: 120ms">Page not found</h1>
+      </div>
+    </section>
+    <section class="mx-auto max-w-2xl px-4 pb-6 pt-14 text-center">
       <p class="hero-in gold-text text-7xl font-extrabold tracking-tight sm:text-8xl">404</p>
-      <h1 class="hero-in h-page mt-6" style="--d: 120ms">This page has moved out</h1>
+      <h2 class="hero-in h-page mt-6" style="--d: 120ms">This page has moved out</h2>
       <p class="hero-in mt-4 text-mute" style="--d: 240ms">The page you are looking for doesn't exist or has been moved. Let's get you back on track.</p>
       <div class="hero-in mt-8 flex flex-wrap justify-center gap-3" style="--d: 360ms">
         <a href="index.html" class="btn-gold px-7 py-3.5 text-sm">Back to home</a>
