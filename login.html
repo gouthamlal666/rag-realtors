@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAG Realtors — User Account</title>
+  <meta name="description" content="Sign in to your RAG Realtors account to save properties and manage your enquiries." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RAG Realtors" />
+  <meta property="og:title" content="RAG Realtors — User Account" />
+  <meta property="og:description" content="Sign in to your RAG Realtors account to save properties and manage your enquiries." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="robots" content="noindex" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -91,7 +98,7 @@
         </ul>
         <div class="in-up mt-10 flex items-center gap-4 border-t border-white/15 pt-8" style="--d: 620ms">
           <img src="assets/logo.webp" alt="RAG Holdings" class="h-14 w-auto" />
-          <p class="border-l border-white/25 pl-4 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-gold-light">RAG Realtors<br /><span class="text-white/60">Part of RAG Holdings</span></p>
+          <p class="border-l border-white/25 pl-4 text-xs font-semibold uppercase leading-relaxed tracking-[0.14em] text-gold-light">RAG Realtors<br /><span class="text-white/60">Part of RAG Holdings</span></p>
         </div>
       </div>
     </aside>
@@ -114,10 +121,10 @@
           <form x-show="view === 'login'" @submit.prevent="signIn()" novalidate>
             <h2 class="text-[26px] font-medium tracking-tight">Sign in to your account</h2>
             <div class="mt-7 space-y-3">
-              <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" />
+              <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" maxlength="120" />
               <p x-show="errors.email" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.email"></p>
               <div class="relative">
-                <input x-model="password" :type="showPw ? 'text' : 'password'" placeholder="Password" aria-label="Password" autocomplete="current-password" class="field pr-12" :class="errors.password && 'bad'" />
+                <input x-model="password" :type="showPw ? 'text' : 'password'" placeholder="Password" aria-label="Password" autocomplete="current-password" class="field pr-12" :class="errors.password && 'bad'" maxlength="128" />
                 <button type="button" @click="showPw = !showPw" :aria-pressed="showPw" aria-label="Toggle password visibility" class="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center text-white">
                   <svg x-show="!showPw" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
                   <svg x-show="showPw" x-cloak viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></svg>
@@ -135,12 +142,12 @@
           <form x-show="view === 'signup'" x-cloak @submit.prevent="signUp()" novalidate>
             <h2 class="text-[26px] font-medium tracking-tight">Create your account</h2>
             <div class="mt-7 space-y-3">
-              <input x-model.trim="name" type="text" placeholder="Full name" aria-label="Full name" autocomplete="name" class="field" :class="errors.name && 'bad'" />
+              <input x-model.trim="name" type="text" placeholder="Full name" aria-label="Full name" autocomplete="name" class="field" :class="errors.name && 'bad'" maxlength="80" />
               <p x-show="errors.name" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.name"></p>
-              <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" />
+              <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" maxlength="120" />
               <p x-show="errors.email" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.email"></p>
               <div class="relative">
-                <input x-model="password" :type="showPw ? 'text' : 'password'" placeholder="Password (at least 8 characters)" aria-label="Password" autocomplete="new-password" class="field pr-12" :class="errors.password && 'bad'" />
+                <input x-model="password" :type="showPw ? 'text' : 'password'" placeholder="Password (at least 8 characters)" aria-label="Password" autocomplete="new-password" class="field pr-12" :class="errors.password && 'bad'" maxlength="128" />
                 <button type="button" @click="showPw = !showPw" :aria-pressed="showPw" aria-label="Toggle password visibility" class="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center text-white">
                   <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path x-show="showPw" d="M4 4l16 16"/></svg>
                 </button>
@@ -149,6 +156,7 @@
             </div>
             <p x-show="error" x-cloak role="alert" class="mt-4 rounded-md border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200" x-text="error"></p>
             <button class="btn mt-5" :disabled="sending || !name || !email || !password" x-text="sending ? 'Creating account…' : 'Sign up'"></button>
+            <p class="mt-4 text-center text-xs leading-relaxed text-mute">By creating an account you agree to our <a href="terms.html" class="ulink">Terms &amp; Conditions</a> and <a href="privacy.html" class="ulink">Privacy Policy</a>.</p>
             <p class="mt-7 text-center text-sm text-mute">Already have an account? <a href="#login" class="ulink ml-1">Sign in</a></p>
           </form>
 
@@ -158,7 +166,7 @@
             <div x-show="!resetSent">
               <p class="mt-3 text-sm text-mute">Enter your email and we'll send you a link to set a new password.</p>
               <div class="mt-6 space-y-3">
-                <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" />
+                <input x-model.trim="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="field" :class="errors.email && 'bad'" maxlength="120" />
                 <p x-show="errors.email" x-cloak class="!mt-1 text-xs text-red-300" x-text="errors.email"></p>
               </div>
               <p x-show="error" x-cloak role="alert" class="mt-4 rounded-md border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200" x-text="error"></p>

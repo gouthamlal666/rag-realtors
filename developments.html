@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Off-Plan Developments in Dubai — RAG Realtors</title>
   <meta name="description" content="New and upcoming off-plan developments in Dubai, with starting prices, handover dates and payment plans, from RAG Realtors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RAG Realtors" />
+  <meta property="og:title" content="Off-Plan Developments in Dubai — RAG Realtors" />
+  <meta property="og:description" content="New and upcoming off-plan developments in Dubai, with starting prices, handover dates and payment plans, from RAG Realtors." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -19,9 +25,12 @@
   <script src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/theme.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="assets/motion.css" />
+  <script src="assets/motion.js"></script>
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="developmentsPage()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
+  <a href="#main" class="skip-link">Skip to content</a>
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
@@ -31,7 +40,7 @@
       <nav class="hidden items-center gap-1 lg:flex">
         <template x-for="l in nav" :key="l.label">
           <div class="group relative">
-            <a :href="l.href" :aria-current="l.label === active ? 'page' : null" class="nav-link flex items-center gap-1.5 px-3 py-3 text-[15px] font-medium transition hover:text-white" :class="l.label === active ? 'active text-gold-light' : 'text-white/80'">
+            <a :href="l.href" :aria-current="l.label === active ? 'page' : null" :aria-haspopup="l.children ? 'true' : null" class="nav-link flex items-center gap-1.5 px-3 py-3 text-[15px] font-medium transition hover:text-white" :class="l.label === active ? 'active text-gold-light' : 'text-white/80'">
               <span x-text="l.label"></span>
               <svg x-show="l.children" viewBox="0 0 24 24" class="h-3 w-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </a>
@@ -81,7 +90,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ============ BANNER ============ -->
     <section class="banner relative isolate overflow-hidden mt-[72px]">
       <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
@@ -105,14 +114,14 @@
         <template x-for="(d, i) in developments" :key="d.slug">
           <a :href="developmentUrl(d.slug)" x-reveal="(i % 3) * 90" class="img-fallback group relative h-[385px] overflow-hidden rounded-lg shadow-card">
             <img :src="img(d.image, 900)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-            <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-medium text-ink" x-text="'Available from ' + d.year"></span>
-            <span x-show="d.status === 'Launching soon'" class="gold-grad absolute right-2 top-2 rounded px-2 py-1 text-[11px] font-bold text-navy">Launching soon</span>
+            <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-xs font-medium text-ink" x-text="'Available from ' + d.year"></span>
+            <span x-show="d.status === 'Launching soon'" class="gold-grad absolute right-2 top-2 rounded px-2 py-1 text-xs font-bold text-navy">Launching soon</span>
             <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-navy/55 px-5 py-4 text-white backdrop-blur-md">
               <div class="min-w-0">
                 <h2 class="truncate text-base font-semibold" style="font-weight: 600 !important" x-text="d.name"></h2>
                 <p class="mt-0.5 text-sm text-white/80" x-text="d.area"></p>
               </div>
-              <p class="shrink-0 text-right text-sm font-semibold"><span class="block text-[11px] font-medium text-white/70">From</span><span x-text="money(d.from)"></span></p>
+              <p class="shrink-0 text-right text-sm font-semibold"><span class="block text-xs font-medium text-white/70">From</span><span x-text="money(d.from)"></span></p>
             </div>
           </a>
         </template>
@@ -147,10 +156,12 @@
     </section>
 
     <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
-      <div x-reveal class="glass flex flex-col items-start gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
-        <div>
-          <h2 class="text-2xl font-medium uppercase tracking-tight text-white sm:text-3xl">Want first access to new launches?</h2>
-          <p class="mt-2 text-mute">Register your interest and we will send you projects as they are released.</p>
+      <div x-reveal class="cta">
+        <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" class="cta-img" onerror="this.remove()" />
+        <div class="cta-body">
+          <p class="label text-gold-light">Off-plan</p>
+          <h2>Want first access to new launches?</h2>
+          <p class="cta-text">Register your interest and we will send you projects as they are released.</p>
         </div>
         <a href="contact.html?interest=Invest" class="btn-gold shrink-0 px-7 py-3.5 text-sm">Register interest</a>
       </div>
@@ -164,6 +175,11 @@
         <div>
           <img src="assets/logo.webp" alt="RAG Holdings" class="h-20 w-auto" />
           <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">RAG Realtors — buy, rent and invest in property with the backing of RAG Holdings.</p>
+          <ul class="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
+            <template x-for="s in RAG.social" :key="s.name">
+              <li><a :href="s.url" target="_blank" rel="noopener" :aria-label="'RAG on ' + s.name" :title="s.name" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold-light"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true"><path :d="s.icon" fill-rule="evenodd" /></svg></a></li>
+            </template>
+          </ul>
         </div>
         <div>
           <h3 class="label text-gold-light">Properties</h3>
@@ -199,8 +215,8 @@
       <div class="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
         <p>© <span x-text="new Date().getFullYear()"></span> RAG Realtors. All rights reserved.</p>
         <nav class="flex gap-6 pr-16" aria-label="Legal">
-          <a href="terms.html" class="transition hover:text-white">Terms &amp; Conditions</a>
-          <a href="privacy.html" class="transition hover:text-white">Privacy Policy</a>
+          <a href="terms.html" class="inline-block py-1.5 transition hover:text-white">Terms &amp; Conditions</a>
+          <a href="privacy.html" class="inline-block py-1.5 transition hover:text-white">Privacy Policy</a>
         </nav>
       </div>
     </div>

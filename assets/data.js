@@ -5,6 +5,16 @@ const RAG = {
   // ---- Settings: edit these to match the business ----
   locale: 'en-AE',
   currency: 'AED',
+  // Social media accounts shown in the footer. These are the RAG Holdings accounts listed on ragroup.ae;
+  // swap in RAG Realtors' own pages when they exist. `icon` is the SVG path for a 24x24 icon.
+  social: [
+    { name: 'Instagram', url: 'https://www.instagram.com/ragholdings/', icon: 'M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8Zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.1-9.4a1.150 1.150 0 1 0 0 2.3 1.150 1.150 0 0 0 0-2.3Z' },
+    { name: 'Facebook', url: 'https://www.facebook.com/ragglobalbusinesshub/', icon: 'M13.5 21.9v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.5 1.6-1.5h1.7V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6v3.2h2.7v8.1h3.2Z' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/ragholdings', icon: 'M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2.8 9h3.4v11.5H2.8V9Zm5.7 0h3.2v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3h-3.4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H8.5V9Z' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@RAGGlobalBusinessHub', icon: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z' },
+    { name: 'WhatsApp', url: 'https://wa.me/971586046586', icon: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.150l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.220-1.460-1.370-1.7-.14-.25-.02-.38.110-.5.110-.11.250-.29.370-.43.120-.14.160-.25.250-.41.080-.16.040-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.250-.86.840-.86 2.050s.88 2.380 1 2.540c.12.16 1.730 2.640 4.190 3.7.59.250 1.040.4 1.4.52.59.19 1.120.16 1.540.1.470-.07 1.460-.6 1.660-1.170.2-.58.2-1.070.14-1.170-.06-.1-.22-.16-.47-.29Z' },
+  ],
+
   contact: {
     phone: '+971 586046586',          // taken from ragroup.ae — replace if Realtors has its own line
     email: 'info@ragroup.ae',         // taken from ragroup.ae
@@ -128,7 +138,6 @@ const RAG = {
         { label: 'Services', href: 'services.html' },
         { label: 'Careers', href: 'careers.html' },
         { label: 'FAQs', href: 'faq.html' },
-        { label: 'Mortgage calculator', href: 'index.html#calculator' },
       ] },
       { label: 'Blog', href: 'blog.html' },
       { label: 'Contact', href: 'contact.html' },

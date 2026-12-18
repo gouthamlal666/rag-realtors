@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAG Realtors — Buy, Rent & Invest in Property</title>
   <meta name="description" content="RAG Realtors, part of RAG Holdings. Buy, rent and invest in homes, off-plan developments and commercial property." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RAG Realtors" />
+  <meta property="og:title" content="RAG Realtors — Buy, Rent &amp; Invest in Property" />
+  <meta property="og:description" content="RAG Realtors, part of RAG Holdings. Buy, rent and invest in homes, off-plan developments and commercial property." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "RAG Realtors", "description": "RAG Realtors, part of RAG Holdings. Buy, rent and invest in homes, off-plan developments and commercial property.", "telephone": "+971586046586", "email": "info@ragroup.ae", "areaServed": {"@type": "City", "name": "Dubai"}, "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "parentOrganization": {"@type": "Organization", "name": "RAG Holdings", "url": "https://www.ragroup.ae/"}, "sameAs": ["https://www.instagram.com/ragholdings/", "https://www.facebook.com/ragglobalbusinesshub/", "https://www.linkedin.com/company/ragholdings", "https://www.youtube.com/@RAGGlobalBusinessHub"]}</script>
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -42,7 +49,9 @@
     [x-cloak] { display: none !important; }
     body { letter-spacing: -0.011em; }
     .h-section { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 500; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.15; }
-    .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; }
+    .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 100; border-radius: 10px; background: #F1D58A; color: #020817; padding: .7rem 1.1rem; font-size: 14px; font-weight: 700; transition: top .15s; }
+    .skip-link:focus { top: 1rem; }
+    .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; }
     .gold-grad, .bg-gold { background-image: linear-gradient(110deg, #F1D58A, #D4A84B 45%, #B8862F 75%, #E5BF66); }
     .gold-text { background: linear-gradient(100deg, #F8E7B5, #E5BF66 30%, #D4A84B 60%, #F1D58A 90%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldflow 6s linear infinite; }
     .btn-gold { position: relative; overflow: hidden; isolation: isolate; color: #020817; font-weight: 700; border-radius: 14.4px;
@@ -108,9 +117,12 @@
       .reveal { opacity: 1; }
     }
   </style>
+  <link rel="stylesheet" href="assets/motion.css" />
+  <script src="assets/motion.js"></script>
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="site()" :class="{ 'overflow-hidden': selected || menuOpen }" @keydown.escape.window="selected = null; menuOpen = false">
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- Reusable arrow icon -->
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
@@ -181,13 +193,19 @@
     </div>
   </header>
 
+  <main id="main">
   <!-- ============ HERO ============ -->
   <section id="top" class="relative isolate flex h-[600px] flex-col overflow-hidden bg-navy">
-    <div class="absolute inset-0 -z-20" :style="`transform: translate3d(0, ${Math.min(sy, 700) * 0.28}px, 0)`"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=75" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+    <div class="absolute inset-0 -z-20" :style="`transform: translate3d(0, ${Math.min(sy, 700) * 0.28}px, 0)`"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=60" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
       <!-- Hero background video: swap the src below for your own footage (a short, muted MP4 of about 10–20 seconds works best). -->
-      <video class="hero-video absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
-             poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=75"
-             :src="window.innerWidth < 768 ? hero.videoSmall : hero.video" @error="$el.remove()"></video></div>
+      <video x-ref="heroVideo" class="hero-video absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
+             poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=60"
+             :src="heroSrc" @error="$el.remove()"></video></div>
+    <!-- Lets visitors stop the moving background -->
+    <button type="button" x-show="heroSrc" @click="hero.paused = !hero.paused; hero.paused ? $refs.heroVideo?.pause() : $refs.heroVideo?.play()" :aria-label="hero.paused ? 'Play background video' : 'Pause background video'" :aria-pressed="hero.paused" class="absolute bottom-4 right-4 z-10 grid h-10 w-10 place-items-center rounded-full glass text-white transition hover:text-gold-light">
+      <svg x-show="!hero.paused" viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <svg x-show="hero.paused" x-cloak viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
     <div class="absolute inset-0 -z-10 bg-navy/55"></div>
 
     <div class="flex flex-1 flex-col items-center justify-center px-4 pt-16 text-center">
@@ -206,7 +224,7 @@
             </template>
           </div>
         </div>
-        <input x-model="hero.query" type="text" placeholder="Search properties" aria-label="Search properties" class="min-w-0 flex-1 bg-transparent px-4 text-[15px] outline-none placeholder:text-mute" />
+        <input x-model="hero.query" type="text" placeholder="Search properties" aria-label="Search properties" class="min-w-0 flex-1 bg-transparent px-4 text-[15px] outline-none placeholder:text-mute" maxlength="80" />
         <button class="grid h-11 w-11 shrink-0 place-items-center rounded-md text-ink transition hover:bg-mist" aria-label="Search">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         </button>
@@ -225,7 +243,7 @@
 
   <!-- ============ DEVELOPMENTS ============ -->
   <section id="developments" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
-    <div class="flex items-end justify-between gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <h2 x-reveal class="h-section">Unlock high-value investment opportunities</h2>
       <a href="developments.html" class="more-link">All developments <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
@@ -234,7 +252,7 @@
         <template x-for="(d, i) in developments" :key="d.name">
           <a :href="developmentUrl(d.slug)" x-reveal="i * 90" class="img-fallback group relative h-[385px] w-[78%] shrink-0 snap-start overflow-hidden rounded-lg shadow-card sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
             <img :src="img(d.image, 700)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-            <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-medium text-ink" x-text="'Available from ' + d.year"></span>
+            <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-xs font-medium text-ink" x-text="'Available from ' + d.year"></span>
             <div class="absolute inset-x-0 bottom-0 bg-navy/45 px-5 py-4 text-white backdrop-blur-md">
               <h3 class="font-semibold" x-text="d.name"></h3>
               <p class="mt-0.5 text-sm text-white/80" x-text="d.area"></p>
@@ -249,7 +267,7 @@
 
   <!-- ============ FEATURED PROPERTIES ============ -->
   <section id="properties" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
-    <div class="flex items-end justify-between gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <h2 x-reveal class="h-section">Featured properties</h2>
       <a href="properties.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
@@ -261,7 +279,7 @@
           <article x-reveal="(i % 4) * 90" class="group flex w-[82%] shrink-0 cursor-pointer snap-start flex-col overflow-hidden rounded-xl glass shadow-card hover:-translate-y-1.5 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.5rem)/4)]" @click="selected = p">
             <div class="img-fallback relative h-[200px] overflow-hidden">
               <img :src="img(p.image, 700)" :alt="p.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" onerror="this.style.display='none'" />
-              <span x-show="p.offPlan" class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-semibold text-ink">Off-Plan</span>
+              <span x-show="p.offPlan" class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-xs font-semibold text-ink">Off-Plan</span>
               <button @click.stop="toggleSave(p.id)" :aria-label="isSaved(p.id) ? 'Remove from saved' : 'Save property'" :aria-pressed="isSaved(p.id)" class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded bg-black/35 text-white backdrop-blur transition hover:bg-black/55">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" :fill="isSaved(p.id) ? '#F1D58A' : 'none'" :stroke="isSaved(p.id) ? '#F1D58A' : 'currentColor'" stroke-width="2"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>
               </button>
@@ -329,7 +347,7 @@
 
   <!-- ============ TRENDING AREAS ============ -->
   <section id="areas" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
-    <div class="flex items-end justify-between gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <h2 x-reveal class="h-section">Explore Dubai's trending areas</h2>
       <a href="areas.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
@@ -362,7 +380,7 @@
 
   <!-- ============ LATEST FROM THE BLOG ============ -->
   <section id="blog" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
-    <div class="flex items-end justify-between gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <h2 x-reveal class="h-section">Latest from the blog</h2>
       <a href="blog.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
@@ -379,40 +397,6 @@
           </div>
         </a>
       </template>
-    </div>
-  </section>
-
-  <!-- ============ MORTGAGE CALCULATOR ============ -->
-  <section id="calculator" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
-    <h2 x-reveal class="h-section">Mortgage calculator</h2>
-    <div x-reveal class="mt-8 grid gap-6 rounded-xl glass p-5 sm:p-8 lg:grid-cols-2 lg:gap-12">
-      <div class="space-y-7">
-        <div>
-          <div class="flex items-baseline justify-between"><label for="amt" class="text-sm font-semibold">Loan amount</label><span class="font-semibold" x-text="money(emi.amount)"></span></div>
-          <input id="amt" type="range" min="300000" max="20000000" step="50000" x-model.number="emi.amount" class="mt-3 w-full accent-[#D4A84B]" />
-        </div>
-        <div>
-          <div class="flex items-baseline justify-between"><label for="rate" class="text-sm font-semibold">Interest rate</label><span class="font-semibold" x-text="emi.rate.toFixed(2) + '%'"></span></div>
-          <input id="rate" type="range" min="2" max="9" step="0.05" x-model.number="emi.rate" class="mt-3 w-full accent-[#D4A84B]" />
-        </div>
-        <div>
-          <div class="flex items-baseline justify-between"><label for="yrs" class="text-sm font-semibold">Term</label><span class="font-semibold" x-text="emi.years + ' years'"></span></div>
-          <input id="yrs" type="range" min="1" max="25" step="1" x-model.number="emi.years" class="mt-3 w-full accent-[#D4A84B]" />
-        </div>
-        <p class="text-xs text-mute">Figures are indicative; your lender's final offer may differ.</p>
-      </div>
-      <div class="rounded-lg glass p-6 text-white">
-        <p class="label text-white/60">Estimated monthly payment</p>
-        <p class="mt-2 text-4xl font-semibold tracking-tight gold-text" x-text="money(emiMonthly)"></p>
-        <div class="mt-6 flex h-1.5 overflow-hidden rounded-full bg-white/10">
-          <div class="bg-gold transition-all" :style="`width:${principalShare}%`"></div>
-          <div class="bg-white/40 transition-all" :style="`width:${100 - principalShare}%`"></div>
-        </div>
-        <div class="mt-5 grid grid-cols-2 gap-4 text-sm">
-          <div><p class="flex items-center gap-2 text-white/60"><span class="h-2 w-2 rounded-full bg-gold"></span>Principal</p><p class="mt-0.5 font-semibold" x-text="money(emi.amount)"></p></div>
-          <div><p class="flex items-center gap-2 text-white/60"><span class="h-2 w-2 rounded-full bg-white/40"></span>Total interest</p><p class="mt-0.5 font-semibold" x-text="money(emiInterest)"></p></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -434,18 +418,18 @@
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
               <label for="f-name" class="text-sm font-semibold">Full name</label>
-              <input id="f-name" x-model.trim="form.name" type="text" autocomplete="name" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.name ? 'border-red-400' : 'border-line'" />
+              <input id="f-name" x-model.trim="form.name" type="text" autocomplete="name" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.name ? 'border-red-400' : 'border-line'" maxlength="80" />
               <p x-show="form.errors.name" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.name"></p>
             </div>
             <div>
               <label for="f-phone" class="text-sm font-semibold">Phone</label>
-              <input id="f-phone" x-model.trim="form.phone" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.phone ? 'border-red-400' : 'border-line'" />
+              <input id="f-phone" x-model.trim="form.phone" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.phone ? 'border-red-400' : 'border-line'" maxlength="20" />
               <p x-show="form.errors.phone" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.phone"></p>
             </div>
           </div>
           <div>
             <label for="f-email" class="text-sm font-semibold">Email <span class="font-normal text-mute">(optional)</span></label>
-            <input id="f-email" x-model.trim="form.email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.email ? 'border-red-400' : 'border-line'" />
+            <input id="f-email" x-model.trim="form.email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.email ? 'border-red-400' : 'border-line'" maxlength="120" />
             <p x-show="form.errors.email" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.email"></p>
           </div>
           <div>
@@ -459,7 +443,7 @@
           </div>
           <div>
             <label for="f-msg" class="text-sm font-semibold">Message</label>
-            <textarea id="f-msg" x-model.trim="form.message" rows="4" placeholder="Budget, preferred area, timeline…" class="mt-1.5 w-full rounded-lg border border-line glass-input px-4 py-3 text-[15px] outline-none focus:border-gold"></textarea>
+            <textarea id="f-msg" x-model.trim="form.message" rows="4" placeholder="Budget, preferred area, timeline…" class="mt-1.5 w-full rounded-lg border border-line glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" maxlength="2000"></textarea>
           </div>
           <!-- Honeypot: hidden from people, bots fill it in -->
           <input x-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
@@ -499,6 +483,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ============ FOOTER ============ -->
   <footer class="glass-bar text-white">
     <div class="mx-auto max-w-site px-4 py-12 lg:px-6">
@@ -510,7 +496,7 @@
         </div>
         <form @submit.prevent="subscribe()" novalidate class="w-full max-w-md">
           <div x-show="!news.sent" class="flex gap-2">
-            <input x-model.trim="news.email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" class="min-w-0 flex-1 rounded-md border border-white/20 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-gold" />
+            <input x-model.trim="news.email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" class="min-w-0 flex-1 rounded-md border border-white/20 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-gold" maxlength="120" />
             <button :disabled="news.sending" class="btn-gold shrink-0 px-6 text-sm disabled:opacity-60" x-text="news.sending ? '…' : 'Subscribe'"></button>
           </div>
           <p x-show="news.error" x-cloak role="alert" class="mt-2 text-xs text-red-300" x-text="news.error"></p>
@@ -522,6 +508,11 @@
         <div>
           <img src="assets/logo.webp" alt="RAG Holdings" class="h-20 w-auto" />
           <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">RAG Realtors — buy, rent and invest in property with the backing of RAG Holdings.</p>
+          <ul class="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
+            <template x-for="s in RAG.social" :key="s.name">
+              <li><a :href="s.url" target="_blank" rel="noopener" :aria-label="'RAG on ' + s.name" :title="s.name" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold-light"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true"><path :d="s.icon" fill-rule="evenodd" /></svg></a></li>
+            </template>
+          </ul>
         </div>
         <div>
           <h3 class="label text-gold-light">Properties</h3>
@@ -556,8 +547,8 @@
       <div class="border-t border-white/10 pt-6 text-xs text-white/45 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <p>© <span x-text="new Date().getFullYear()"></span> RAG Realtors. All rights reserved.</p>
       <nav class="flex gap-6 pr-16" aria-label="Legal">
-        <a href="terms.html" class="transition hover:text-white">Terms &amp; Conditions</a>
-        <a href="privacy.html" class="transition hover:text-white">Privacy Policy</a>
+        <a href="terms.html" class="inline-block py-1.5 transition hover:text-white">Terms &amp; Conditions</a>
+        <a href="privacy.html" class="inline-block py-1.5 transition hover:text-white">Privacy Policy</a>
       </nav>
     </div>
     </div>
@@ -583,7 +574,7 @@
         <div>
           <div class="img-fallback relative aspect-[16/9]">
             <img :src="img(selected.image, 1400)" :alt="selected.title" class="h-full w-full object-cover" onerror="this.style.display='none'" />
-            <button @click="selected = null" aria-label="Close" class="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full glass text-white">
+            <button x-ref="modalClose" @click="selected = null" aria-label="Close" class="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full glass text-white">
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
           </div>
@@ -649,9 +640,9 @@
         nav: RAG.nav(),
 
         hero: {
-          // Background video for the hero (stock footage from Pexels: Dubai skyline at sunrise; replace with your own).
-          video: 'https://videos.pexels.com/video-files/35972202/15252518_1920_1080_50fps.mp4',
-          videoSmall: 'https://videos.pexels.com/video-files/35972202/15252517_1280_720_50fps.mp4', mode: 'Rent', query: '', open: false },
+          // Background video for the hero (stock footage from Pexels: Dubai Marina at sunset; replace with your own).
+          video: 'https://videos.pexels.com/video-files/30346370/13007481_1280_720_60fps.mp4',
+          videoSmall: 'https://videos.pexels.com/video-files/30346370/13007479_640_360_60fps.mp4', paused: false, mode: 'Rent', query: '', open: false },
 
         spotlights: [
           { text: 'Marina-view apartments in Dubai Marina', filter: { query: 'Dubai Marina' } },
@@ -703,7 +694,6 @@
           ] },
         ],
 
-        emi: { amount: 2000000, rate: 4.5, years: 25 },
         form: { name: '', phone: '', email: '', interest: 'Buy', message: '', website: '', errors: {}, error: '', sending: false, sent: false },
         news: { email: '', error: '', sending: false, sent: false },
 
@@ -740,14 +730,6 @@
         money: RAG.money,
         get telHref() { return 'tel:' + this.contact.phone.replace(/\s/g, ''); },
         waHref(p) { return RAG.waHref(`Hi, I'm interested in "${p.title}" (${p.location}).`); },
-
-        // ---- Mortgage ----
-        get emiMonthly() {
-          const r = this.emi.rate / 1200, n = this.emi.years * 12, k = Math.pow(1 + r, n);
-          return this.emi.amount * r * k / (k - 1);
-        },
-        get emiInterest() { return this.emiMonthly * this.emi.years * 12 - this.emi.amount; },
-        get principalShare() { return this.emi.amount / (this.emi.amount + this.emiInterest) * 100; },
 
         // ---- Sending to the backend ----
         async post(url, data) {
@@ -799,7 +781,17 @@
           } finally { this.news.sending = false; }
         },
 
+        // No video for visitors who asked for less motion or less data: they see the still photo instead
+        get heroSrc() {
+          const lite = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+          return lite ? '' : (window.innerWidth < 768 ? this.hero.videoSmall : this.hero.video);
+        },
         init() {
+          // Move keyboard focus into the property pop-up when it opens, and back to the card when it closes
+          this.$watch('selected', (now, before) => {
+            if (now && !before) { this.lastFocus = document.activeElement; this.$nextTick(() => this.$refs.modalClose?.focus()); }
+            if (!now && before) this.lastFocus?.focus?.();
+          });
           this.onScroll();
           setInterval(() => { this.spot = (this.spot + 1) % this.spotlights.length; }, 5000);
         },

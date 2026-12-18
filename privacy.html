@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — RAG Realtors</title>
   <meta name="description" content="How RAG Realtors collects, uses and protects your personal information." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RAG Realtors" />
+  <meta property="og:title" content="Privacy Policy — RAG Realtors" />
+  <meta property="og:description" content="How RAG Realtors collects, uses and protects your personal information." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -19,9 +25,12 @@
   <script src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/theme.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="assets/motion.css" />
+  <script src="assets/motion.js"></script>
 </head>
 
 <body class="bg-navy font-sans text-ink antialiased" x-data="page()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
+  <a href="#main" class="skip-link">Skip to content</a>
   <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
 
   <!-- ============ HEADER ============ -->
@@ -31,7 +40,7 @@
       <nav class="hidden items-center gap-1 lg:flex">
         <template x-for="l in nav" :key="l.label">
           <div class="group relative">
-            <a :href="l.href" :aria-current="l.label === active ? 'page' : null" class="nav-link flex items-center gap-1.5 px-3 py-3 text-[15px] font-medium transition hover:text-white" :class="l.label === active ? 'active text-gold-light' : 'text-white/80'">
+            <a :href="l.href" :aria-current="l.label === active ? 'page' : null" :aria-haspopup="l.children ? 'true' : null" class="nav-link flex items-center gap-1.5 px-3 py-3 text-[15px] font-medium transition hover:text-white" :class="l.label === active ? 'active text-gold-light' : 'text-white/80'">
               <span x-text="l.label"></span>
               <svg x-show="l.children" viewBox="0 0 24 24" class="h-3 w-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </a>
@@ -81,7 +90,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ============ BANNER ============ -->
     <section class="banner relative isolate overflow-hidden mt-[72px]">
       <div class="img-fallback absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=70" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'" /></div>
@@ -163,6 +172,11 @@
         <div>
           <img src="assets/logo.webp" alt="RAG Holdings" class="h-20 w-auto" />
           <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">RAG Realtors — buy, rent and invest in property with the backing of RAG Holdings.</p>
+          <ul class="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
+            <template x-for="s in RAG.social" :key="s.name">
+              <li><a :href="s.url" target="_blank" rel="noopener" :aria-label="'RAG on ' + s.name" :title="s.name" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold-light"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true"><path :d="s.icon" fill-rule="evenodd" /></svg></a></li>
+            </template>
+          </ul>
         </div>
         <div>
           <h3 class="label text-gold-light">Properties</h3>
@@ -198,8 +212,8 @@
       <div class="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
         <p>© <span x-text="new Date().getFullYear()"></span> RAG Realtors. All rights reserved.</p>
         <nav class="flex gap-6 pr-16" aria-label="Legal">
-          <a href="terms.html" class="transition hover:text-white">Terms &amp; Conditions</a>
-          <a href="privacy.html" class="transition hover:text-white">Privacy Policy</a>
+          <a href="terms.html" class="inline-block py-1.5 transition hover:text-white">Terms &amp; Conditions</a>
+          <a href="privacy.html" class="inline-block py-1.5 transition hover:text-white">Privacy Policy</a>
         </nav>
       </div>
     </div>

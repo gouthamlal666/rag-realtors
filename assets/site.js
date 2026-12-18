@@ -204,7 +204,9 @@ function listingsPage() {
     get title() {
       const f = this.filters;
       if (f.savedOnly) return 'Saved properties';
-      return { All: 'Properties', Buy: 'Properties for sale', Rent: 'Properties for rent', Commercial: 'Commercial properties' }[f.mode] + ' in ' + (f.area || 'Dubai');
+      const kind = { Apartment: 'Apartments', Villa: 'Villas', Townhouse: 'Townhouses', Penthouse: 'Penthouses', Office: 'Offices', Retail: 'Retail units' }[f.type] || 'Properties';
+      const lead = { All: kind, Buy: kind + ' for sale', Rent: kind + ' for rent', Commercial: 'Commercial ' + kind.toLowerCase() }[f.mode];
+      return lead + ' in ' + (f.area || 'Dubai');
     },
     reset() { this.filters = blank(); },
     init() {
@@ -237,11 +239,6 @@ function propertyPage() {
     get purpose() { return property.mode === 'Buy' ? 'sale' : 'rent'; },
     get listMode() { return property.commercial ? 'Commercial' : property.mode; },
     step(n) { const len = property.gallery.length; this.shot = (this.shot + n + len) % len; },
-    // Indicative repayment: 80% loan over 25 years at 4.5%
-    get monthly() {
-      const loan = property.price * 0.8, r = 4.5 / 1200, k = Math.pow(1 + r, 300);
-      return loan * r * k / (k - 1);
-    },
     init() {
       this.onScroll();
       if (property) document.title = property.title + ' — RAG Realtors';

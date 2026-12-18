@@ -1,0 +1,4 @@
+# Search engines may read every page except the account screen.
+User-agent: *
+Allow: /
+Disallow: /login.html
