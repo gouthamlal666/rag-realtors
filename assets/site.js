@@ -234,29 +234,47 @@ function page(active = '') {
   return { ...chrome(active), init() { this.onScroll(); } };
 }
 
-// blog.html
+// Shared by the blog list and article pages: the side panel's latest articles and categories
+function blogSide() {
+  return {
+    latest: [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
+    categories: ['All', ...new Set(BLOG_POSTS.map(p => p.category))],
+    countIn: c => BLOG_POSTS.filter(p => c === 'All' || p.category === c).length,
+    date: blogDate, url: blogUrl,
+  };
+}
+
+// blog.html — blog.html?category=Renting and blog.html?q=keyword pre-filter the list
 function blogList() {
+  const side = blogSide(), q = new URLSearchParams(location.search);
   return {
     ...chrome('Blog'),
-    posts: BLOG_POSTS,
-    category: 'All',
-    get categories() { return ['All', ...new Set(this.posts.map(p => p.category))]; },
-    get visible() { return this.category === 'All' ? this.posts : this.posts.filter(p => p.category === this.category); },
-    date: blogDate, url: blogUrl,
+    ...side,
+    category: side.categories.includes(q.get('category')) ? q.get('category') : 'All',
+    query: q.get('q') || '',
+    get visible() {
+      const text = this.query.trim().toLowerCase();
+      return BLOG_POSTS.filter(p =>
+        (this.category === 'All' || p.category === this.category) &&
+        (!text || [p.title, p.category, p.excerpt, ...p.body.map(b => b.h || b.p || b.quote || (b.ul || []).join(' '))].join(' ').toLowerCase().includes(text)));
+    },
     init() { this.onScroll(); },
   };
 }
 
-// blog-post.html
+// blog-post.html?post=…
 function blogPost() {
   const slug = new URLSearchParams(location.search).get('post');
   const post = BLOG_POSTS.find(p => p.slug === slug) || null;
   return {
     ...chrome('Blog'),
+    ...blogSide(),
     post,
-    related: BLOG_POSTS.filter(p => p !== post).slice(0, 2),
+    // Table of contents: one entry per heading in the article
+    toc: post ? post.body.map((b, i) => b.h && { id: 'section-' + i, text: b.h }).filter(Boolean) : [],
+    query: '',
     copied: false,
-    date: blogDate, url: blogUrl,
+    goSearch() { location.href = 'blog.html' + (this.query.trim() ? '?q=' + encodeURIComponent(this.query.trim()) : ''); },
     async copyLink() {
       try { await navigator.clipboard.writeText(location.href); this.copied = true; setTimeout(() => { this.copied = false; }, 2200); }
       catch (e) { window.prompt('Copy this link:', location.href); }

@@ -82,54 +82,64 @@
   </header>
 
   <main>
-    <!-- ============ INTRO ============ -->
-    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
-      <p class="hero-in label text-gold-light">RAG Realtors Blog</p>
-      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Insights for buyers, renters and <span class="gold-text">investors</span></h1>
-      <p class="hero-in mt-5 max-w-xl text-mute" style="--d: 240ms">Practical guides from our advisors to help you make confident property decisions.</p>
-      <div class="hero-in mt-8 flex flex-wrap gap-2" style="--d: 360ms" role="group" aria-label="Filter by category">
-        <template x-for="c in categories" :key="c">
-          <button @click="category = c" :aria-pressed="category === c" class="rounded-full border px-5 py-2 text-sm font-semibold transition duration-300"
-                  :class="category === c ? 'gold-grad border-transparent text-navy' : 'border-line text-white/75 hover:border-gold-light hover:text-white'" x-text="c"></button>
-        </template>
-      </div>
+    <section class="mx-auto max-w-site px-4 pt-[100px] lg:px-6 lg:pt-[108px]">
+      <nav class="crumbs hero-in" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Blog</span></nav>
+      <h1 class="hero-in h-page mt-8" style="--d: 80ms">RAG Realtors blog</h1>
+      <p class="hero-in mt-4 max-w-2xl text-mute" style="--d: 160ms">Practical guides from our advisors to help buyers, renters and investors make confident property decisions.</p>
     </section>
 
-    <!-- ============ POSTS ============ -->
-    <section class="mx-auto max-w-site px-4 pt-10 lg:px-6 lg:pt-14">
-      <div class="grid gap-6 lg:grid-cols-2">
+    <div class="mx-auto grid max-w-site gap-10 px-4 pt-8 lg:grid-cols-[1fr_380px] lg:px-6">
+      <!-- Articles: one per row, photo on top, centred title, category, excerpt and button -->
+      <div class="min-w-0 space-y-6">
+        <p x-show="query || category !== 'All'" x-cloak class="flex flex-wrap items-center gap-3 text-sm text-mute" aria-live="polite">
+          <span><span class="font-semibold text-ink" x-text="visible.length"></span> <span x-text="visible.length === 1 ? 'article' : 'articles'"></span> <span x-show="category !== 'All'">in <span class="font-semibold text-ink" x-text="category"></span></span> <span x-show="query">matching "<span class="font-semibold text-ink" x-text="query"></span>"</span></span>
+          <button @click="query = ''; category = 'All'" class="font-semibold text-gold-light underline-offset-4 hover:underline">Clear</button>
+        </p>
         <template x-for="(p, i) in visible" :key="p.slug">
-          <a :href="url(p.slug)" x-reveal="i * 110" class="post-card group glass flex flex-col overflow-hidden rounded-2xl" :class="i === 0 && 'lg:col-span-2 lg:grid lg:grid-cols-[1.2fr_1fr]'">
-            <div class="img-fallback relative overflow-hidden" :class="i === 0 ? 'h-64 lg:h-full lg:min-h-[420px]' : 'h-64'">
-              <img :src="img(p.image, i === 0 ? 1400 : 900)" :alt="p.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" onerror="this.style.display='none'" />
-              <span x-show="i === 0 && category === 'All'" class="label gold-grad absolute left-4 top-4 rounded-full px-3 py-1.5 text-navy">Latest</span>
+          <article x-reveal="i * 80" class="glass overflow-hidden rounded-xl p-5 sm:p-8">
+            <a :href="url(p.slug)" class="img-fallback group mx-auto block h-56 max-w-2xl overflow-hidden rounded-lg sm:h-80">
+              <img :src="img(p.image, 1200)" :alt="p.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" onerror="this.style.display='none'" />
+            </a>
+            <div class="mx-auto max-w-2xl text-center">
+              <h2 class="mt-6 text-xl leading-snug tracking-tight sm:text-2xl" style="font-weight: 600 !important"><a :href="url(p.slug)" class="text-white underline decoration-white/30 underline-offset-[6px] transition hover:text-gold-light hover:decoration-gold" x-text="p.title"></a></h2>
+              <p class="mt-4 text-sm"><button @click="category = p.category; window.scrollTo({ top: 0, behavior: 'smooth' })" class="font-semibold text-gold-light underline underline-offset-4" x-text="p.category"></button><span class="text-mute" x-text="' · ' + date(p.date) + ' · ' + p.readMinutes + ' min read'"></span></p>
+              <p class="mt-4 text-[15px] leading-relaxed text-white/80 sm:text-justify" x-text="p.excerpt"></p>
+              <a :href="url(p.slug)" class="btn-gold mt-6 inline-block px-7 py-3 text-sm">View article</a>
             </div>
-            <div class="flex flex-1 flex-col p-6 sm:p-8" :class="i === 0 && 'lg:justify-center lg:p-12'">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-mute">
-                <span class="label rounded-full bg-gold/15 px-3 py-1 text-gold-light" x-text="p.category"></span>
-              <span x-text="date(p.date)"></span>
-              <span aria-hidden="true">·</span>
-              <span x-text="p.readMinutes + ' min read'"></span>
-              </div>
-              <h2 class="mt-4 font-semibold leading-snug tracking-tight text-white transition group-hover:text-gold-light" :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'" x-text="p.title"></h2>
-              <p class="mt-3 text-[15px] leading-relaxed text-mute" x-text="p.excerpt"></p>
-              <span class="more-link mt-6 text-white">Read article <svg class="h-4 w-4"><use href="#arrow"/></svg></span>
-            </div>
-          </a>
+          </article>
         </template>
-      </div>
-    </section>
-
-    <!-- ============ CTA ============ -->
-    <section class="mx-auto max-w-site px-4 pt-14 lg:px-6 lg:pt-20">
-      <div x-reveal class="glass flex flex-col items-start gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
-        <div>
-          <h2 class="text-2xl font-medium uppercase tracking-tight text-white sm:text-3xl">Have a question about a property?</h2>
-          <p class="mt-2 text-mute">Talk it through with one of our advisors.</p>
+        <div x-show="visible.length === 0" x-cloak class="glass rounded-xl p-12 text-center">
+          <p class="text-xl font-semibold">No articles match your search</p>
+          <p class="mt-2 text-mute">Try a different keyword or browse all categories.</p>
+          <button @click="query = ''; category = 'All'" class="btn-gold mt-6 px-6 py-3 text-sm">Show all articles</button>
         </div>
-        <a href="contact.html" class="btn-gold shrink-0 px-7 py-3.5 text-sm">Free consultation</a>
       </div>
-    </section>
+
+      <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <form @submit.prevent role="search" class="glass rounded-xl p-5">
+          <label for="blog-search" class="text-[15px] font-semibold text-white">Search the blog</label>
+          <div class="mt-4 flex items-center rounded-lg border border-line glass-input">
+            <span class="grid h-10 w-10 shrink-0 place-items-center text-white/60"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+            <input id="blog-search" x-model.debounce.200ms="query" type="search" placeholder="Enter a keyword" class="min-w-0 flex-1 bg-transparent py-2.5 pr-3 text-sm outline-none placeholder:text-mute" />
+          </div>
+          <button class="btn-gold mt-3 w-full py-3 text-sm">Search</button>
+        </form>
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-[15px] font-semibold text-white">Our latest articles</h2>
+          <ul class="mt-4 space-y-4 text-[14px]">
+            <template x-for="p in latest" :key="p.slug">
+              <li><a :href="url(p.slug)" class="font-medium leading-snug text-white/90 underline decoration-white/30 underline-offset-4 transition hover:text-gold-light hover:decoration-gold" x-text="p.title"></a><span class="mt-1 block text-xs text-mute" x-text="date(p.date)"></span></li>
+            </template>
+          </ul>
+        </div>
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-[15px] font-semibold text-white">Categories</h2>
+          <ul class="mt-4 space-y-2.5 text-[14px] text-white/90">
+            <template x-for="c in categories" :key="c"><li><button @click="category = c" :aria-pressed="category === c" class="text-left underline-offset-4 transition hover:text-gold-light hover:underline" :class="category === c ? 'font-semibold text-gold-light' : ''"><span x-text="c"></span> <span class="text-mute" x-text="'(' + countIn(c) + ')'"></span></button></li></template>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <!-- ============ FOOTER ============ -->
