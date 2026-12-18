@@ -1,0 +1,151 @@
+// Shared by every page: business settings, listings, developments, areas and small helpers.
+// Listings, developments and area notes are sample content: replace them with real data before launch.
+
+const RAG = {
+  // ---- Settings: edit these to match the business ----
+  locale: 'en-AE',
+  currency: 'AED',
+  contact: {
+    phone: '+971 586046586',          // taken from ragroup.ae — replace if Realtors has its own line
+    email: 'info@ragroup.ae',         // taken from ragroup.ae
+    address: 'Your office address here',
+    hours: 'Your opening hours here',
+  },
+  // Your backend URLs. Each receives a POST with a JSON body and should reply 2xx on success.
+  //   formEndpoint:       { name, phone, email, interest, message, reference, page, submittedAt }
+  //   newsletterEndpoint: { email, page, submittedAt }
+  formEndpoint: '/api/enquiry',
+  newsletterEndpoint: '/api/subscribe',
+
+  types: ['All types', 'Apartment', 'Villa', 'Townhouse', 'Penthouse', 'Office', 'Retail'],
+
+  // ---- Sample listings ----
+  properties: [
+    { id: 1, title: 'Fully Furnished 2BR | Full Marina View | High Floor', type: 'Apartment', mode: 'Buy', price: 2850000, location: 'Dubai Marina', beds: 2, baths: 3, area: 1320, image: 'photo-1522708323590-d24dbb6b0267', features: ['Marina view', 'Furnished', 'Pool & gym', 'Covered parking'], description: 'A bright two-bedroom on a high floor with uninterrupted marina views, a fitted kitchen and a large balcony.' },
+    { id: 2, title: 'Signature 5BR Villa | Private Beach | Private Pool', type: 'Villa', mode: 'Buy', price: 18500000, location: 'Palm Jumeirah', beds: 5, baths: 6, area: 7200, image: 'photo-1613490493576-7fde63acd811', features: ['Private beach', 'Private pool', 'Maid\'s room', 'Smart home'], description: 'A beachfront villa with double-height living areas, a landscaped garden and a private pool facing the water.' },
+    { id: 3, title: '1BR with Burj View | 5-Year Payment Plan', type: 'Apartment', mode: 'Buy', offPlan: true, price: 1650000, location: 'Downtown Dubai', beds: 1, baths: 2, area: 780, image: 'photo-1502672260266-1c1ef2d93688', features: ['Payment plan', 'Skyline view', 'Concierge'], description: 'An off-plan one-bedroom in the heart of Downtown with a flexible post-handover payment plan.' },
+    { id: 4, title: 'Modern 3BR Townhouse | Park Facing | Vacant', type: 'Townhouse', mode: 'Buy', price: 3400000, location: 'Dubai Hills Estate', beds: 3, baths: 4, area: 2250, image: 'photo-1564013799919-ab600027ffc6', features: ['Park facing', 'Private garden', 'Community pool'], description: 'A family townhouse facing the park, vacant on transfer, minutes from schools and the mall.' },
+    { id: 5, title: 'Upgraded Studio | Near Metro | Chiller Free', type: 'Apartment', mode: 'Rent', price: 62000, location: 'Jumeirah Village Circle', beds: 1, baths: 1, area: 460, image: 'photo-1560448204-e02f11c3d0e2', features: ['Chiller free', 'Balcony', 'Gym'], description: 'An upgraded studio with a balcony and built-in wardrobes, ready to move in.' },
+    { id: 6, title: 'Canal View 2BR | Furnished | Flexible Cheques', type: 'Apartment', mode: 'Rent', price: 165000, location: 'Business Bay', beds: 2, baths: 2, area: 1180, image: 'photo-1493809842364-78817add7ffb', features: ['Canal view', 'Furnished', 'Multiple cheques'], description: 'A furnished two-bedroom with canal views and flexible payment terms, close to Downtown.' },
+    { id: 7, title: 'Full-Floor Penthouse | Private Terrace | Sea View', type: 'Penthouse', mode: 'Buy', price: 12900000, location: 'Dubai Marina', beds: 4, baths: 5, area: 5100, image: 'photo-1600585154340-be6161a56a0c', features: ['Private terrace', 'Sea view', 'Private lift'], description: 'A full-floor penthouse with a wraparound terrace, private lift lobby and open sea views.' },
+    { id: 8, title: 'Fitted Grade-A Office | Partitioned | Burj View', type: 'Office', mode: 'Rent', commercial: true, price: 420000, location: 'Business Bay', beds: 0, baths: 2, area: 2600, image: 'photo-1497366216548-37526070297c', features: ['Fitted & partitioned', '6 parking bays', 'Meeting rooms'], description: 'A fitted, partitioned office in a Grade-A tower with meeting rooms and a pantry, ready for occupation.' },
+    { id: 9, title: 'Prime Retail Unit | High Footfall | Shell & Core', type: 'Retail', mode: 'Buy', commercial: true, price: 5200000, location: 'Downtown Dubai', beds: 0, baths: 1, area: 1900, image: 'photo-1441986300917-64674bd600d8', features: ['Street frontage', 'High footfall', 'Shell & core'], description: 'A street-facing retail unit on a busy boulevard, suitable for F&B or a flagship store.' },
+    { id: 10, title: 'Corner 4BR Villa | Landscaped Garden | Golf Course Side', type: 'Villa', mode: 'Rent', price: 480000, location: 'Dubai Hills Estate', beds: 4, baths: 5, area: 4100, image: 'photo-1512917774080-9991f1c4c750', features: ['Corner plot', 'Landscaped garden', 'Maid\'s room', 'Community pool'], description: 'A corner villa with a landscaped garden and an open-plan ground floor, in a quiet street near the golf course.' },
+    { id: 11, title: 'Bright 1BR | Marina Walk Access | Unfurnished', type: 'Apartment', mode: 'Rent', price: 110000, location: 'Dubai Marina', beds: 1, baths: 2, area: 820, image: 'photo-1545324418-cc1a3fa10c00', features: ['Marina Walk access', 'Balcony', 'Pool & gym', 'Covered parking'], description: 'An unfurnished one-bedroom with a balcony and direct access to the promenade, a short walk from the tram.' },
+    { id: 12, title: 'Family 3BR Townhouse | Single Row | Close to Park', type: 'Townhouse', mode: 'Rent', price: 190000, location: 'Jumeirah Village Circle', beds: 3, baths: 4, area: 2050, image: 'photo-1600596542815-ffad4c1539a9', features: ['Single row', 'Private garden', 'Two parking bays'], description: 'A single-row townhouse with a private garden and a roof terrace, close to the community park and schools.' },
+  ],
+
+  // ---- Sample developments ----
+  developments: [
+    { slug: 'marina-crest-residences', name: 'Marina Crest Residences', area: 'Dubai Marina', year: 2027, status: 'Under construction', from: 1450000, homes: '1 to 3 bedroom apartments', image: 'photo-1545324418-cc1a3fa10c00',
+      summary: 'A waterfront tower of one to three bedroom apartments, with marina views from most homes and the promenade at its doorstep.',
+      amenities: ['Infinity pool', 'Residents\' gym', 'Marina promenade access', 'Co-working lounge', 'Children\'s play area', 'Concierge'],
+      plan: [{ share: 20, when: 'On booking' }, { share: 40, when: 'During construction' }, { share: 40, when: 'On handover' }] },
+    { slug: 'the-palm-terraces', name: 'The Palm Terraces', area: 'Palm Jumeirah', year: 2028, status: 'Launching soon', from: 6900000, homes: '2 to 4 bedroom apartments and penthouses', image: 'photo-1512917774080-9991f1c4c750',
+      summary: 'Low-rise beachfront residences with deep terraces, private beach access and a small number of homes on each floor.',
+      amenities: ['Private beach', 'Beach club', 'Spa and wellness suite', 'Valet parking', 'Landscaped gardens', 'Concierge'],
+      plan: [{ share: 20, when: 'On booking' }, { share: 50, when: 'During construction' }, { share: 30, when: 'On handover' }] },
+    { slug: 'hillside-garden-villas', name: 'Hillside Garden Villas', area: 'Dubai Hills Estate', year: 2026, status: 'Under construction', from: 4200000, homes: '3 to 5 bedroom villas', image: 'photo-1613490493576-7fde63acd811',
+      summary: 'A gated cluster of family villas set around a central park, each with a private garden and space for a pool.',
+      amenities: ['Central park', 'Community pool', 'Cycling and jogging tracks', 'Clubhouse', 'Gated entry', 'Nearby schools'],
+      plan: [{ share: 10, when: 'On booking' }, { share: 50, when: 'During construction' }, { share: 40, when: 'On handover' }] },
+    { slug: 'bay-square-lofts', name: 'Bay Square Lofts', area: 'Business Bay', year: 2027, status: 'Under construction', from: 1100000, homes: 'Studios and 1 to 2 bedroom lofts', image: 'photo-1486406146926-c627a92ad1ab',
+      summary: 'Double-height lofts and studios beside the canal, designed for people who want to live close to where they work.',
+      amenities: ['Rooftop pool', 'Residents\' gym', 'Canal-side retail', 'Co-working lounge', 'Covered parking', 'Concierge'],
+      plan: [{ share: 20, when: 'On booking' }, { share: 40, when: 'During construction' }, { share: 40, when: 'On handover' }] },
+    { slug: 'skyline-one', name: 'Skyline One', area: 'Downtown Dubai', year: 2029, status: 'Launching soon', from: 2300000, homes: '1 to 4 bedroom apartments', image: 'photo-1582407947304-fd86f028f716',
+      summary: 'A landmark tower in the centre of Downtown with skyline views, a podium of shops and restaurants, and a sky lounge.',
+      amenities: ['Sky lounge', 'Infinity pool', 'Residents\' gym', 'Retail podium', 'Valet parking', 'Concierge'],
+      plan: [{ share: 20, when: 'On booking' }, { share: 60, when: 'During construction' }, { share: 20, when: 'On handover' }] },
+    { slug: 'circle-park-homes', name: 'Circle Park Homes', area: 'Jumeirah Village Circle', year: 2026, status: 'Under construction', from: 780000, homes: 'Studios, 1 to 2 bedroom apartments and townhouses', image: 'photo-1600596542815-ffad4c1539a9',
+      summary: 'Well-priced apartments and townhouses facing a neighbourhood park, suited to first-time buyers and rental investors.',
+      amenities: ['Neighbourhood park', 'Community pool', 'Residents\' gym', 'Children\'s play area', 'Covered parking', 'Nearby retail'],
+      plan: [{ share: 10, when: 'On booking' }, { share: 40, when: 'During construction' }, { share: 50, when: 'On handover' }] },
+  ],
+
+  // ---- Area guides (the first four are shown on the homepage) ----
+  areas: [
+    { name: 'Dubai Marina', image: 'photo-1512453979798-5ea266f8880c', tags: ['Waterfront living', 'Rental demand', 'Walkable'],
+      summary: 'A waterfront district of residential towers built around a man-made marina, with a long promenade of cafés and restaurants and the beach a short walk away.' },
+    { name: 'Downtown Dubai', image: 'photo-1582407947304-fd86f028f716', tags: ['City centre', 'Skyline views', 'Shopping & dining'],
+      summary: 'The centre of the city, home to Burj Khalifa and The Dubai Mall. Apartments here put offices, shopping and dining within a few minutes\' walk.' },
+    { name: 'Palm Jumeirah', image: 'photo-1613490493576-7fde63acd811', tags: ['Beachfront', 'Villas', 'Resort lifestyle'],
+      summary: 'The palm-shaped island known for beachfront villas, sea-view apartments and resort hotels. It suits buyers looking for space and privacy by the water.' },
+    { name: 'Business Bay', image: 'photo-1486406146926-c627a92ad1ab', tags: ['Offices', 'Canal views', 'Next to Downtown'],
+      summary: 'A business district along the Dubai Canal, next to Downtown, with a mix of offices and apartments. Popular with professionals and companies alike.' },
+    { name: 'Dubai Hills Estate', image: 'photo-1564013799919-ab600027ffc6', tags: ['Family homes', 'Parks & golf', 'Schools'],
+      summary: 'A green, master-planned community built around a golf course and a large park, with villas, townhouses and apartments, schools and its own mall.' },
+    { name: 'Jumeirah Village Circle', image: 'photo-1600596542815-ffad4c1539a9', tags: ['Value for money', 'First-time buyers', 'Community feel'],
+      summary: 'A residential community of apartments and townhouses arranged around parks. Known for accessible prices, it attracts first-time buyers and tenants.' },
+  ],
+
+  // ---- Helpers ----
+  img: (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`,
+  money: n => RAG.currency + ' ' + Math.round(n).toLocaleString(RAG.locale),
+  propertyUrl: id => 'property.html?id=' + id,
+  developmentUrl: slug => 'development.html?d=' + encodeURIComponent(slug),
+  // Link to the listings page with filters applied, e.g. RAG.listUrl({ mode: 'Rent', type: 'Villa' })
+  listUrl(f = {}) {
+    const p = new URLSearchParams();
+    if (f.mode && f.mode !== 'All') p.set('mode', f.mode);
+    if (f.type && f.type !== 'All types') p.set('type', f.type);
+    if (f.query) p.set('q', f.query);
+    if (f.beds && f.beds !== 'Any') p.set('beds', f.beds);
+    if (f.sort && f.sort !== 'featured') p.set('sort', f.sort);
+    if (f.savedOnly) p.set('saved', '1');
+    const s = p.toString();
+    return 'properties.html' + (s ? '?' + s : '');
+  },
+  waHref: text => 'https://wa.me/' + RAG.contact.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(text),
+  areaCount: area => RAG.properties.filter(p => p.location === area).length,
+  loadSaved() { try { return JSON.parse(localStorage.getItem('rr-saved') || '[]'); } catch (e) { return []; } },
+  async post(url, data) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, page: location.href, submittedAt: new Date().toISOString() }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } finally { clearTimeout(timer); }
+  },
+  // Main menu, used by the header on every page
+  nav() {
+    const kinds = (mode, list) => list.map(([label, type]) => ({ label, href: RAG.listUrl({ mode, type }) }));
+    const homes = [['Apartments', 'Apartment'], ['Villas', 'Villa'], ['Townhouses', 'Townhouse'], ['Penthouses', 'Penthouse']];
+    return [
+      { label: 'Rent', href: RAG.listUrl({ mode: 'Rent' }), children: kinds('Rent', homes) },
+      { label: 'Buy', href: RAG.listUrl({ mode: 'Buy' }), children: [...kinds('Buy', homes), { label: 'Off-plan', href: 'developments.html' }] },
+      { label: 'Commercial', href: RAG.listUrl({ mode: 'Commercial' }), children: kinds('Commercial', [['Offices', 'Office'], ['Retail', 'Retail']]) },
+      { label: 'Developments', href: 'developments.html' },
+      { label: 'Areas', href: 'areas.html' },
+      { label: 'About', href: 'about.html', children: [
+        { label: 'About us', href: 'about.html' },
+        { label: 'Services', href: 'services.html' },
+        { label: 'Careers', href: 'careers.html' },
+        { label: 'FAQs', href: 'faq.html' },
+        { label: 'Mortgage calculator', href: 'index.html#calculator' },
+      ] },
+      { label: 'Blog', href: 'blog.html' },
+      { label: 'Contact', href: 'contact.html' },
+    ];
+  },
+};
+
+RAG.telHref = 'tel:' + RAG.contact.phone.replace(/\s/g, '');
+
+// Each listing gets a reference number and a small photo gallery (its main photo plus sample interiors).
+(() => {
+  const homes = ['photo-1502672260266-1c1ef2d93688', 'photo-1560448204-e02f11c3d0e2', 'photo-1493809842364-78817add7ffb', 'photo-1522708323590-d24dbb6b0267', 'photo-1600585154340-be6161a56a0c'];
+  const work = ['photo-1497366216548-37526070297c', 'photo-1486406146926-c627a92ad1ab', 'photo-1441986300917-64674bd600d8'];
+  RAG.properties.forEach(p => {
+    const rest = (p.commercial ? work : homes).filter(x => x !== p.image);
+    const s = p.id % rest.length;
+    p.gallery = [p.image, ...rest.slice(s), ...rest.slice(0, s)].slice(0, 4);
+    p.photos = p.gallery.length;
+    p.ref = 'RR-' + (1000 + p.id);
+  });
+})();

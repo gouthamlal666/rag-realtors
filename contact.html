@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" style="color-scheme: dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — RAG Realtors</title>
+  <meta name="description" content="Speak to a RAG Realtors advisor about buying, renting, selling or investing in Dubai property. Call, WhatsApp or send an enquiry." />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+  <meta name="theme-color" content="#020817" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-navy font-sans text-ink antialiased" x-data="contactPage()" :class="{ 'overflow-hidden': menuOpen }" @keydown.escape.window="menuOpen = false">
+  <svg class="hidden"><symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300" :class="scrolled || menuOpen ? 'glass-bar' : 'bg-gradient-to-b from-black/60 to-transparent'" @scroll.window.passive="onScroll()">
+    <div class="mx-auto flex max-w-site items-center justify-between gap-6 px-4 py-3 lg:px-6">
+      <a href="index.html" class="shrink-0" aria-label="RAG Realtors home"><img src="assets/logo.webp" alt="RAG Holdings" class="h-12 w-auto" /></a>
+      <nav class="hidden items-center gap-1 lg:flex">
+        <template x-for="l in nav" :key="l.label">
+          <div class="group relative">
+            <a :href="l.href" :aria-current="l.label === active ? 'page' : null" class="nav-link flex items-center gap-1.5 px-3 py-3 text-[15px] font-medium transition hover:text-white" :class="l.label === active ? 'active text-gold-light' : 'text-white/80'">
+              <span x-text="l.label"></span>
+              <svg x-show="l.children" viewBox="0 0 24 24" class="h-3 w-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <template x-if="l.children">
+              <div class="invisible absolute left-0 top-full min-w-[210px] translate-y-1 rounded-lg glass-strong py-2 opacity-0 shadow-card transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <template x-for="c in l.children" :key="c.label">
+                  <a :href="c.href" class="block px-4 py-2.5 text-sm text-ink hover:bg-mist hover:text-gold-dark" x-text="c.label"></a>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a :href="listUrl({ savedOnly: true })" class="relative grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Saved properties">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>
+          <span x-show="saved.length" x-cloak class="gold-grad absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-bold text-navy" x-text="saved.length"></span>
+        </a>
+        <a href="login.html" class="grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Sign in to your account">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        </a>
+        <a href="contact.html" class="btn-gold hidden whitespace-nowrap px-5 py-2.5 text-xs sm:inline-block lg:hidden xl:inline-block">Free consultation</a>
+        <button class="grid h-10 w-10 place-items-center rounded-full text-white lg:hidden" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
+          <svg x-show="!menuOpen" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg x-show="menuOpen" x-cloak viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div x-show="menuOpen" x-cloak x-transition.opacity class="h-[calc(100vh-72px)] overflow-y-auto bg-navy/95 px-4 pb-8 lg:hidden">
+      <p class="label py-4 text-white/40">Menu</p>
+      <template x-for="l in nav" :key="l.label">
+        <div class="border-b border-white/10" x-data="{ open: false }">
+          <div class="flex items-center justify-between">
+            <a :href="l.href" class="flex-1 py-4 text-lg font-medium" :class="l.label === active ? 'text-gold-light' : 'text-white'" x-text="l.label"></a>
+            <button x-show="l.children" @click="open = !open" :aria-expanded="open" :aria-label="'Expand ' + l.label" class="grid h-10 w-10 place-items-center text-white/70">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 transition" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div x-show="open" x-cloak class="pb-3">
+            <template x-for="c in l.children || []" :key="c.label">
+              <a :href="c.href" class="block py-2 pl-4 text-white/70" x-text="c.label"></a>
+            </template>
+          </div>
+        </div>
+      </template>
+      <a href="contact.html" class="btn-gold mt-6 block px-5 py-3.5 text-center text-sm">Free consultation</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="mx-auto max-w-site px-4 pt-32 lg:px-6 lg:pt-40">
+      <p class="hero-in label text-gold-light">Contact us</p>
+      <h1 class="hero-in mt-4 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl" style="--d: 120ms">Let's talk <span class="gold-text">property</span></h1>
+      <p class="hero-in mt-5 max-w-2xl text-mute" style="--d: 240ms">Share a few details and an advisor will call you back with options that fit. Prefer to talk now? Call or message us directly.</p>
+    </section>
+
+    <section class="mx-auto grid max-w-site gap-8 px-4 pt-10 lg:grid-cols-[1fr_1.4fr] lg:px-6 lg:pt-14">
+      <div x-reveal class="space-y-4">
+        <a :href="telHref" class="post-card glass group flex items-center gap-4 rounded-xl p-5">
+          <span class="gold-grad grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg></span>
+          <span><span class="label block text-mute">Call</span><span class="mt-1 block font-semibold group-hover:text-gold-light" x-text="contact.phone"></span></span>
+        </a>
+        <a :href="whatsapp" target="_blank" rel="noopener" class="post-card glass group flex items-center gap-4 rounded-xl p-5">
+          <span class="gold-grad grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg></span>
+          <span><span class="label block text-mute">WhatsApp</span><span class="mt-1 block font-semibold group-hover:text-gold-light">Message an advisor</span></span>
+        </a>
+        <a :href="'mailto:' + contact.email" class="post-card glass group flex items-center gap-4 rounded-xl p-5">
+          <span class="gold-grad grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span><span class="label block text-mute">Email</span><span class="mt-1 block font-semibold group-hover:text-gold-light" x-text="contact.email"></span></span>
+        </a>
+        <div class="glass rounded-xl p-5">
+          <dl class="space-y-4 text-[15px]">
+            <div><dt class="label text-mute">Office</dt><dd class="mt-1 font-semibold" x-text="contact.address"></dd></div>
+            <div><dt class="label text-mute">Opening hours</dt><dd class="mt-1 font-semibold" x-text="contact.hours"></dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div x-reveal="120" class="glass rounded-2xl p-5 sm:p-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Send an enquiry</h2>
+        <p class="mb-6 mt-1.5 text-sm text-mute">We usually reply within one working day.</p>
+        <form x-show="!form.sent" @submit.prevent="submitForm()" novalidate class="space-y-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="f-name" class="text-sm font-semibold">Full name</label>
+              <input id="f-name" x-model.trim="form.name" type="text" autocomplete="name" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.name ? 'border-red-400' : 'border-line'" />
+              <p x-show="form.errors.name" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.name"></p>
+            </div>
+            <div>
+              <label for="f-phone" class="text-sm font-semibold">Phone</label>
+              <input id="f-phone" x-model.trim="form.phone" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.phone ? 'border-red-400' : 'border-line'" />
+              <p x-show="form.errors.phone" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.phone"></p>
+            </div>
+          </div>
+          <div>
+            <label for="f-email" class="text-sm font-semibold">Email <span class="font-normal text-mute">(optional)</span></label>
+            <input id="f-email" x-model.trim="form.email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-lg border glass-input px-4 py-3 text-[15px] outline-none focus:border-gold" :class="form.errors.email ? 'border-red-400' : 'border-line'" />
+            <p x-show="form.errors.email" x-cloak class="mt-1 text-xs text-red-300" x-text="form.errors.email"></p>
+          </div>
+          <div>
+            <span class="text-sm font-semibold">I want to</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <template x-for="o in ['Buy', 'Rent', 'Sell', 'Invest', 'Careers']" :key="o">
+                <button type="button" @click="form.interest = o" :aria-pressed="form.interest === o" class="rounded-lg border px-4 py-2 text-sm font-medium transition"
+                        :class="form.interest === o ? 'gold-grad border-transparent text-navy' : 'border-line glass-input text-mute'" x-text="o"></button>
+              </template>
+            </div>
+          </div>
+          <div>
+            <label for="f-msg" class="text-sm font-semibold">Message</label>
+            <textarea id="f-msg" x-model.trim="form.message" rows="4" placeholder="Budget, preferred area, timeline…" class="mt-1.5 w-full rounded-lg border border-line glass-input px-4 py-3 text-[15px] outline-none focus:border-gold"></textarea>
+          </div>
+          <!-- Honeypot: hidden from people, bots fill it in -->
+          <input x-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+          <p x-show="form.error" x-cloak role="alert" class="rounded-lg border border-red-400/40 bg-red-500/15 px-4 py-3 text-sm text-red-200">
+            <span x-text="form.error"></span>
+            Please try again, or call us on <a :href="telHref" class="font-semibold underline" x-text="contact.phone"></a>.
+          </p>
+          <button :disabled="form.sending" class="btn-gold w-full py-4 text-sm disabled:cursor-wait disabled:opacity-60" x-text="form.sending ? 'Sending…' : 'Request a call back'"></button>
+          <p class="text-center text-xs text-mute">By sending this form you agree to our <a href="privacy.html" class="underline underline-offset-2 hover:text-white">Privacy Policy</a>.</p>
+        </form>
+        <div x-show="form.sent" x-cloak class="py-10 text-center">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold/20 text-gold-dark">
+            <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h3 class="mt-5 text-2xl font-semibold">Thank you, <span x-text="form.name.split(' ')[0]"></span>.</h3>
+          <p class="mt-2 text-mute">We've noted your request and will call you shortly.</p>
+          <button @click="resetForm()" class="mt-6 text-sm font-semibold text-gold-dark underline underline-offset-4">Send another enquiry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-site gap-4 px-4 pt-14 sm:grid-cols-3 lg:px-6 lg:pt-20">
+      <a href="faq.html" x-reveal class="post-card glass group rounded-xl p-6"><h3 class="text-lg font-semibold text-white group-hover:text-gold-light">Have a quick question?</h3><p class="mt-2 text-sm text-mute">Our FAQs cover costs, contracts and how we work.</p><span class="more-link mt-5 text-white">Read the FAQs <svg class="h-4 w-4"><use href="#arrow"/></svg></span></a>
+      <a href="careers.html" x-reveal="90" class="post-card glass group rounded-xl p-6"><h3 class="text-lg font-semibold text-white group-hover:text-gold-light">Looking for a role?</h3><p class="mt-2 text-sm text-mute">See current openings and apply online.</p><span class="more-link mt-5 text-white">Careers <svg class="h-4 w-4"><use href="#arrow"/></svg></span></a>
+      <a href="services.html" x-reveal="180" class="post-card glass group rounded-xl p-6"><h3 class="text-lg font-semibold text-white group-hover:text-gold-light">Want to sell or let?</h3><p class="mt-2 text-sm text-mute">See how we market and manage properties for owners.</p><span class="more-link mt-5 text-white">Our services <svg class="h-4 w-4"><use href="#arrow"/></svg></span></a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="glass-bar mt-16 text-white lg:mt-24">
+    <div class="mx-auto max-w-site px-4 pt-12 lg:px-6">
+      <div class="grid gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div>
+          <img src="assets/logo.webp" alt="RAG Holdings" class="h-20 w-auto" />
+          <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/60">RAG Realtors — buy, rent and invest in property with the backing of RAG Holdings.</p>
+        </div>
+        <div>
+          <h3 class="label text-gold-light">Properties</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/70">
+            <li><a href="properties.html?mode=Rent" class="hover:text-white">Rent</a></li>
+            <li><a href="properties.html?mode=Buy" class="hover:text-white">Buy</a></li>
+            <li><a href="properties.html?mode=Commercial" class="hover:text-white">Commercial</a></li>
+            <li><a href="developments.html" class="hover:text-white">Developments</a></li>
+            <li><a href="areas.html" class="hover:text-white">Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label text-gold-light">Company</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/70">
+            <li><a href="about.html" class="hover:text-white">About us</a></li>
+            <li><a href="services.html" class="hover:text-white">Services</a></li>
+            <li><a href="careers.html" class="hover:text-white">Careers</a></li>
+            <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+            <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
+            <li><a href="https://www.ragroup.ae/" target="_blank" rel="noopener" class="hover:text-white">RAG Holdings</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label text-gold-light">Contact</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/70">
+            <li><a :href="telHref" class="hover:text-white" x-text="contact.phone"></a></li>
+            <li><a :href="'mailto:' + contact.email" class="hover:text-white" x-text="contact.email"></a></li>
+            <li x-text="contact.address"></li>
+            <li><a href="contact.html" class="font-semibold text-gold-light hover:text-white">Send an enquiry</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span x-text="new Date().getFullYear()"></span> RAG Realtors. All rights reserved.</p>
+        <nav class="flex gap-6 pr-16" aria-label="Legal">
+          <a href="terms.html" class="transition hover:text-white">Terms &amp; Conditions</a>
+          <a href="privacy.html" class="transition hover:text-white">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ TOAST + BACK TO TOP ============ -->
+  <div x-show="toast" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:leave="transition duration-300" x-transition:leave-end="opacity-0 translate-y-4"
+       role="status" class="glass-strong fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full px-5 py-3 text-sm font-medium text-white">
+    <span class="gold-grad grid h-5 w-5 place-items-center rounded-full text-navy"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <span x-text="toast"></span>
+  </div>
+  <button x-show="sy > 700" x-cloak x-transition.opacity.duration.300ms @click="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top"
+          class="glass fixed bottom-6 right-5 z-30 grid h-12 w-12 place-items-center rounded-full text-white transition hover:-translate-y-1 hover:text-gold-light">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</body>
+</html>

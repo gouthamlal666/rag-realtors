@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/data.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -127,14 +128,14 @@
       <nav class="hidden items-center gap-1 lg:flex">
         <template x-for="l in nav" :key="l.label">
           <div class="group relative">
-            <a :href="l.href" @click="l.go && l.go()" class="flex items-center gap-1.5 nav-link px-3 py-3 text-[15px] font-medium text-white/80 transition hover:text-white">
+            <a :href="l.href" class="flex items-center gap-1.5 nav-link px-3 py-3 text-[15px] font-medium text-white/80 transition hover:text-white">
               <span x-text="l.label"></span>
               <svg x-show="l.children" viewBox="0 0 24 24" class="h-3 w-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </a>
             <template x-if="l.children">
               <div class="invisible absolute left-0 top-full min-w-[210px] translate-y-1 rounded-lg glass-strong py-2 opacity-0 shadow-card transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                 <template x-for="c in l.children" :key="c.label">
-                  <a :href="c.href" @click="c.go && c.go()" class="block px-4 py-2.5 text-sm text-ink hover:bg-mist hover:text-gold-dark" x-text="c.label"></a>
+                  <a :href="c.href" class="block px-4 py-2.5 text-sm text-ink hover:bg-mist hover:text-gold-dark" x-text="c.label"></a>
                 </template>
               </div>
             </template>
@@ -143,10 +144,10 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button @click="show({ savedOnly: true })" class="relative grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Saved properties">
+        <a :href="listUrl({ savedOnly: true })" class="relative grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Saved properties">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>
           <span x-show="saved.length" x-cloak class="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-navy" x-text="saved.length"></span>
-        </button>
+        </a>
         <a href="login.html" class="grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label="Sign in to your account">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
         </a>
@@ -164,14 +165,14 @@
       <template x-for="l in nav" :key="l.label">
         <div class="border-b border-white/10" x-data="{ open: false }">
           <div class="flex items-center justify-between">
-            <a :href="l.href" @click="l.go && l.go(); menuOpen = false" class="flex-1 py-4 text-lg font-medium text-white" x-text="l.label"></a>
+            <a :href="l.href" @click="menuOpen = false" class="flex-1 py-4 text-lg font-medium text-white" x-text="l.label"></a>
             <button x-show="l.children" @click="open = !open" :aria-expanded="open" :aria-label="'Expand ' + l.label" class="grid h-10 w-10 place-items-center text-white/70">
               <svg viewBox="0 0 24 24" class="h-4 w-4 transition" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
           </div>
           <div x-show="open" x-cloak class="pb-3">
             <template x-for="c in l.children || []" :key="c.label">
-              <a :href="c.href" @click="c.go && c.go(); menuOpen = false" class="block py-2 pl-4 text-white/70" x-text="c.label"></a>
+              <a :href="c.href" @click="menuOpen = false" class="block py-2 pl-4 text-white/70" x-text="c.label"></a>
             </template>
           </div>
         </div>
@@ -193,7 +194,7 @@
       <h1 class="hero-in text-[26px] font-medium uppercase leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">Find it, own it, <span class="gold-text">grow it</span></h1>
 
       <!-- Search bar -->
-      <form @submit.prevent="show({ mode: hero.mode, query: hero.query })" style="--d: 160ms" class="hero-in relative z-10 mt-8 flex w-full max-w-[640px] items-center rounded-xl glass p-1.5 shadow-2xl transition duration-300 focus-within:border-gold-light/70 focus-within:shadow-[0_0_44px_-8px_rgba(212,168,75,.7)]">
+      <form @submit.prevent="location.href = listUrl({ mode: hero.mode, query: hero.query.trim() })" style="--d: 160ms" class="hero-in relative z-10 mt-8 flex w-full max-w-[640px] items-center rounded-xl glass p-1.5 shadow-2xl transition duration-300 focus-within:border-gold-light/70 focus-within:shadow-[0_0_44px_-8px_rgba(212,168,75,.7)]">
         <div class="relative shrink-0" @click.outside="hero.open = false">
           <button type="button" @click="hero.open = !hero.open" :aria-expanded="hero.open" class="flex items-center gap-2 rounded-md bg-mist px-4 py-3 text-sm font-semibold">
             <span x-text="hero.mode"></span>
@@ -214,7 +215,7 @@
 
     <!-- Rotating quick link -->
     <div class="hero-in pb-4 text-center" style="--d: 320ms">
-      <a href="#properties" @click="show(spotlight.filter)" class="inline-flex items-center gap-2 border-b border-white/50 pb-1 text-sm font-medium text-white transition hover:border-gold-light hover:text-gold-light">
+      <a :href="listUrl(spotlight.filter)" class="inline-flex items-center gap-2 border-b border-white/50 pb-1 text-sm font-medium text-white transition hover:border-gold-light hover:text-gold-light">
         <span x-text="spotlight.text" x-transition></span>
         <svg class="h-4 w-4"><use href="#arrow"/></svg>
       </a>
@@ -226,12 +227,12 @@
   <section id="developments" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
     <div class="flex items-end justify-between gap-6">
       <h2 x-reveal class="h-section">Unlock high-value investment opportunities</h2>
-      <a href="#contact" @click="enquireText('Please send me your current off-plan developments.')" class="more-link">All developments <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+      <a href="developments.html" class="more-link">All developments <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
     <div class="relative mt-8">
       <div x-ref="devs" class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
         <template x-for="(d, i) in developments" :key="d.name">
-          <a href="#contact" @click="enquireText(`I'd like details on ${d.name} (${d.area}).`)" x-reveal="i * 90" class="img-fallback group relative h-[385px] w-[78%] shrink-0 snap-start overflow-hidden rounded-lg shadow-card sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
+          <a :href="developmentUrl(d.slug)" x-reveal="i * 90" class="img-fallback group relative h-[385px] w-[78%] shrink-0 snap-start overflow-hidden rounded-lg shadow-card sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
             <img :src="img(d.image, 700)" :alt="d.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
             <span class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-medium text-ink" x-text="'Available from ' + d.year"></span>
             <div class="absolute inset-x-0 bottom-0 bg-navy/45 px-5 py-4 text-white backdrop-blur-md">
@@ -249,43 +250,15 @@
   <!-- ============ FEATURED PROPERTIES ============ -->
   <section id="properties" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
     <div class="flex items-end justify-between gap-6">
-      <h2 x-reveal class="h-section" x-text="showAll ? listTitle : 'Featured properties'"></h2>
-      <button x-show="!showAll" @click="show({})" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></button>
-      <button x-show="showAll" x-cloak @click="showAll = false; resetFilters()" class="more-link"><svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg> Back to featured</button>
+      <h2 x-reveal class="h-section">Featured properties</h2>
+      <a href="properties.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
 
-    <!-- Filters (full listing view) -->
-    <div x-show="showAll" x-cloak class="mt-6 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
-      <div class="inline-flex shrink-0 self-start rounded-lg glass p-1 text-sm font-semibold">
-        <template x-for="m in ['All', 'Buy', 'Rent', 'Commercial']" :key="m">
-          <button @click="filters.mode = m" class="rounded-md px-4 py-2 transition" :class="filters.mode === m ? 'bg-gold text-navy' : 'text-mute hover:text-ink'" x-text="m"></button>
-        </template>
-      </div>
-      <div class="no-scrollbar flex gap-2 overflow-x-auto">
-        <template x-for="t in types" :key="t">
-          <button @click="filters.type = t" class="shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition"
-                  :class="filters.type === t ? 'border-gold bg-gold/10 text-ink' : 'border-line text-mute hover:border-gold'" x-text="t"></button>
-        </template>
-      </div>
-      <div class="flex flex-wrap gap-2 lg:ml-auto lg:flex-nowrap">
-        <input x-model.debounce.200ms="filters.query" type="search" placeholder="Area or keyword" aria-label="Search listings" class="w-full rounded-lg border border-line px-4 py-2 text-sm outline-none focus:border-gold lg:w-44" />
-        <select x-model="filters.sort" aria-label="Sort listings" class="flex-1 rounded-lg border border-line glass-input px-3 py-2 text-sm outline-none focus:border-gold">
-          <option value="featured">Featured</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="area">Largest</option>
-        </select>
-        <button @click="filters.savedOnly = !filters.savedOnly" :aria-pressed="filters.savedOnly" class="shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition" :class="filters.savedOnly ? 'border-gold bg-gold/10' : 'border-line text-mute'">Saved (<span x-text="saved.length"></span>)</button>
-      </div>
-    </div>
-    <p x-show="showAll" x-cloak class="mt-5 text-sm text-mute"><span class="font-semibold text-ink" x-text="filtered.length"></span> <span x-text="filtered.length === 1 ? 'property' : 'properties'"></span></p>
-
-    <!-- Cards: carousel when featured, grid when viewing all -->
+    <!-- Cards: click one for a quick view; the full page is property.html -->
     <div class="relative mt-6">
-      <div x-ref="cards" :class="showAll ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4' : 'no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 lg:mx-0 lg:px-1'">
-        <template x-for="(p, i) in (showAll ? filtered : properties)" :key="p.id">
-          <article x-reveal="(i % 4) * 90" class="group flex cursor-pointer flex-col overflow-hidden rounded-xl glass shadow-card hover:-translate-y-1.5"
-                   :class="!showAll && 'w-[82%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.5rem)/4)]'" @click="selected = p">
+      <div x-ref="cards" class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 lg:mx-0 lg:px-1">
+        <template x-for="(p, i) in featured" :key="p.id">
+          <article x-reveal="(i % 4) * 90" class="group flex w-[82%] shrink-0 cursor-pointer snap-start flex-col overflow-hidden rounded-xl glass shadow-card hover:-translate-y-1.5 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.5rem)/4)]" @click="selected = p">
             <div class="img-fallback relative h-[200px] overflow-hidden">
               <img :src="img(p.image, 700)" :alt="p.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" onerror="this.style.display='none'" />
               <span x-show="p.offPlan" class="absolute left-2 top-2 rounded glass-strong px-2 py-1 text-[11px] font-semibold text-ink">Off-Plan</span>
@@ -320,20 +293,14 @@
           </article>
         </template>
       </div>
-      <button x-show="!showAll" @click="$refs.cards.scrollBy({ left: -$refs.cards.clientWidth / 2, behavior: 'smooth' })" aria-label="Previous properties" class="absolute -left-4 top-[100px] hidden h-10 w-10 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg></button>
-      <button x-show="!showAll" @click="$refs.cards.scrollBy({ left: $refs.cards.clientWidth / 2, behavior: 'smooth' })" aria-label="Next properties" class="absolute -right-4 top-[100px] hidden h-10 w-10 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4"><use href="#arrow"/></svg></button>
-    </div>
-
-    <div x-show="showAll && filtered.length === 0" x-cloak class="rounded-lg glass p-12 text-center">
-      <p class="text-xl font-semibold">No properties match those filters</p>
-      <p class="mt-2 text-mute">Widen your search, or tell us what you need and we'll source it.</p>
-      <button @click="resetFilters()" class="btn-gold mt-6 px-6 py-3 text-sm">Clear filters</button>
+      <button @click="$refs.cards.scrollBy({ left: -$refs.cards.clientWidth / 2, behavior: 'smooth' })" aria-label="Previous properties" class="absolute -left-4 top-[100px] hidden h-10 w-10 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg></button>
+      <button @click="$refs.cards.scrollBy({ left: $refs.cards.clientWidth / 2, behavior: 'smooth' })" aria-label="Next properties" class="absolute -right-4 top-[100px] hidden h-10 w-10 place-items-center rounded-full glass shadow-card lg:grid"><svg class="h-4 w-4"><use href="#arrow"/></svg></button>
     </div>
   </section>
 
   <!-- ============ CAREERS BANNER ============ -->
   <section id="careers" class="mx-auto max-w-site scroll-mt-24 px-4 pt-14 lg:px-6 lg:pt-20">
-    <a href="#contact" @click="form.interest = 'Careers'; enquireText('I would like to join the RAG Realtors team.')" x-reveal.zoom class="group relative isolate grid overflow-hidden rounded-xl glass md:grid-cols-[1.25fr_1fr]">
+    <a href="careers.html" x-reveal.zoom class="group relative isolate grid overflow-hidden rounded-xl glass md:grid-cols-[1.25fr_1fr]">
       <div class="img-fallback relative h-56 md:h-[400px]">
         <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1300&q=70" alt="The RAG Realtors team at work" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none'" />
         <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent md:bg-gradient-to-r md:from-transparent md:via-navy/20 md:to-navy"></div>
@@ -362,11 +329,11 @@
   <section id="areas" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
     <div class="flex items-end justify-between gap-6">
       <h2 x-reveal class="h-section">Explore Dubai's trending areas</h2>
-      <a href="#searches" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+      <a href="areas.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
     </div>
     <div class="mt-8 grid gap-4 md:grid-cols-2">
       <template x-for="(a, i) in trending" :key="a.name">
-        <a href="#properties" @click="show({ query: a.name })" x-reveal="i * 110" class="img-fallback group relative h-[300px] overflow-hidden rounded-lg md:h-[427px]">
+        <a :href="listUrl({ query: a.name })" x-reveal="i * 110" class="img-fallback group relative h-[300px] overflow-hidden rounded-lg md:h-[427px]">
           <img :src="img(a.image, 1100)" :alt="a.name" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
           <div class="absolute bottom-2 left-2 flex w-[calc(100%-1rem)] max-w-[420px] items-center justify-between gap-4 rounded-md bg-navy/45 px-4 py-3 text-white backdrop-blur-md">
             <div>
@@ -500,7 +467,7 @@
           <h3 class="text-[15px] font-semibold" x-text="g.title"></h3>
           <ul class="mt-4 space-y-3">
             <template x-for="s in g.items" :key="s.label">
-              <li><a href="#properties" @click="show(s.filter)" class="text-[13px] text-mute transition hover:text-gold-dark" x-text="s.label"></a></li>
+              <li><a :href="listUrl(s.filter)" class="text-[13px] text-mute transition hover:text-gold-dark" x-text="s.label"></a></li>
             </template>
           </ul>
         </div>
@@ -535,19 +502,21 @@
         <div>
           <h3 class="label text-gold-light">Properties</h3>
           <ul class="mt-4 space-y-3 text-sm text-white/70">
-            <li><a href="#properties" @click="show({ mode: 'Rent' })" class="hover:text-white">Rent</a></li>
-            <li><a href="#properties" @click="show({ mode: 'Buy' })" class="hover:text-white">Buy</a></li>
-            <li><a href="#properties" @click="show({ mode: 'Commercial' })" class="hover:text-white">Commercial</a></li>
-            <li><a href="#developments" class="hover:text-white">Developments</a></li>
+            <li><a href="properties.html?mode=Rent" class="hover:text-white">Rent</a></li>
+            <li><a href="properties.html?mode=Buy" class="hover:text-white">Buy</a></li>
+            <li><a href="properties.html?mode=Commercial" class="hover:text-white">Commercial</a></li>
+            <li><a href="developments.html" class="hover:text-white">Developments</a></li>
+            <li><a href="areas.html" class="hover:text-white">Areas</a></li>
           </ul>
         </div>
         <div>
           <h3 class="label text-gold-light">Company</h3>
           <ul class="mt-4 space-y-3 text-sm text-white/70">
-            <li><a href="#areas" class="hover:text-white">Areas</a></li>
-            <li><a href="#calculator" class="hover:text-white">Mortgage calculator</a></li>
+            <li><a href="about.html" class="hover:text-white">About us</a></li>
+            <li><a href="services.html" class="hover:text-white">Services</a></li>
+            <li><a href="careers.html" class="hover:text-white">Careers</a></li>
             <li><a href="blog.html" class="hover:text-white">Blog</a></li>
-            <li><a href="#careers" class="hover:text-white">Careers</a></li>
+            <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
             <li><a href="https://www.ragroup.ae/" target="_blank" rel="noopener" class="hover:text-white">RAG Holdings</a></li>
           </ul>
         </div>
@@ -609,7 +578,8 @@
               <template x-for="f in selected.features" :key="f"><li class="rounded-md border border-line px-3 py-1 text-sm font-medium" x-text="f"></li></template>
             </ul>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button @click="enquire(selected)" class="btn-gold flex-1 py-4 text-sm">Enquire about this property</button>
+              <a :href="propertyUrl(selected.id)" class="btn-gold flex-1 py-4 text-center text-sm">View full details</a>
+              <button @click="enquire(selected)" class="btn-ghost px-7 py-4 text-sm">Enquire</button>
               <a :href="waHref(selected)" target="_blank" rel="noopener" class="btn-ghost px-7 py-4 text-center text-sm">WhatsApp</a>
               <button @click="toggleSave(selected.id)" class="btn-ghost px-7 py-4 text-sm" x-text="isSaved(selected.id) ? 'Saved' : 'Save'"></button>
             </div>
@@ -638,36 +608,26 @@
 
     function site() {
       return {
-        // ---- Settings: edit these to match the business ----
-        locale: 'en-AE',
-        currency: 'AED',
-        contact: {
-          phone: '+971 586046586',          // taken from ragroup.ae — replace if Realtors has its own line
-          email: 'info@ragroup.ae',         // taken from ragroup.ae
-          address: 'Your office address here',
-        },
-        // Your backend URLs. Each receives a POST with a JSON body and should reply 2xx on success.
-        //   formEndpoint:       { name, phone, email, interest, message, page, submittedAt }
-        //   newsletterEndpoint: { email, page, submittedAt }
-        formEndpoint: '/api/enquiry',
-        newsletterEndpoint: '/api/subscribe',
+        // Business settings, listings, developments and areas live in assets/data.js
+        locale: RAG.locale,
+        currency: RAG.currency,
+        contact: RAG.contact,
+        formEndpoint: RAG.formEndpoint,
+        newsletterEndpoint: RAG.newsletterEndpoint,
 
         scrolled: false,
         sy: 0,
         toast: '',
         menuOpen: false,
         selected: null,
-        showAll: false,
         spot: 0,
         saved: JSON.parse(localStorage.getItem('rr-saved') || '[]'),
-        nav: [],
+        nav: RAG.nav(),
 
-        types: ['All types', 'Apartment', 'Villa', 'Townhouse', 'Penthouse', 'Office', 'Retail'],
         hero: {
           // Background video for the hero (stock footage from Pexels: Dubai skyline at sunrise; replace with your own).
           video: 'https://videos.pexels.com/video-files/35972202/15252518_1920_1080_50fps.mp4',
           videoSmall: 'https://videos.pexels.com/video-files/35972202/15252517_1280_720_50fps.mp4', mode: 'Rent', query: '', open: false },
-        filters: { mode: 'All', type: 'All types', query: '', sort: 'featured', savedOnly: false },
 
         spotlights: [
           { text: 'Marina-view apartments in Dubai Marina', filter: { query: 'Dubai Marina' } },
@@ -676,35 +636,10 @@
           { text: 'Off-plan with payment plans', filter: { mode: 'Buy', query: 'payment plan' } },
         ],
 
-        // ---- Sample developments: replace with real projects ----
-        developments: [
-          { name: 'Marina Crest Residences', area: 'Dubai Marina', year: 2027, image: 'photo-1545324418-cc1a3fa10c00' },
-          { name: 'The Palm Terraces', area: 'Palm Jumeirah', year: 2028, image: 'photo-1512917774080-9991f1c4c750' },
-          { name: 'Hillside Garden Villas', area: 'Dubai Hills Estate', year: 2026, image: 'photo-1613490493576-7fde63acd811' },
-          { name: 'Bay Square Lofts', area: 'Business Bay', year: 2027, image: 'photo-1486406146926-c627a92ad1ab' },
-          { name: 'Skyline One', area: 'Downtown Dubai', year: 2029, image: 'photo-1582407947304-fd86f028f716' },
-          { name: 'Circle Park Homes', area: 'Jumeirah Village Circle', year: 2026, image: 'photo-1600596542815-ffad4c1539a9' },
-        ],
-
-        trending: [
-          { name: 'Dubai Marina', image: 'photo-1512453979798-5ea266f8880c' },
-          { name: 'Downtown Dubai', image: 'photo-1582407947304-fd86f028f716' },
-          { name: 'Palm Jumeirah', image: 'photo-1613490493576-7fde63acd811' },
-          { name: 'Business Bay', image: 'photo-1486406146926-c627a92ad1ab' },
-        ],
-
-        // ---- Sample listings: replace with real properties ----
-        properties: [
-          { id: 1, title: 'Fully Furnished 2BR | Full Marina View | High Floor', type: 'Apartment', mode: 'Buy', price: 2850000, location: 'Dubai Marina', beds: 2, baths: 3, area: 1320, photos: 18, image: 'photo-1522708323590-d24dbb6b0267', features: ['Marina view', 'Furnished', 'Pool & gym', 'Covered parking'], description: 'A bright two-bedroom on a high floor with uninterrupted marina views, a fitted kitchen and a large balcony.' },
-          { id: 2, title: 'Signature 5BR Villa | Private Beach | Private Pool', type: 'Villa', mode: 'Buy', price: 18500000, location: 'Palm Jumeirah', beds: 5, baths: 6, area: 7200, photos: 36, image: 'photo-1613490493576-7fde63acd811', features: ['Private beach', 'Private pool', 'Maid\'s room', 'Smart home'], description: 'A beachfront villa with double-height living areas, a landscaped garden and a private pool facing the water.' },
-          { id: 3, title: '1BR with Burj View | 5-Year Payment Plan', type: 'Apartment', mode: 'Buy', offPlan: true, price: 1650000, location: 'Downtown Dubai', beds: 1, baths: 2, area: 780, photos: 14, image: 'photo-1502672260266-1c1ef2d93688', features: ['Payment plan', 'Skyline view', 'Concierge'], description: 'An off-plan one-bedroom in the heart of Downtown with a flexible post-handover payment plan.' },
-          { id: 4, title: 'Modern 3BR Townhouse | Park Facing | Vacant', type: 'Townhouse', mode: 'Buy', price: 3400000, location: 'Dubai Hills Estate', beds: 3, baths: 4, area: 2250, photos: 22, image: 'photo-1564013799919-ab600027ffc6', features: ['Park facing', 'Private garden', 'Community pool'], description: 'A family townhouse facing the park, vacant on transfer, minutes from schools and the mall.' },
-          { id: 5, title: 'Upgraded Studio | Near Metro | Chiller Free', type: 'Apartment', mode: 'Rent', price: 62000, location: 'Jumeirah Village Circle', beds: 1, baths: 1, area: 460, photos: 10, image: 'photo-1560448204-e02f11c3d0e2', features: ['Chiller free', 'Balcony', 'Gym'], description: 'An upgraded studio with a balcony and built-in wardrobes, ready to move in.' },
-          { id: 6, title: 'Canal View 2BR | Furnished | Flexible Cheques', type: 'Apartment', mode: 'Rent', price: 165000, location: 'Business Bay', beds: 2, baths: 2, area: 1180, photos: 16, image: 'photo-1493809842364-78817add7ffb', features: ['Canal view', 'Furnished', 'Multiple cheques'], description: 'A furnished two-bedroom with canal views and flexible payment terms, close to Downtown.' },
-          { id: 7, title: 'Full-Floor Penthouse | Private Terrace | Sea View', type: 'Penthouse', mode: 'Buy', price: 12900000, location: 'Dubai Marina', beds: 4, baths: 5, area: 5100, photos: 28, image: 'photo-1600585154340-be6161a56a0c', features: ['Private terrace', 'Sea view', 'Private lift'], description: 'A full-floor penthouse with a wraparound terrace, private lift lobby and open sea views.' },
-          { id: 8, title: 'Fitted Grade-A Office | Partitioned | Burj View', type: 'Office', mode: 'Rent', commercial: true, price: 420000, location: 'Business Bay', beds: 0, baths: 2, area: 2600, photos: 12, image: 'photo-1497366216548-37526070297c', features: ['Fitted & partitioned', '6 parking bays', 'Meeting rooms'], description: 'A fitted, partitioned office in a Grade-A tower with meeting rooms and a pantry, ready for occupation.' },
-          { id: 9, title: 'Prime Retail Unit | High Footfall | Shell & Core', type: 'Retail', mode: 'Buy', commercial: true, price: 5200000, location: 'Downtown Dubai', beds: 0, baths: 1, area: 1900, photos: 9, image: 'photo-1441986300917-64674bd600d8', features: ['Street frontage', 'High footfall', 'Shell & core'], description: 'A street-facing retail unit on a busy boulevard, suitable for F&B or a flagship store.' },
-        ],
+        developments: RAG.developments,
+        trending: RAG.areas.slice(0, 4),
+        properties: RAG.properties,
+        featured: RAG.properties.slice(0, 8),
 
         searchGroups: [
           { title: 'Apartments for Rent by Area', items: [
@@ -736,41 +671,10 @@
         form: { name: '', phone: '', email: '', interest: 'Buy', message: '', website: '', errors: {}, error: '', sending: false, sent: false },
         news: { email: '', error: '', sending: false, sent: false },
 
-        // ---- Listings logic ----
-        matchMode(p, mode) {
-          if (mode === 'All') return true;
-          if (mode === 'Commercial') return !!p.commercial;
-          return p.mode === mode && !p.commercial;
-        },
-        get filtered() {
-          const f = this.filters, q = f.query.trim().toLowerCase();
-          const list = this.properties.filter(p =>
-            this.matchMode(p, f.mode) &&
-            (f.type === 'All types' || p.type === f.type) &&
-            (!f.savedOnly || this.saved.includes(p.id)) &&
-            (!q || [p.title, p.location, p.type, p.description, ...p.features].join(' ').toLowerCase().includes(q))
-          );
-          if (f.sort === 'low') list.sort((a, b) => a.price - b.price);
-          if (f.sort === 'high') list.sort((a, b) => b.price - a.price);
-          if (f.sort === 'area') list.sort((a, b) => b.area - a.area);
-          return list;
-        },
-        get listTitle() {
-          const f = this.filters;
-          if (f.savedOnly) return 'Saved properties';
-          return { All: 'All properties', Buy: 'Properties for sale', Rent: 'Properties for rent', Commercial: 'Commercial properties' }[f.mode];
-        },
+        // ---- Listings ----
         get spotlight() { return this.spotlights[this.spot]; },
-        areaCount(area) { return this.properties.filter(p => p.location === area).length; },
-        // Open the full listing view with the given filters and scroll to it
-        show(f) {
-          this.resetFilters();
-          Object.assign(this.filters, f);
-          this.showAll = true;
-          this.menuOpen = false;
-          this.$nextTick(() => document.getElementById('properties').scrollIntoView({ behavior: 'smooth' }));
-        },
-        resetFilters() { this.filters = { mode: 'All', type: 'All types', query: '', sort: 'featured', savedOnly: false }; },
+        areaCount: RAG.areaCount,
+        listUrl: RAG.listUrl, propertyUrl: RAG.propertyUrl, developmentUrl: RAG.developmentUrl,
         isSaved(id) { return this.saved.includes(id); },
         toggleSave(id) {
           const was = this.isSaved(id);
@@ -796,10 +700,10 @@
         },
 
         // ---- Formatting & links ----
-        img(id, w) { return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`; },
-        money(n) { return this.currency + ' ' + Math.round(n).toLocaleString(this.locale); },
+        img: RAG.img,
+        money: RAG.money,
         get telHref() { return 'tel:' + this.contact.phone.replace(/\s/g, ''); },
-        waHref(p) { return 'https://wa.me/' + this.contact.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(`Hi, I'm interested in "${p.title}" (${p.location}).`); },
+        waHref(p) { return RAG.waHref(`Hi, I'm interested in "${p.title}" (${p.location}).`); },
 
         // ---- Mortgage ----
         get emiMonthly() {
@@ -862,22 +766,6 @@
         init() {
           this.onScroll();
           setInterval(() => { this.spot = (this.spot + 1) % this.spotlights.length; }, 5000);
-          const kinds = (mode, list) => list.map(([label, type]) => ({ label, href: '#properties', go: () => this.show({ mode, type }) }));
-          const homes = [['Apartments', 'Apartment'], ['Villas', 'Villa'], ['Townhouses', 'Townhouse'], ['Penthouses', 'Penthouse']];
-          this.nav = [
-            { label: 'Rent', href: '#properties', go: () => this.show({ mode: 'Rent' }), children: kinds('Rent', homes) },
-            { label: 'Buy', href: '#properties', go: () => this.show({ mode: 'Buy' }), children: [...kinds('Buy', homes), { label: 'Off-plan', href: '#properties', go: () => this.show({ mode: 'Buy', query: 'off-plan' }) }] },
-            { label: 'Commercial', href: '#properties', go: () => this.show({ mode: 'Commercial' }), children: kinds('Commercial', [['Offices', 'Office'], ['Retail', 'Retail']]) },
-            { label: 'Developments', href: '#developments' },
-            { label: 'Areas', href: '#areas' },
-            { label: 'Resources', href: '#calculator', children: [
-              { label: 'Mortgage calculator', href: '#calculator' },
-              { label: 'Popular searches', href: '#searches' },
-              { label: 'Careers', href: '#careers' },
-            ] },
-            { label: 'Blog', href: 'blog.html' },
-            { label: 'Contact', href: '#contact' },
-          ];
         },
       };
     }
