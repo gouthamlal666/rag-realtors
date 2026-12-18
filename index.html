@@ -316,11 +316,13 @@
 
   <!-- ============ PARTNERS ============ -->
   <section class="mx-auto max-w-site px-4 pt-14 text-center lg:px-6 lg:pt-20">
-    <p class="text-sm font-medium">Trusted by leading partners & developers</p>
-    <!-- Placeholder slots: replace each with a partner logo <img> -->
-    <div x-reveal class="no-scrollbar mt-8 flex items-center justify-between gap-6 overflow-x-auto">
-      <template x-for="i in 8" :key="i">
-        <span class="label grid h-12 w-32 shrink-0 place-items-center rounded border border-dashed border-line text-line">Partner logo</span>
+    <p class="text-sm font-medium">RAG Holdings' strategic partners in the Emirates</p>
+    <!-- Logos live in assets/partners/; edit the list in `partners` below to add or remove one -->
+    <div x-reveal class="no-scrollbar -mx-4 mt-8 flex items-center gap-4 overflow-x-auto px-4 lg:mx-0 lg:justify-between lg:px-0">
+      <template x-for="p in partners" :key="p.file">
+        <span class="grid h-[72px] w-[132px] shrink-0 place-items-center rounded-lg bg-white px-3 py-2 ring-1 ring-white/10 transition duration-300 hover:-translate-y-0.5">
+          <img :src="'assets/partners/' + p.file" :alt="p.name + ' logo'" width="170" height="100" loading="lazy" class="max-h-full w-auto max-w-full object-contain" />
+        </span>
       </template>
     </div>
   </section>
@@ -355,6 +357,28 @@
       <img src="assets/logo.webp" alt="RAG Holdings" class="mx-auto h-16 w-auto" />
       <h2 class="mt-5 text-2xl font-medium uppercase leading-tight tracking-tight text-white sm:text-[30px]">Setting up a business?<br />One group, every step</h2>
       <a href="https://www.ragroup.ae/" target="_blank" rel="noopener" class="mt-7 btn-ghost inline-block px-7 py-3.5 text-sm">Explore RAG Holdings</a>
+    </div>
+  </section>
+
+  <!-- ============ LATEST FROM THE BLOG ============ -->
+  <section id="blog" class="mx-auto max-w-site scroll-mt-20 px-4 pt-14 lg:px-6 lg:pt-20">
+    <div class="flex items-end justify-between gap-6">
+      <h2 x-reveal class="h-section">Latest from the blog</h2>
+      <a href="blog.html" class="more-link">View all <svg class="h-4 w-4"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 lg:mx-0 lg:px-1">
+      <template x-for="(b, i) in posts" :key="b.slug">
+        <a :href="blogUrl(b.slug)" x-reveal="i * 90" class="group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-xl glass shadow-card transition hover:-translate-y-1.5 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]">
+          <div class="img-fallback h-[200px] overflow-hidden">
+            <img :src="img(b.image, 800)" :alt="b.title" loading="lazy" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" onerror="this.style.display='none'" />
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <h3 class="line-clamp-2 text-[15px] font-semibold leading-snug" x-text="b.title"></h3>
+            <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-mute" x-text="b.excerpt"></p>
+            <span class="mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-white group-hover:text-gold-light">Read more <svg class="h-4 w-4 transition group-hover:translate-x-1"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+      </template>
     </div>
   </section>
 
@@ -640,6 +664,18 @@
         trending: RAG.areas.slice(0, 4),
         properties: RAG.properties,
         featured: RAG.properties.slice(0, 8),
+        partners: [
+          { name: 'Dubai Economy', file: 'dubai-economy.png' },
+          { name: 'Dubai Chamber', file: 'dubai-chamber.png' },
+          { name: 'Federal Authority for Identity and Citizenship (ICP)', file: 'icp.png' },
+          { name: 'Dubai Municipality', file: 'dubai-municipality.png' },
+          { name: 'Dubai Courts', file: 'dubai-courts.png' },
+          { name: 'UAE Ministry of Economy', file: 'ministry-of-economy.png' },
+          { name: 'UAE Ministry of Human Resources and Emiratisation', file: 'mohre.png' },
+          { name: 'Government of Sharjah Economic Development Department', file: 'sharjah-economic-development.png' },
+        ],
+        posts: [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6),
+        blogUrl,
 
         searchGroups: [
           { title: 'Apartments for Rent by Area', items: [
